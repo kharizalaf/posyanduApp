@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1b5e20">
+    <title>Sistem Posyandu Terintegrasi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1b5e20;
+            --primary-light: #e8f5e9;
+            --bg-color: #f4f6f8;
+            --text-color: #333333;
+            --border-color: #ced4da;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); padding: 16px; }
+        .container { max-width: 480px; margin: 0 auto; background: #ffffff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        h2 { text-align: center; color: var(--primary-color); margin-bottom: 6px; font-size: 18px; }
+        .subtitle { text-align: center; font-size: 13px; color: #666; margin-bottom: 20px; }
+        .menu-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 20px; }
+        .menu-btn { background-color: var(--primary-light); border: 2px solid var(--primary-color); color: var(--primary-color); padding: 14px; font-size: 14px; font-weight: 600; border-radius: 8px; cursor: pointer; text-align: left; display: flex; justify-content: space-between; align-items: center; }
+        .menu-btn span { font-size: 18px; }
+        .form-group { margin-bottom: 14px; }
+        label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: #444; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; background: #fff; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.1); }
+        .btn-submit { width: 100%; background-color: var(--primary-color); color: white; border: none; padding: 14px; font-size: 15px; font-weight: 600; border-radius: 8px; cursor: pointer; margin-top: 10px; }
+        .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; }
+        .btn-back { width: 100%; background-color: #6c757d; color: white; border: none; padding: 12px; font-size: 14px; font-weight: 500; border-radius: 8px; cursor: pointer; margin-top: 8px; }
+        .btn-small { padding: 5px 10px; font-size: 12px; background: var(--primary-color); color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+        .btn-link { background: none; border: none; color: #666; font-size: 12px; text-decoration: underline; cursor: pointer; display: block; margin: 12px auto 0; }
+        .hidden { display: none !important; }
+        .alert { padding: 12px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; text-align: center; font-weight: 500; line-height: 1.4; }
+        .alert-success { background: #d4edda; color: #155724; }
+        .alert-error { background: #f8d7da; color: #721c24; }
+        .queue-card { background: #fff; border: 1px solid #ddd; padding: 12px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .monitor-box { background: #f9f9f9; border: 1px solid #ddd; padding: 10px; border-radius: 8px; margin-bottom: 12px; }
+        .monitor-title { font-weight: 600; font-size: 13px; color: var(--primary-color); margin-bottom: 6px; border-bottom: 1px solid #eee; padding-bottom: 4px; }
+        .tag-info { font-size: 11px; color: #555; background: #e9ecef; padding: 2px 6px; border-radius: 4px; margin-right: 4px; margin-top: 4px; display: inline-block; }
+        .tag-old { background: #fff3cd; color: #856404; }
+        .guide-step { background: #fdfdfd; border: 1px solid #e2e8f0; border-left: 4px solid var(--primary-color); border-radius: 6px; padding: 12px; margin-bottom: 12px; }
+        .guide-step h4 { font-size: 14px; color: var(--primary-color); margin-bottom: 4px; }
+        .guide-step p { font-size: 13px; color: #555; line-height: 1.4; }
+        .meta-time { font-size: 11px; color: #777; text-align: right; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Sistem Posyandu</h2>
+        <div class="subtitle">By Dian2026</div>
+        <div id="alertBox" class="hidden"></div>
+
+        <!-- MENU UTAMA -->
+        <div id="roleSelectionView">
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="switchRole('pendaftaran')">
+                    <div><strong>1. Petugas Pendaftaran</strong><br><small style="color:#555; font-weight:normal;">Cek data & ambil antrean</small></div>
+                    <span>📋</span>
+                </button>
+                <button class="menu-btn" onclick="switchRole('nonNakes')">
+                    <div><strong>2. Pendataan Non-Nakes</strong><br><small style="color:#555; font-weight:normal;">Pengukuran BB, TB & Lingkar</small></div>
+                    <span>⚖️</span>
+                </button>
+                <button class="menu-btn" onclick="switchRole('nakes')">
+                    <div><strong>3. Pendataan Nakes</strong><br><small style="color:#555; font-weight:normal;">Tensi, Gula Darah & Konsultasi</small></div>
+                    <span>🩺</span>
+                </button>
+                <button class="menu-btn" style="background:#e3f2fd; border-color:#1976d2; color:#1565c0;" onclick="switchRole('monitor')">
+                    <div><strong>4. Monitor / Display Antrean</strong><br><small style="color:#555; font-weight:normal;">Pantau status antrean real-time</small></div>
+                    <span>🖥️</span>
+                </button>
+                <button class="menu-btn" style="background:#fff3e0; border-color:#fb8c00; color:#ef6c00;" onclick="switchRole('panduan')">
+                    <div><strong>📖 Petunjuk Penggunaan</strong><br><small style="color:#555; font-weight:normal;">Panduan singkat alur pelayanan</small></div>
+                    <span>❓</span>
+                </button>
+            </div>
+            <button class="menu-btn" style="background:#f1f3f5; border-color:#adb5bd; color:#495057; width:100%; text-align:center; display:block;" onclick="runSetupWithPin()">⚙️ Inisialisasi Database Sheet</button>
+            <button type="button" class="btn-link" onclick="clearSavedPin()">Keluar / Ganti PIN Petugas</button>
+        </div>
+
+        <!-- HALAMAN PANDUAN -->
+        <div id="viewPanduan" class="hidden">
+            <h3 style="margin-bottom:14px; font-size:16px; color:var(--primary-color); text-align:center;">Panduan Singkat Penggunaan</h3>
+            <div class="guide-step">
+                <h4>1️⃣ Meja Pendaftaran (HP Petugas 1)</h4>
+                <p>Pilih lokasi Posyandu, cari nama peserta. Jika sudah terdata, sistem langsung mengambil nomor antrean. Jika belum, isi form peserta baru lalu ambil nomor antrean.</p>
+            </div>
+            <div class="guide-step">
+                <h4>2️⃣ Pengukuran Non-Nakes (HP Petugas 2)</h4>
+                <p>Petugas memanggil antrean, lalu menginput data fisik seperti <strong>Berat Badan, Tinggi Badan, dan Lingkar</strong>. Data otomatis dikirim ke meja Nakes.</p>
+            </div>
+            <div class="guide-step">
+                <h4>3️⃣ Pemeriksaan Nakes (HP Petugas 3)</h4>
+                <p>Petugas medis memanggil antrean, lalu mencatat <strong>Tensi, Gula Darah, Keterangan, dan Konsultasi</strong>. Klik Selesaikan untuk menuntaskan layanan.</p>
+            </div>
+            <div class="guide-step">
+                <h4>4️⃣ Monitor / Layar Publik</h4>
+                <p>Gunakan menu Monitor untuk menampilkan antrean secara <em>real-time</em> (diperbarui otomatis tiap 10 detik).</p>
+            </div>
+            <button type="button" class="btn-back" onclick="goHome()">Kembali ke Menu Utama</button>
+        </div>
+
+        <!-- PERAN 1: PENDAFTARAN -->
+        <div id="viewPendaftaran" class="hidden">
+            <h3 style="margin-bottom:14px; font-size:16px; color:var(--primary-color);">1. Meja Pendaftaran</h3>
+            <form id="formPendaftaran" onsubmit="submitPendaftaran(event)">
+                <div class="form-group">
+                    <label>Pilih Lokasi Posyandu *</label>
+                    <select name="posyandu_id" id="pendaftaranPosyandu" required>
+                        <option value="">Memuat posyandu...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Filter Nama / Nomor Peserta (Opsional)</label>
+                    <input type="search" id="searchPeserta" placeholder="Ketik nama atau PST-..." oninput="renderPesertaOptions(this.value)">
+                </div>
+                <div class="form-group">
+                    <label>Pilih Peserta Terdaftar (Jika sudah ada)</label>
+                    <select name="peserta_id" id="pendaftaranPeserta" onchange="toggleFormPesertaBaru(this.value)">
+                        <option value="">-- Peserta Baru / Belum Terdata --</option>
+                    </select>
+                </div>
+
+                <div id="formPesertaBaruContainer">
+                    <hr style="margin: 15px 0; border:0; border-top:1px dashed #ddd;">
+                    <p style="font-size:13px; font-weight:600; color:#d9534f; margin-bottom:10px;">Form Peserta Baru:</p>
+                    <div class="form-group"><label>NIK (16 Digit)</label><input type="text" name="nik" maxlength="16" inputmode="numeric" placeholder="NIK peserta"></div>
+                    <div class="form-group"><label>Nama Lengkap *</label><input type="text" name="nama" id="inputNamaBaru" required placeholder="Nama lengkap"></div>
+                    <div class="form-group">
+                        <label>Tempat, Tanggal Lahir</label>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+                            <input type="text" name="tempat_lahir" placeholder="Tempat lahir">
+                            <input type="date" name="tanggal_lahir">
+                        </div>
+                    </div>
+                    <div class="form-group"><label>Jenis Kelamin</label>
+                        <select name="jenis_kelamin">
+                            <option value="">-- Pilih --</option>
+                            <option value="L">Laki-laki (L)</option>
+                            <option value="P">Perempuan (P)</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>No. HP / WhatsApp</label><input type="tel" name="no_hp" placeholder="08xxxxxxxxxx"></div>
+                    <div class="form-group"><label>Nama Ibu Kandung</label><input type="text" name="nama_ibu" placeholder="Nama ibu kandung"></div>
+                    <div class="form-group"><label>Alamat</label><textarea name="alamat" rows="2" placeholder="Alamat"></textarea></div>
+                </div>
+
+                <button type="submit" class="btn-submit" id="btnPendaftaran">Ambil Nomor Antrean</button>
+                <button type="button" class="btn-back" onclick="goHome()">Kembali ke Menu Utama</button>
+            </form>
+        </div>
+
+        <!-- PERAN 2: NON NAKES -->
+        <div id="viewNonNakes" class="hidden">
+            <h3 style="margin-bottom:14px; font-size:16px; color:var(--primary-color);">2. Pengukuran Non-Nakes</h3>
+            <div style="text-align:right; margin-bottom:8px;">
+                <button type="button" class="btn-small" onclick="loadAntreanNonNakes()">🔄 Muat Ulang</button>
+            </div>
+            <div class="form-group">
+                <label>Daftar Antrean Menunggu Pengukuran:</label>
+                <div id="listAntreanNonNakes">Memuat antrean...</div>
+            </div>
+
+            <div id="formInputNonNakes" class="hidden" style="background:#f9f9f9; padding:12px; border-radius:8px; border:1px solid #ddd;">
+                <p style="font-weight:600; font-size:14px; margin-bottom:10px; color:var(--primary-color);">Input Antrean No: <span id="lblNoAntreanNonNakes"></span> (<span id="lblNamaPesertaNonNakes"></span>)</p>
+                <input type="hidden" id="activeKunjunganIdNonNakes">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div class="form-group"><label>Berat Badan (kg)</label><input type="number" step="0.01" id="bb_kg" placeholder="0.00"></div>
+                    <div class="form-group"><label>Tinggi Badan (cm)</label><input type="number" step="0.01" id="tb_cm" placeholder="0.00"></div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px;">
+                    <div class="form-group"><label>L. Lengan</label><input type="number" step="0.01" id="l_lengan" placeholder="cm"></div>
+                    <div class="form-group"><label>L. Perut</label><input type="number" step="0.01" id="l_perut" placeholder="cm"></div>
+                    <div class="form-group"><label>L. Kepala</label><input type="number" step="0.01" id="l_kepala" placeholder="cm"></div>
+                </div>
+                <button type="button" class="btn-submit" id="btnNonNakes" onclick="submitNonNakesData()">Simpan & Kirim ke Nakes</button>
+            </div>
+            <button type="button" class="btn-back" onclick="goHome()">Kembali ke Menu Utama</button>
+        </div>
+
+        <!-- PERAN 3: NAKES -->
+        <div id="viewNakes" class="hidden">
+            <h3 style="margin-bottom:14px; font-size:16px; color:var(--primary-color);">3. Pemeriksaan Nakes</h3>
+            <div style="text-align:right; margin-bottom:8px;">
+                <button type="button" class="btn-small" onclick="loadAntreanNakes()">🔄 Muat Ulang</button>
+            </div>
+            <div class="form-group">
+                <label>Daftar Antrean Menunggu Medis:</label>
+                <div id="listAntreanNakes">Memuat antrean...</div>
+            </div>
+
+            <div id="formInputNakes" class="hidden" style="background:#f9f9f9; padding:12px; border-radius:8px; border:1px solid #ddd;">
+                <p style="font-weight:600; font-size:14px; margin-bottom:10px; color:var(--primary-color);">Pemeriksaan No: <span id="lblNoAntreanNakes"></span> (<span id="lblNamaPesertaNakes"></span>)</p>
+                <input type="hidden" id="activeKunjunganIdNakes">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div class="form-group"><label>Tensi (Sistolik)</label><input type="number" id="sistolik" placeholder="mmHg"></div>
+                    <div class="form-group"><label>Tensi (Diastolik)</label><input type="number" id="diastolik" placeholder="mmHg"></div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div class="form-group"><label>Gula Darah</label><input type="number" step="0.01" id="gula_darah" placeholder="Nilai"></div>
+                    <div class="form-group"><label>Jenis Gula Darah</label>
+                        <select id="jenis_gula_darah">
+                            <option value="sewaktu">Sewaktu</option>
+                            <option value="puasa">Puasa</option>
+                            <option value="2_jam_setelah_makan">2 Jam Setelah Makan</option>
+                            <option value="belum_diketahui">Belum Diketahui</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group"><label>Catatan Fisik</label><textarea id="ket_fisik" rows="2" placeholder="Catatan..."></textarea></div>
+                <div class="form-group"><label>Konsultasi / Saran</label><textarea id="konsultasi_nakes" rows="2" placeholder="Saran..."></textarea></div>
+                <button type="button" class="btn-submit" id="btnNakes" onclick="submitNakesData()">Selesaikan Pemeriksaan</button>
+            </div>
+            <button type="button" class="btn-back" onclick="goHome()">Kembali ke Menu Utama</button>
+        </div>
+
+        <!-- PERAN 4: MONITOR -->
+        <div id="viewMonitor" class="hidden">
+            <h3 style="margin-bottom:8px; font-size:16px; color:#1565c0; text-align:center;">Monitor Status Antrean Real-Time</h3>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <span id="monitorUpdatedAt" class="meta-time" style="margin:0;"></span>
+                <button type="button" class="btn-small" style="background:#1976d2;" onclick="loadMonitorData(true)">🔄 Refresh</button>
+            </div>
+
+            <div class="monitor-box">
+                <div class="monitor-title">⏳ Menunggu Pengukuran Non-Nakes</div>
+                <div id="monitorNonNakes" style="font-size:13px; color:#555;">Memuat...</div>
+            </div>
+            <div class="monitor-box">
+                <div class="monitor-title">🩺 Menunggu Pemeriksaan Nakes</div>
+                <div id="monitorNakes" style="font-size:13px; color:#555;">Memuat...</div>
+            </div>
+            <div class="monitor-box">
+                <div class="monitor-title">✅ Layanan Selesai Hari Ini</div>
+                <div id="monitorSelesai" style="font-size:13px; color:#555;">Memuat...</div>
+            </div>
+
+            <button type="button" class="btn-back" onclick="goHome()">Kembali ke Menu Utama</button>
+        </div>
+    </div>
+
+    <script>
+        // URL Web App Google Apps Script (Deployment /exec)
+        const API_URL = 'https://script.google.com/macros/s/AKfycbz21rlwoJAxtCmaSAJD-b7k00BH9BYeGBCab87npBOsiRyhbSBDAxF8uhcwS-J55o6eqw/exec';
+
+        let currentView = 'home';
+        let monitorInterval = null;
+        let isMonitorLoading = false;
+        let pesertaCache = [];
+        let antreanNonNakesCache = [];
+        let antreanNakesCache = [];
+
+        // ===================== UTILITAS API & KEAMANAN =====================
+
+        function escapeHtml(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getSavedPin() {
+            return sessionStorage.getItem('posyandu_pin') || '';
+        }
+
+        function clearSavedPin() {
+            sessionStorage.removeItem('posyandu_pin');
+            showAlert('PIN Petugas pada perangkat ini telah dihapus.', 'success');
+        }
+
+        async function callApi(action, payload = {}, overridePin = null, isRetry = false) {
+            const pin = overridePin !== null ? overridePin : getSavedPin();
+            // Gunakan text/plain agar browser tidak mengirim preflight OPTIONS ke Apps Script
+            const response = await fetch(API_URL, {
+                method: 'POST',
+                redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action, payload, pin })
+            });
+
+            if (!response.ok) {
+                throw new Error('Gagal menghubungi server (HTTP ' + response.status + ').');
+            }
+
+            const result = await response.json();
+
+            if (result.code === 'AUTH_REQUIRED' && overridePin === null && !isRetry) {
+                const inputPin = prompt('Masukkan PIN Petugas untuk mengakses menu ini:');
+                if (inputPin === null) {
+                    throw new Error('Akses dibatalkan (PIN diperlukan).');
+                }
+                sessionStorage.setItem('posyandu_pin', inputPin.trim());
+                return callApi(action, payload, null, true);
+            }
+
+            if (result.code === 'AUTH_REQUIRED' && isRetry) {
+                sessionStorage.removeItem('posyandu_pin');
+            }
+
+            if (!result.success) {
+                throw new Error(result.message || 'Permintaan tidak dapat diproses.');
+            }
+            return result;
+        }
+
+        // ===================== NAVIGASI & UI =====================
+
+        function goHome() {
+            currentView = 'home';
+            if (monitorInterval) {
+                clearInterval(monitorInterval);
+                monitorInterval = null;
+            }
+            ['viewPendaftaran', 'viewNonNakes', 'viewNakes', 'viewMonitor', 'viewPanduan'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById('roleSelectionView').classList.remove('hidden');
+            hideAlert();
+        }
+
+        function switchRole(role) {
+            goHome();
+            currentView = role;
+            document.getElementById('roleSelectionView').classList.add('hidden');
+            if (role === 'pendaftaran') {
+                document.getElementById('viewPendaftaran').classList.remove('hidden');
+                loadPendaftaranOptions();
+            } else if (role === 'nonNakes') {
+                document.getElementById('viewNonNakes').classList.remove('hidden');
+                loadAntreanNonNakes();
+            } else if (role === 'nakes') {
+                document.getElementById('viewNakes').classList.remove('hidden');
+                loadAntreanNakes();
+            } else if (role === 'monitor') {
+                document.getElementById('viewMonitor').classList.remove('hidden');
+                loadMonitorData(true);
+                monitorInterval = setInterval(() => {
+                    if (document.visibilityState === 'visible' && currentView === 'monitor') {
+                        loadMonitorData(false);
+                    }
+                }, 10000);
+            } else if (role === 'panduan') {
+                document.getElementById('viewPanduan').classList.remove('hidden');
+            }
+        }
+
+        function showAlert(message, type = 'success') {
+            const alertBox = document.getElementById('alertBox');
+            alertBox.className = 'alert alert-' + type;
+            alertBox.innerText = message;
+            alertBox.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function hideAlert() {
+            document.getElementById('alertBox').classList.add('hidden');
+        }
+
+        async function runSetupWithPin() {
+            const pinInput = prompt('Masukkan PIN Otoritas Inisialisasi:');
+            if (pinInput === null) return;
+            try {
+                const res = await callApi('setupDatabaseSheets', {}, pinInput.trim());
+                showAlert(res.message, 'success');
+            } catch (err) {
+                showAlert('Akses Ditolak: ' + err.message, 'error');
+            }
+        }
+
+        // ===================== PENDAFTARAN =====================
+
+        async function loadPendaftaranOptions() {
+            const selPosyandu = document.getElementById('pendaftaranPosyandu');
+            selPosyandu.innerHTML = '<option value="">Memuat posyandu...</option>';
+            try {
+                const res = await callApi('initPendaftaran');
+                if (currentView !== 'pendaftaran') return;
+
+                selPosyandu.innerHTML = '<option value="">-- Pilih Posyandu --</option>';
+                res.data.posyandu.forEach(p => {
+                    const opt = document.createElement('option');
+                    opt.value = p.id;
+                    opt.textContent = p.nama + (p.rw ? ' (RW ' + p.rw + ')' : '');
+                    selPosyandu.appendChild(opt);
+                });
+
+                pesertaCache = res.data.peserta || [];
+                renderPesertaOptions(document.getElementById('searchPeserta').value);
+            } catch (err) {
+                selPosyandu.innerHTML = '<option value="">Gagal memuat data</option>';
+                showAlert('Gagal memuat data pendaftaran: ' + err.message, 'error');
+            }
+        }
+
+        function renderPesertaOptions(keyword) {
+            const sel = document.getElementById('pendaftaranPeserta');
+            const prevVal = sel.value;
+            const q = String(keyword || '').trim().toLowerCase();
+            sel.innerHTML = '<option value="">-- Peserta Baru / Belum Terdata --</option>';
+
+            pesertaCache
+                .filter(p => !q || p.nama.toLowerCase().includes(q) || p.nomor_peserta.toLowerCase().includes(q))
+                .forEach(p => {
+                    const opt = document.createElement('option');
+                    opt.value = p.id;
+                    opt.textContent = p.nama + ' (' + p.nomor_peserta + ')';
+                    sel.appendChild(opt);
+                });
+
+            if (prevVal && [...sel.options].some(o => o.value === prevVal)) {
+                sel.value = prevVal;
+            }
+            toggleFormPesertaBaru(sel.value);
+        }
+
+        function toggleFormPesertaBaru(val) {
+            const container = document.getElementById('formPesertaBaruContainer');
+            const inputNama = document.getElementById('inputNamaBaru');
+            if (val !== '') {
+                container.classList.add('hidden');
+                inputNama.required = false;
+            } else {
+                container.classList.remove('hidden');
+                inputNama.required = true;
+            }
+        }
+
+        async function submitPendaftaran(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnPendaftaran');
+            btn.disabled = true;
+            btn.innerText = 'Memproses...';
+
+            const formData = {};
+            new FormData(e.target).forEach((val, key) => {
+                formData[key] = val;
+            });
+
+            try {
+                const res = await callApi('prosesPendaftaran', formData);
+                showAlert(res.message, 'success');
+                e.target.reset();
+                document.getElementById('searchPeserta').value = '';
+                toggleFormPesertaBaru('');
+                await loadPendaftaranOptions();
+            } catch (err) {
+                showAlert('Gagal: ' + err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Ambil Nomor Antrean';
+            }
+        }
+
+        // ===================== NON-NAKES =====================
+
+        function renderQueueCards(container, list, btnLabel, emptyText, onSelect) {
+            if (!list.length) {
+                container.innerHTML = '<p style="color:#666; font-size:13px;">' + escapeHtml(emptyText) + '</p>';
+                return;
+            }
+            container.innerHTML = list.map(item => {
+                const oldTag = item.is_hari_ini ? '' : `<span class="tag-info tag-old">📅 ${escapeHtml(item.tanggal_kunjungan)}</span>`;
+                return `
+                    <div class="queue-card">
+                        <div>
+                            <strong>No. ${escapeHtml(item.nomor_antrean)}</strong> - ${escapeHtml(item.nama_peserta)}<br>
+                            <span class="tag-info">📍 ${escapeHtml(item.nama_posyandu)}</span>
+                            <span class="tag-info">🚻 ${escapeHtml(item.jenis_kelamin)}</span>
+                            <span class="tag-info">🎂 ${escapeHtml(item.usia)}</span>
+                            ${oldTag}
+                        </div>
+                        <button type="button" class="btn-submit btn-pilih-antrean" data-id="${escapeHtml(item.id)}" style="width:auto; padding:6px 12px; margin:0; font-size:13px;">${escapeHtml(btnLabel)}</button>
+                    </div>`;
+            }).join('');
+
+            container.querySelectorAll('.btn-pilih-antrean').forEach(btn => {
+                btn.addEventListener('click', () => onSelect(btn.getAttribute('data-id')));
+            });
+        }
+
+        async function loadAntreanNonNakes() {
+            const container = document.getElementById('listAntreanNonNakes');
+            container.innerHTML = 'Memuat...';
+            document.getElementById('formInputNonNakes').classList.add('hidden');
+
+            try {
+                const res = await callApi('getAntrean', { status: 'MENUNGGU_NON_NAKES' });
+                if (currentView !== 'nonNakes') return;
+                antreanNonNakesCache = res.data || [];
+                renderQueueCards(container, antreanNonNakesCache, 'Panggil', 'Tidak ada antrean menunggu.', pilihAntreanNonNakes);
+            } catch (err) {
+                container.innerHTML = '<p style="color:#721c24; font-size:13px;">Gagal memuat antrean.</p>';
+                showAlert('Gagal memuat antrean: ' + err.message, 'error');
+            }
+        }
+
+        function pilihAntreanNonNakes(id) {
+            const item = antreanNonNakesCache.find(x => String(x.id) === String(id));
+            if (!item) return;
+            document.getElementById('activeKunjunganIdNonNakes').value = item.id;
+            document.getElementById('lblNoAntreanNonNakes').innerText = item.nomor_antrean;
+            document.getElementById('lblNamaPesertaNonNakes').innerText = item.nama_peserta;
+            ['bb_kg', 'tb_cm', 'l_lengan', 'l_perut', 'l_kepala'].forEach(fid => document.getElementById(fid).value = '');
+            const formEl = document.getElementById('formInputNonNakes');
+            formEl.classList.remove('hidden');
+            formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        async function submitNonNakesData() {
+            const btn = document.getElementById('btnNonNakes');
+            btn.disabled = true;
+            btn.innerText = 'Menyimpan...';
+
+            const data = {
+                kunjungan_id: document.getElementById('activeKunjunganIdNonNakes').value,
+                berat_badan_kg: document.getElementById('bb_kg').value,
+                tinggi_badan_cm: document.getElementById('tb_cm').value,
+                lingkar_lengan_cm: document.getElementById('l_lengan').value,
+                lingkar_perut_cm: document.getElementById('l_perut').value,
+                lingkar_kepala_cm: document.getElementById('l_kepala').value
+            };
+
+            try {
+                const res = await callApi('updateNonNakes', data);
+                showAlert(res.message, 'success');
+                document.getElementById('formInputNonNakes').classList.add('hidden');
+                await loadAntreanNonNakes();
+            } catch (err) {
+                showAlert('Gagal menyimpan: ' + err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Simpan & Kirim ke Nakes';
+            }
+        }
+
+        // ===================== NAKES =====================
+
+        async function loadAntreanNakes() {
+            const container = document.getElementById('listAntreanNakes');
+            container.innerHTML = 'Memuat...';
+            document.getElementById('formInputNakes').classList.add('hidden');
+
+            try {
+                const res = await callApi('getAntrean', { status: 'MENUNGGU_NAKES' });
+                if (currentView !== 'nakes') return;
+                antreanNakesCache = res.data || [];
+                renderQueueCards(container, antreanNakesCache, 'Periksa', 'Tidak ada antrean nakes.', pilihAntreanNakes);
+            } catch (err) {
+                container.innerHTML = '<p style="color:#721c24; font-size:13px;">Gagal memuat antrean.</p>';
+                showAlert('Gagal memuat antrean: ' + err.message, 'error');
+            }
+        }
+
+        function pilihAntreanNakes(id) {
+            const item = antreanNakesCache.find(x => String(x.id) === String(id));
+            if (!item) return;
+            document.getElementById('activeKunjunganIdNakes').value = item.id;
+            document.getElementById('lblNoAntreanNakes').innerText = item.nomor_antrean;
+            document.getElementById('lblNamaPesertaNakes').innerText = item.nama_peserta;
+            ['sistolik', 'diastolik', 'gula_darah', 'ket_fisik', 'konsultasi_nakes'].forEach(fid => document.getElementById(fid).value = '');
+            document.getElementById('jenis_gula_darah').value = 'sewaktu';
+            const formEl = document.getElementById('formInputNakes');
+            formEl.classList.remove('hidden');
+            formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        async function submitNakesData() {
+            const btn = document.getElementById('btnNakes');
+            btn.disabled = true;
+            btn.innerText = 'Menyimpan...';
+
+            const data = {
+                kunjungan_id: document.getElementById('activeKunjunganIdNakes').value,
+                sistolik_mmhg: document.getElementById('sistolik').value,
+                diastolik_mmhg: document.getElementById('diastolik').value,
+                gula_darah: document.getElementById('gula_darah').value,
+                jenis_gula_darah: document.getElementById('jenis_gula_darah').value,
+                keterangan: document.getElementById('ket_fisik').value,
+                konsultasi: document.getElementById('konsultasi_nakes').value
+            };
+
+            try {
+                const res = await callApi('updateNakes', data);
+                showAlert(res.message, 'success');
+                document.getElementById('formInputNakes').classList.add('hidden');
+                await loadAntreanNakes();
+            } catch (err) {
+                showAlert('Gagal menyimpan: ' + err.message, 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerText = 'Selesaikan Pemeriksaan';
+            }
+        }
+
+        // ===================== MONITOR =====================
+
+        function formatMonitorList(list, emptyText) {
+            if (!list || !list.length) return '<i>' + escapeHtml(emptyText) + '</i>';
+            return list.map(i => {
+                const dateBadge = i.is_hari_ini ? '' : ` • ${escapeHtml(i.tanggal_kunjungan)}`;
+                return `• No. <strong>${escapeHtml(i.nomor_antrean)}</strong> - ${escapeHtml(i.nama_peserta)} <span style="color:#666; font-size:11px;">(${escapeHtml(i.nama_posyandu)}, ${escapeHtml(i.jenis_kelamin)}, ${escapeHtml(i.usia)}${dateBadge})</span>`;
+            }).join('<br>');
+        }
+
+        async function loadMonitorData(manual) {
+            if (isMonitorLoading) return;
+            isMonitorLoading = true;
+            try {
+                const res = await callApi('getMonitor');
+                if (currentView !== 'monitor') return;
+                const data = res.data;
+                document.getElementById('monitorNonNakes').innerHTML = formatMonitorList(data.non_nakes, 'Tidak ada');
+                document.getElementById('monitorNakes').innerHTML = formatMonitorList(data.nakes, 'Tidak ada');
+                document.getElementById('monitorSelesai').innerHTML = formatMonitorList(data.selesai, 'Belum ada yang selesai');
+                document.getElementById('monitorUpdatedAt').innerText = 'Update: ' + (data.updated_at || '-');
+            } catch (err) {
+                if (manual) showAlert('Gagal memperbarui monitor: ' + err.message, 'error');
+            } finally {
+                isMonitorLoading = false;
+            }
+        }
+    </script>
+</body>
+</html>
