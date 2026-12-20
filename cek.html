@@ -333,7 +333,7 @@
             <p>Cek koneksi GitHub Pages &rarr; Google Apps Script API &rarr; Google Sheets database, CORS, PIN, integritas data, dan error browser</p>
         </div>
         <div class="header-actions">
-            <a id="linkSheet" href="https://docs.google.com/spreadsheets/d/1AYRPJ_QsagyN8uwmC9rfMtNfQxMq8bjy_dSv8oLwuIM/edit" target="_blank" rel="noopener">
+            <a id="linkSheet" href="https://docs.google.com/spreadsheets/d/19QLXxTkOQf0-0PIaov-Mqn-jHqbYbC9HYO-CbDzXCsU/edit" target="_blank" rel="noopener">
                 <button type="button" class="btn-sm">📊 Buka Google Sheet</button>
             </a>
             <button type="button" class="btn-sm" id="btnTheme" onclick="toggleTheme()">☀️ Mode Terang</button>
@@ -351,7 +351,7 @@
             <div>
                 <label for="apiUrl">URL Web App Google Apps Script (harus berakhiran /exec)</label>
                 <input type="url" id="apiUrl" class="mono" placeholder="https://script.google.com/macros/s/.../exec"
-                       value="https://script.google.com/macros/s/AKfycbz21rlwoJAxtCmaSAJD-b7k00BH9BYeGBCab87npBOsiRyhbSBDAxF8uhcwS-J55o6eqw/exec">
+                       value="">
                 <div class="helper">Ubah URL jika Anda membuat deployment baru di Apps Script.</div>
             </div>
             <div>
@@ -561,11 +561,11 @@
                 </div>
                 <div class="guide-item">
                     <code>Respons bukan JSON (HTML diterima)</code>
-                    <p>Jika muncul <code>accounts.google.com</code>: izin Web App belum <strong>Anyone</strong>. Jika muncul halaman Sistem Posyandu lama: kode <code>Code.js</code> belum di-deploy sebagai <strong>Versi baru</strong>.</p>
+                    <p>Jika muncul <code>accounts.google.com</code>: izin Web App belum <strong>Anyone</strong>. Jika muncul halaman Sistem Posyandu lama: kode <code>Code.gs</code> belum di-deploy sebagai <strong>Versi baru</strong>.</p>
                 </div>
                 <div class="guide-item">
                     <code>AUTH_REQUIRED</code>
-                    <p>PIN Petugas kosong atau tidak cocok dengan <code>PETUGAS_PIN</code> di Script Properties / <code>DEFAULT_PETUGAS_PIN</code> di <code>Code.js</code>. Normal bila muncul pada uji tolak PIN salah.</p>
+                    <p>PIN Petugas kosong atau tidak cocok dengan <code>PETUGAS_PIN</code> di Script Properties / <code>DEFAULT_PETUGAS_PIN</code> di <code>Code.gs</code>. Normal bila muncul pada uji tolak PIN salah.</p>
                 </div>
                 <div class="guide-item">
                     <code>Sheet "..." tidak ditemukan</code>
@@ -592,7 +592,7 @@
 
 <script>
     // ===================== STATE & REFERENSI =====================
-    const DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbz21rlwoJAxtCmaSAJD-b7k00BH9BYeGBCab87npBOsiRyhbSBDAxF8uhcwS-J55o6eqw/exec';
+    const DEFAULT_URL = localStorage.getItem('posyandu_v2_api_url') || '';
     const SENSITIVE_KEYS = ['nik', 'no_hp', 'alamat', 'nama_ibu'];
 
     let checkResults = [];
@@ -830,7 +830,7 @@
                 return 'Tab sheet belum ada atau namanya berbeda (harus persis: posyandu, peserta, kunjungan). Klik tombol "Verifikasi / Init Sheet" dengan PIN Setup.';
             }
             if (/Tidak dapat membuka Google Spreadsheet/i.test(m)) {
-                return 'Cek SPREADSHEET_ID di Code.js dan pastikan akun Google pemilik script memiliki akses Edit ke file Google Sheets.';
+                return 'Cek SPREADSHEET_ID di Code.gs dan pastikan akun Google pemilik script memiliki akses Edit ke file Google Sheets.';
             }
             if (/Lock/i.test(m) || /timeout/i.test(m)) {
                 return 'LockService sedang sibuk (banyak permintaan tulis bersamaan). Tunggu beberapa detik lalu coba ulang.';
@@ -1149,7 +1149,7 @@
                     id: 'get_ping', title: '2. Koneksi GET Dasar (Status Server)', status: 'fail',
                     http: rPing.status, ms: rPing.ms,
                     message: rPing.networkError || 'Respons tidak sesuai format JSON status online.',
-                    fix: diagnoseTransportError(rPing) || 'Pastikan Code.js terbaru sudah disimpan dan di-deploy sebagai Versi baru.',
+                    fix: diagnoseTransportError(rPing) || 'Pastikan Code.gs terbaru sudah disimpan dan di-deploy sebagai Versi baru.',
                     detail: rPing.json || rPing.rawText.slice(0, 800)
                 });
             }
@@ -1236,7 +1236,7 @@
                     id: 'auth_deny', title: '5a. Keamanan: Uji Tolak PIN Salah', status: 'warn',
                     http: rDeny.status, ms: rDeny.ms,
                     message: 'Endpoint petugas terbuka TANPA PIN!',
-                    fix: 'Pastikan PETUGAS_PIN diisi di Script Properties atau DEFAULT_PETUGAS_PIN tidak dikosongkan di Code.js.',
+                    fix: 'Pastikan PETUGAS_PIN diisi di Script Properties atau DEFAULT_PETUGAS_PIN tidak dikosongkan di Code.gs.',
                     detail: rDeny.json
                 });
                 const ka = document.getElementById('kpiAuth');
@@ -1300,7 +1300,7 @@
                         id: 'auth_ok', title: '5b. Akses PIN Petugas (initPendaftaran)', status: 'fail',
                         http: rInit.status, ms: rInit.ms,
                         message: (rInit.json && rInit.json.message) || rInit.networkError || 'Gagal memuat initPendaftaran.',
-                        fix: isWrongPin ? 'PIN tidak cocok dengan PETUGAS_PIN di Script Properties / Code.js.' : diagnoseTransportError(rInit),
+                        fix: isWrongPin ? 'PIN tidak cocok dengan PETUGAS_PIN di Script Properties / Code.gs.' : diagnoseTransportError(rInit),
                         detail: rInit.json || rInit.rawText.slice(0, 800)
                     });
                 }
@@ -1348,7 +1348,14 @@
                     bodyObj: { action: '__diag_invalid_action__', payload: {}, pin },
                     label: 'POST action tak dikenal'
                 });
-                if (rBad.json && rBad.json.success === false && /tidak dikenal/i.test(String(rBad.json.message || ''))) {
+                if (rBad.networkError) {
+                    upsertCheck({
+                        id: 'routing_err', title: '7. Penanganan Error Action Tidak Dikenal', status: 'fail',
+                        http: rBad.status, ms: rBad.ms,
+                        message: rBad.networkError,
+                        fix: diagnoseTransportError(rBad)
+                    });
+                } else if (rBad.json && rBad.json.success === false && /tidak dikenal/i.test(String(rBad.json.message || ''))) {
                     upsertCheck({
                         id: 'routing_err', title: '7. Penanganan Error Action Tidak Dikenal', status: 'ok',
                         http: rBad.status, ms: rBad.ms,
@@ -1370,16 +1377,25 @@
             renderPosyanduTable();
             renderPesertaTable();
             renderKunjunganTable();
-            const anomErr = dbCache.anomalies.filter(a => a.sev === 'ERROR').length;
-            const anomWarn = dbCache.anomalies.filter(a => a.sev === 'WARN').length;
-            upsertCheck({
-                id: 'integrity', title: '8. Audit Integritas Relasi & Privasi Data',
-                status: anomErr > 0 ? 'fail' : (anomWarn > 0 ? 'warn' : 'ok'),
-                message: dbCache.anomalies.length === 0
-                    ? 'Tidak ada referensi yatim, duplikat, antrean lama, maupun kebocoran NIK/No. HP/Alamat.'
-                    : `Ditemukan ${anomErr} error dan ${anomWarn} peringatan data. Lihat tab "Anomali Data" di bawah.`,
-                fix: anomErr > 0 ? 'Periksa tab "Anomali Data" dan perbaiki baris terkait di Google Sheet atau Code.js.' : ''
-            });
+            const anyDataLoaded = Boolean(dbCache.monitor || dbCache.posyandu.length || dbCache.peserta.length || dbCache.kunjungan.length);
+            if (!anyDataLoaded) {
+                upsertCheck({
+                    id: 'integrity', title: '8. Audit Integritas Relasi & Privasi Data',
+                    status: 'skip',
+                    message: 'Dilewati karena belum ada data berhasil dimuat dari server (perbaiki error koneksi di atas terlebih dahulu).'
+                });
+            } else {
+                const anomErr = dbCache.anomalies.filter(a => a.sev === 'ERROR').length;
+                const anomWarn = dbCache.anomalies.filter(a => a.sev === 'WARN').length;
+                upsertCheck({
+                    id: 'integrity', title: '8. Audit Integritas Relasi & Privasi Data',
+                    status: anomErr > 0 ? 'fail' : (anomWarn > 0 ? 'warn' : 'ok'),
+                    message: dbCache.anomalies.length === 0
+                        ? 'Tidak ada referensi yatim, duplikat, antrean lama, maupun kebocoran NIK/No. HP/Alamat.'
+                        : `Ditemukan ${anomErr} error dan ${anomWarn} peringatan data. Lihat tab "Anomali Data" di bawah.`,
+                    fix: anomErr > 0 ? 'Periksa tab "Anomali Data" dan perbaiki baris terkait di Google Sheet atau Code.gs.' : ''
+                });
+            }
 
             document.getElementById('envLastRun').textContent = new Date().toLocaleTimeString('id-ID', { hour12: false });
             setProgress(100);
@@ -1604,7 +1620,8 @@
                 sessionStorage.setItem('posyandu_diag_pin', document.getElementById('pinInput').value.trim());
             }
         });
-        if (!getApiUrl()) document.getElementById('apiUrl').value = DEFAULT_URL;
+        if (!getApiUrl() && DEFAULT_URL) document.getElementById('apiUrl').value = DEFAULT_URL;
+        document.getElementById('apiUrl').addEventListener('input', (e) => { const v = e.target.value.trim(); if (v) localStorage.setItem('posyandu_v2_api_url', v); });
         refreshEnv();
         addLog('INFO', 'Alat diagnostik siap. PIN tidak disimpan di kode sumber (aman untuk repo publik).');
     })();
