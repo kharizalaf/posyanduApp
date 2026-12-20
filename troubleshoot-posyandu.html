@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Diagnostik & Troubleshoot — Sistem Posyandu</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --bg-elev: #1e293b;
+            --bg-elev-2: #0b1120;
+            --border: #334155;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --primary: #22c55e;
+            --primary-dim: rgba(34, 197, 94, 0.14);
+            --info: #38bdf8;
+            --info-dim: rgba(56, 189, 248, 0.14);
+            --warn: #f59e0b;
+            --warn-dim: rgba(245, 158, 11, 0.15);
+            --error: #ef4444;
+            --error-dim: rgba(239, 68, 68, 0.15);
+            --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+            --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+        }
+        [data-theme="light"] {
+            --bg: #f1f5f9;
+            --bg-elev: #ffffff;
+            --bg-elev-2: #f8fafc;
+            --border: #cbd5e1;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --primary: #15803d;
+            --primary-dim: #dcfce7;
+            --info: #0369a1;
+            --info-dim: #e0f2fe;
+            --warn: #b45309;
+            --warn-dim: #fef3c7;
+            --error: #b91c1c;
+            --error-dim: #fee2e2;
+            --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            font-size: 14px;
+            line-height: 1.5;
+            padding: 16px;
+        }
+        .wrap { max-width: 1120px; margin: 0 auto; }
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .brand h1 { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+        .brand p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+        .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .card {
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+        }
+        .card-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .config-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 0.6fr;
+            gap: 12px;
+        }
+        @media (max-width: 780px) {
+            .config-grid { grid-template-columns: 1fr; }
+        }
+        label { display: block; font-size: 12px; color: var(--text-muted); font-weight: 600; margin-bottom: 5px; }
+        input[type="text"], input[type="url"], input[type="password"], input[type="number"], input[type="search"], select, textarea {
+            width: 100%;
+            background: var(--bg-elev-2);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 9px 11px;
+            font-size: 13px;
+            font-family: inherit;
+        }
+        textarea.mono, input.mono { font-family: var(--mono); font-size: 12px; }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--info);
+            box-shadow: 0 0 0 2px var(--info-dim);
+        }
+        .input-group { display: flex; gap: 6px; align-items: center; }
+        .input-group input { flex: 1; }
+        .helper { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+        .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+        button {
+            border: 1px solid var(--border);
+            background: var(--bg-elev-2);
+            color: var(--text);
+            padding: 8px 13px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.15s, border-color 0.15s, transform 0.05s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        button:hover:not(:disabled) { border-color: var(--info); }
+        button:active:not(:disabled) { transform: translateY(1px); }
+        button:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn-primary { background: #16a34a; border-color: #16a34a; color: #fff; }
+        .btn-info { background: #0284c7; border-color: #0284c7; color: #fff; }
+        .btn-warn { background: var(--warn-dim); border-color: var(--warn); color: var(--warn); }
+        .btn-danger { background: var(--error-dim); border-color: var(--error); color: var(--error); }
+        .btn-sm { padding: 5px 9px; font-size: 12px; }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .kpi {
+            background: var(--bg-elev);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+        }
+        .kpi .k-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+        .kpi .k-val { font-size: 20px; font-weight: 700; margin-top: 4px; word-break: break-word; }
+        .kpi .k-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+        .status-ok { color: var(--primary); }
+        .status-warn { color: var(--warn); }
+        .status-error { color: var(--error); }
+        .status-info { color: var(--info); }
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-family: var(--mono);
+            white-space: nowrap;
+        }
+        .b-ok { background: var(--primary-dim); color: var(--primary); }
+        .b-warn { background: var(--warn-dim); color: var(--warn); }
+        .b-fail { background: var(--error-dim); color: var(--error); }
+        .b-run { background: var(--info-dim); color: var(--info); }
+        .b-idle { background: rgba(148, 163, 184, 0.16); color: var(--text-muted); }
+        .check-list { display: flex; flex-direction: column; gap: 8px; }
+        .check-item {
+            background: var(--bg-elev-2);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+        .check-item.ok { border-left-color: var(--primary); }
+        .check-item.warn { border-left-color: var(--warn); }
+        .check-item.fail { border-left-color: var(--error); }
+        .check-item.run { border-left-color: var(--info); }
+        .check-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .check-name { font-weight: 600; font-size: 13px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .check-meta { font-family: var(--mono); font-size: 11px; color: var(--text-muted); }
+        .check-msg { font-size: 12.5px; color: var(--text-muted); margin-top: 5px; }
+        .check-fix {
+            margin-top: 6px;
+            padding: 7px 10px;
+            border-radius: 6px;
+            background: var(--warn-dim);
+            color: var(--text);
+            font-size: 12px;
+            border-left: 3px solid var(--warn);
+        }
+        .check-fix strong { color: var(--warn); }
+        details { margin-top: 6px; }
+        details summary {
+            cursor: pointer;
+            font-size: 11.5px;
+            color: var(--info);
+            user-select: none;
+            display: inline-block;
+        }
+        pre.code-box {
+            margin-top: 6px;
+            background: #020617;
+            color: #cbd5e1;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 10px;
+            font-family: var(--mono);
+            font-size: 11.5px;
+            overflow-x: auto;
+            max-height: 260px;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        [data-theme="light"] pre.code-box { background: #0f172a; color: #e2e8f0; }
+        .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+        .tab-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            padding: 6px 12px;
+            font-size: 12.5px;
+            border-radius: 6px;
+        }
+        .tab-btn.active { background: var(--info-dim); border-color: var(--info); color: var(--info); }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+        .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+        th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+        th { background: var(--bg-elev-2); color: var(--text-muted); font-weight: 600; white-space: nowrap; }
+        tr:last-child td { border-bottom: none; }
+        .log-box {
+            background: #020617;
+            color: #e2e8f0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px;
+            font-family: var(--mono);
+            font-size: 11.5px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        .log-entry { padding: 3px 0; border-bottom: 1px dashed rgba(148, 163, 184, 0.15); word-break: break-word; }
+        .log-entry:last-child { border-bottom: none; }
+        .log-time { color: #64748b; margin-right: 6px; }
+        .log-OK { color: #4ade80; }
+        .log-WARN { color: #fbbf24; }
+        .log-ERROR { color: #f87171; }
+        .log-REQ { color: #38bdf8; }
+        .log-RES { color: #c084fc; }
+        .log-INFO { color: #cbd5e1; }
+        .env-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 14px;
+            font-size: 12px;
+            color: var(--text-muted);
+            padding-top: 10px;
+            margin-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+        .env-strip b { color: var(--text); font-weight: 600; }
+        .banner {
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            margin-bottom: 12px;
+            border: 1px solid var(--warn);
+            background: var(--warn-dim);
+            color: var(--text);
+        }
+        .toast {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            background: #16a34a;
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            z-index: 999;
+        }
+        .toast.show { opacity: 1; }
+        .toast.err { background: #dc2626; }
+        .progress-bar {
+            height: 4px;
+            background: var(--bg-elev-2);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #22c55e, #38bdf8);
+            transition: width 0.25s ease;
+        }
+        footer {
+            text-align: center;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            margin-top: 20px;
+            padding-bottom: 12px;
+        }
+        a { color: var(--info); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .checkbox-line { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--text-muted); margin-top: 5px; cursor: pointer; }
+        .checkbox-line input { width: auto; }
+        .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+        .guide-item { background: var(--bg-elev-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 12px; }
+        .guide-item code { font-family: var(--mono); color: var(--error); font-size: 11.5px; }
+        .guide-item p { color: var(--text-muted); margin-top: 4px; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header>
+        <div class="brand">
+            <h1>🛠️ Diagnostik Sistem Posyandu</h1>
+            <p>Cek koneksi GitHub Pages &rarr; Google Apps Script API &rarr; Google Sheets database, CORS, PIN, integritas data, dan error browser</p>
+        </div>
+        <div class="header-actions">
+            <a id="linkSheet" href="https://docs.google.com/spreadsheets/d/1AYRPJ_QsagyN8uwmC9rfMtNfQxMq8bjy_dSv8oLwuIM/edit" target="_blank" rel="noopener">
+                <button type="button" class="btn-sm">📊 Buka Google Sheet</button>
+            </a>
+            <button type="button" class="btn-sm" id="btnTheme" onclick="toggleTheme()">☀️ Mode Terang</button>
+        </div>
+    </header>
+
+    <!-- KONFIGURASI -->
+    <section class="card">
+        <div class="card-title">
+            <span>1. Konfigurasi Target & Autentikasi</span>
+            <span id="overallBadge" class="badge b-idle">SIAP DIUJI</span>
+        </div>
+
+        <div class="config-grid">
+            <div>
+                <label for="apiUrl">URL Web App Google Apps Script (harus berakhiran /exec)</label>
+                <input type="url" id="apiUrl" class="mono" placeholder="https://script.google.com/macros/s/.../exec"
+                       value="https://script.google.com/macros/s/AKfycbz21rlwoJAxtCmaSAJD-b7k00BH9BYeGBCab87npBOsiRyhbSBDAxF8uhcwS-J55o6eqw/exec">
+                <div class="helper">Ubah URL jika Anda membuat deployment baru di Apps Script.</div>
+            </div>
+            <div>
+                <label for="pinInput">PIN Petugas / Setup (opsional saat cek publik)</label>
+                <div class="input-group">
+                    <input type="password" id="pinInput" class="mono" placeholder="Masukkan PIN" autocomplete="off">
+                    <button type="button" class="btn-sm" onclick="togglePinVisibility()" title="Tampilkan/Sembunyikan PIN">👁️</button>
+                </div>
+                <label class="checkbox-line">
+                    <input type="checkbox" id="rememberPin"> Simpan sementara di sessionStorage (hilang saat tab ditutup)
+                </label>
+            </div>
+            <div>
+                <label for="timeoutSec">Timeout (detik)</label>
+                <input type="number" id="timeoutSec" min="3" max="60" value="15">
+                <div class="helper">Default 15s (cold start GAS)</div>
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button type="button" class="btn-primary" id="btnRunAll" onclick="runFullDiagnostics()">▶ Jalankan Semua Cek (Aman / Read-Only)</button>
+            <button type="button" class="btn-info" onclick="runQuickPing()">⚡ Cek GET Cepat</button>
+            <button type="button" onclick="runWriteValidationTest()">🧪 Uji Validasi Write API (Tanpa Tambah Data)</button>
+            <button type="button" class="btn-warn" onclick="runSetupCheck()">⚙️ Verifikasi / Init Sheet (Butuh PIN Setup)</button>
+            <button type="button" onclick="copyReport()">📋 Salin Laporan</button>
+            <button type="button" onclick="downloadReport()">💾 Unduh .txt</button>
+        </div>
+
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+        <div class="env-strip" id="envStrip">
+            <span>Origin: <b id="envOrigin">-</b></span>
+            <span>Jaringan: <b id="envOnline">-</b></span>
+            <span>Tipe: <b id="envProto">-</b></span>
+            <span>Waktu Browser: <b id="envTime">-</b></span>
+            <span>Terakhir Uji: <b id="envLastRun">-</b></span>
+        </div>
+    </section>
+
+    <!-- KPI RINGKASAN -->
+    <section class="kpi-grid">
+        <div class="kpi">
+            <div class="k-label">Status API</div>
+            <div class="k-val" id="kpiApi">-</div>
+            <div class="k-sub" id="kpiApiSub">Belum diuji</div>
+        </div>
+        <div class="kpi">
+            <div class="k-label">Latensi Rata-rata</div>
+            <div class="k-val" id="kpiLatency">-</div>
+            <div class="k-sub" id="kpiLatencySub">Target &lt; 2500 ms</div>
+        </div>
+        <div class="kpi">
+            <div class="k-label">Keamanan PIN</div>
+            <div class="k-val" id="kpiAuth">-</div>
+            <div class="k-sub" id="kpiAuthSub">Cek tolak &amp; terima</div>
+        </div>
+        <div class="kpi">
+            <div class="k-label">Posyandu</div>
+            <div class="k-val" id="kpiPosyandu">-</div>
+            <div class="k-sub">Baris di sheet posyandu</div>
+        </div>
+        <div class="kpi">
+            <div class="k-label">Peserta</div>
+            <div class="k-val" id="kpiPeserta">-</div>
+            <div class="k-sub">Baris di sheet peserta</div>
+        </div>
+        <div class="kpi">
+            <div class="k-label">Antrean Aktif</div>
+            <div class="k-val" id="kpiQueue">-</div>
+            <div class="k-sub" id="kpiQueueSub">Non-Nakes / Nakes / Selesai</div>
+        </div>
+        <div class="kpi">
+            <div class="k-label">Anomali / Error</div>
+            <div class="k-val" id="kpiIssues">-</div>
+            <div class="k-sub" id="kpiIssuesSub">Hasil &amp; JS runtime</div>
+        </div>
+    </section>
+
+    <!-- HASIL CHECKLIST DIAGNOSTIK -->
+    <section class="card">
+        <div class="card-title">
+            <span>2. Hasil Pemeriksaan Langkah demi Langkah</span>
+            <span id="summaryCount" class="check-meta">0/0 selesai</span>
+        </div>
+        <div id="checkList" class="check-list">
+            <div class="check-item">
+                <div class="check-msg">Klik <strong>▶ Jalankan Semua Cek (Aman / Read-Only)</strong> untuk memeriksa koneksi, CORS, autentikasi PIN, struktur database, dan kualitas data. Pemeriksaan otomatis tidak menambah atau mengubah data di Google Sheets.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSPEKSI DATA & PLAYGROUND -->
+    <section class="card">
+        <div class="card-title">
+            <span>3. Inspeksi Database &amp; Uji Manual</span>
+            <span class="check-meta" id="dataUpdatedMeta">Data belum dimuat</span>
+        </div>
+        <div class="tabs">
+            <button type="button" class="tab-btn active" onclick="openTab('tabAnomali', this)">⚠️ Anomali Data (<span id="cntAnomali">0</span>)</button>
+            <button type="button" class="tab-btn" onclick="openTab('tabPosyandu', this)">📍 Posyandu (<span id="cntPosyandu">0</span>)</button>
+            <button type="button" class="tab-btn" onclick="openTab('tabPeserta', this)">👥 Peserta (<span id="cntPeserta">0</span>)</button>
+            <button type="button" class="tab-btn" onclick="openTab('tabKunjungan', this)">🧾 Antrean / Kunjungan (<span id="cntKunjungan">0</span>)</button>
+            <button type="button" class="tab-btn" onclick="openTab('tabPlayground', this)">🧪 Uji Request Manual</button>
+        </div>
+
+        <div id="tabAnomali" class="tab-panel active">
+            <div id="anomaliContainer"><p class="helper">Jalankan pemeriksaan untuk mendeteksi antrean nyangkut, referensi yatim, duplikat, atau kebocoran data sensitif.</p></div>
+        </div>
+
+        <div id="tabPosyandu" class="tab-panel">
+            <div class="table-wrap" id="posyanduTable"><p style="padding:12px;" class="helper">Belum ada data. Masukkan PIN lalu jalankan pemeriksaan.</p></div>
+        </div>
+
+        <div id="tabPeserta" class="tab-panel">
+            <div style="margin-bottom:8px; max-width:340px;">
+                <input type="search" id="filterPeserta" placeholder="Cari nama atau PST-..." oninput="renderPesertaTable()">
+            </div>
+            <div class="table-wrap" id="pesertaTable"><p style="padding:12px;" class="helper">Belum ada data. Masukkan PIN lalu jalankan pemeriksaan.</p></div>
+        </div>
+
+        <div id="tabKunjungan" class="tab-panel">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+                <select id="filterKunjunganStatus" style="max-width:240px;" onchange="renderKunjunganTable()">
+                    <option value="ALL">Semua Status yang Termuat</option>
+                    <option value="MENUNGGU_NON_NAKES">MENUNGGU_NON_NAKES</option>
+                    <option value="MENUNGGU_NAKES">MENUNGGU_NAKES</option>
+                    <option value="SELESAI">SELESAI</option>
+                </select>
+                <input type="search" id="filterKunjunganQuery" style="max-width:260px;" placeholder="Cari nama peserta / posyandu..." oninput="renderKunjunganTable()">
+            </div>
+            <div class="table-wrap" id="kunjunganTable"><p style="padding:12px;" class="helper">Belum ada data. Jalankan pemeriksaan.</p></div>
+        </div>
+
+        <div id="tabPlayground" class="tab-panel">
+            <div class="banner" id="playgroundWarn" style="display:none;">
+                ⚠️ <strong>Perhatian:</strong> Aksi ini bersifat <strong>menulis/mengubah</strong> data di Google Sheets asli! Pastikan ID/data uji memang disengaja.
+            </div>
+            <div class="config-grid" style="grid-template-columns: 1fr 1fr 0.6fr;">
+                <div>
+                    <label for="pgMethod">Metode HTTP</label>
+                    <select id="pgMethod" onchange="updatePlaygroundTemplate()">
+                        <option value="POST">POST (text/plain;charset=utf-8)</option>
+                        <option value="GET">GET</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="pgAction">Action / Endpoint</label>
+                    <select id="pgAction" onchange="updatePlaygroundTemplate()">
+                        <option value="ping">GET — Ping Status (tanpa action)</option>
+                        <option value="monitor">GET — ?action=monitor</option>
+                        <option value="getMonitor" selected>POST — getMonitor (Publik)</option>
+                        <option value="initPendaftaran">POST — initPendaftaran (PIN)</option>
+                        <option value="getPosyanduList">POST — getPosyanduList (PIN)</option>
+                        <option value="getPesertaList">POST — getPesertaList (PIN)</option>
+                        <option value="getAntrean">POST — getAntrean (PIN)</option>
+                        <option value="prosesPendaftaran">POST — prosesPendaftaran (MENULIS DATA)</option>
+                        <option value="updateNonNakes">POST — updateNonNakes (MENULIS DATA)</option>
+                        <option value="updateNakes">POST — updateNakes (MENULIS DATA)</option>
+                        <option value="setupDatabaseSheets">POST — setupDatabaseSheets (PIN Setup)</option>
+                        <option value="aksi_tidak_dikenal_test">POST — Uji Action Salah</option>
+                    </select>
+                </div>
+                <div style="display:flex; align-items:flex-end;">
+                    <label class="checkbox-line" style="margin-bottom:8px;">
+                        <input type="checkbox" id="pgUsePin" checked> Sertakan PIN
+                    </label>
+                </div>
+            </div>
+            <div style="margin-top:10px;">
+                <label for="pgPayload">JSON Payload (hanya dipakai untuk POST)</label>
+                <textarea id="pgPayload" rows="4" class="mono">{}</textarea>
+            </div>
+            <div class="btn-row">
+                <button type="button" class="btn-info" id="btnSendPg" onclick="sendPlayground()">🚀 Kirim Request</button>
+                <span id="pgMeta" class="check-meta"></span>
+            </div>
+            <pre class="code-box" id="pgOutput">// Output respons akan tampil di sini...</pre>
+        </div>
+    </section>
+
+    <!-- LOG KONSOL REAL-TIME -->
+    <section class="card">
+        <div class="card-title">
+            <span>4. Log Konsol &amp; Penangkap Error Browser (Real-Time)</span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <select id="logFilter" style="width:auto; padding:4px 8px; font-size:12px;" onchange="renderLogs()">
+                    <option value="ALL">Semua Level</option>
+                    <option value="ERROR">ERROR saja</option>
+                    <option value="WARN">WARN saja</option>
+                    <option value="OK">OK saja</option>
+                    <option value="REQ">REQ / RES</option>
+                </select>
+                <button type="button" class="btn-sm" onclick="clearLogs()">🗑️ Bersihkan Log</button>
+            </div>
+        </div>
+        <div class="log-box" id="logBox"></div>
+    </section>
+
+    <!-- REFERENSI ERROR UMUM -->
+    <section class="card">
+        <details open>
+            <summary style="font-size:14px; font-weight:700; color:var(--text); margin-bottom:10px;">5. Panduan Cepat Arti Error &amp; Cara Memperbaiki</summary>
+            <div class="guide-grid" style="margin-top:10px;">
+                <div class="guide-item">
+                    <code>TypeError: Failed to fetch</code>
+                    <p>Biasanya terjadi karena URL <code>/exec</code> salah, deployment belum diset ke <strong>Siapa saja (Anyone)</strong>, koneksi internet terputus, CORS terblokir, atau diblokir ekstensi AdBlock/DNS.</p>
+                </div>
+                <div class="guide-item">
+                    <code>Respons bukan JSON (HTML diterima)</code>
+                    <p>Jika muncul <code>accounts.google.com</code>: izin Web App belum <strong>Anyone</strong>. Jika muncul halaman Sistem Posyandu lama: kode <code>Code.js</code> belum di-deploy sebagai <strong>Versi baru</strong>.</p>
+                </div>
+                <div class="guide-item">
+                    <code>AUTH_REQUIRED</code>
+                    <p>PIN Petugas kosong atau tidak cocok dengan <code>PETUGAS_PIN</code> di Script Properties / <code>DEFAULT_PETUGAS_PIN</code> di <code>Code.js</code>. Normal bila muncul pada uji tolak PIN salah.</p>
+                </div>
+                <div class="guide-item">
+                    <code>Sheet "..." tidak ditemukan</code>
+                    <p>Tab <code>posyandu</code>, <code>peserta</code>, atau <code>kunjungan</code> belum ada / beda huruf besar-kecil. Klik <strong>Verifikasi / Init Sheet</strong> (dengan PIN Setup) atau perbaiki nama tab.</p>
+                </div>
+                <div class="guide-item">
+                    <code>Tidak dapat membuka Google Spreadsheet</code>
+                    <p><code>SPREADSHEET_ID</code> salah atau akun Google pemilik Web App tidak punya akses edit ke file Google Sheet tersebut.</p>
+                </div>
+                <div class="guide-item">
+                    <code>Timeout / AbortError</code>
+                    <p>Server Apps Script sedang <em>cold start</em> atau terlalu lambat karena data baris sudah sangat besar / jaringan seluler lemah. Naikkan batas timeout atau coba ulang.</p>
+                </div>
+            </div>
+        </details>
+    </section>
+
+    <footer>
+        Alat Diagnostik Sistem Posyandu (Standalone — tanpa library eksternal) &bull; PIN sengaja tidak disimpan di dalam file HTML agar aman jika diunggah ke GitHub publik.
+    </footer>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+    // ===================== STATE & REFERENSI =====================
+    const DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbz21rlwoJAxtCmaSAJD-b7k00BH9BYeGBCab87npBOsiRyhbSBDAxF8uhcwS-J55o6eqw/exec';
+    const SENSITIVE_KEYS = ['nik', 'no_hp', 'alamat', 'nama_ibu'];
+
+    let checkResults = [];
+    let logs = [];
+    let latencies = [];
+    let runtimeErrors = 0;
+    let isRunning = false;
+
+    const dbCache = {
+        posyandu: [],
+        peserta: [],
+        kunjungan: [],
+        monitor: null,
+        anomalies: []
+    };
+
+    // Tangkap error JS global & Promise yang tidak tertangani
+    window.addEventListener('error', (ev) => {
+        runtimeErrors++;
+        addLog('ERROR', `[JS Runtime] ${ev.message} (${ev.filename || 'inline'}:${ev.lineno || 0}:${ev.colno || 0})`);
+        updateIssuesKpi();
+    });
+    window.addEventListener('unhandledrejection', (ev) => {
+        runtimeErrors++;
+        const reason = ev.reason && ev.reason.message ? ev.reason.message : String(ev.reason);
+        addLog('ERROR', `[Unhandled Promise] ${reason}`);
+        updateIssuesKpi();
+    });
+    window.addEventListener('online', () => { refreshEnv(); addLog('OK', 'Koneksi internet perangkat kembali online.'); });
+    window.addEventListener('offline', () => { refreshEnv(); addLog('ERROR', 'Koneksi internet perangkat terputus (offline).'); });
+
+    // ===================== UTILITAS UI =====================
+    function escapeHtml(val) {
+        return String(val ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, isErr = false) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.className = 'toast show' + (isErr ? ' err' : '');
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function toggleTheme() {
+        const html = document.documentElement;
+        const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        document.getElementById('btnTheme').textContent = next === 'dark' ? '☀️ Mode Terang' : '🌙 Mode Gelap';
+        localStorage.setItem('posyandu_diag_theme', next);
+    }
+
+    function togglePinVisibility() {
+        const inp = document.getElementById('pinInput');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function openTab(tabId, btn) {
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btn.classList.add('active');
+    }
+
+    function getApiUrl() {
+        return document.getElementById('apiUrl').value.trim();
+    }
+
+    function getPin() {
+        const pin = document.getElementById('pinInput').value.trim();
+        if (document.getElementById('rememberPin').checked && pin) {
+            sessionStorage.setItem('posyandu_diag_pin', pin);
+        }
+        return pin;
+    }
+
+    function getTimeoutMs() {
+        const sec = parseInt(document.getElementById('timeoutSec').value, 10);
+        return Math.min(Math.max(isNaN(sec) ? 15 : sec, 3), 60) * 1000;
+    }
+
+    function refreshEnv() {
+        document.getElementById('envOrigin').textContent = window.location.origin === 'null' ? 'file:// (lokal)' : window.location.origin;
+        const on = navigator.onLine;
+        const onEl = document.getElementById('envOnline');
+        onEl.textContent = on ? 'Online' : 'Offline';
+        onEl.className = on ? 'status-ok' : 'status-error';
+        document.getElementById('envProto').textContent = window.location.protocol;
+        document.getElementById('envTime').textContent = new Date().toLocaleString('id-ID');
+    }
+
+    // ===================== LOGGING =====================
+    function addLog(level, message, detail = null) {
+        const time = new Date().toLocaleTimeString('id-ID', { hour12: false });
+        logs.push({ time, level, message, detail });
+        if (logs.length > 400) logs.shift();
+        renderLogs();
+    }
+
+    function renderLogs() {
+        const filter = document.getElementById('logFilter').value;
+        const box = document.getElementById('logBox');
+        const filtered = logs.filter(l => {
+            if (filter === 'ALL') return true;
+            if (filter === 'REQ') return l.level === 'REQ' || l.level === 'RES';
+            return l.level === filter;
+        });
+        if (!filtered.length) {
+            box.innerHTML = '<div class="log-entry log-INFO">Tidak ada log pada filter ini.</div>';
+            return;
+        }
+        box.innerHTML = filtered.map(l => {
+            const det = l.detail ? ` — ${escapeHtml(typeof l.detail === 'string' ? l.detail : JSON.stringify(l.detail))}` : '';
+            return `<div class="log-entry"><span class="log-time">[${l.time}]</span><span class="log-${l.level}">[${l.level}]</span> ${escapeHtml(l.message)}${det}</div>`;
+        }).join('');
+        box.scrollTop = box.scrollHeight;
+    }
+
+    function clearLogs() {
+        logs = [];
+        runtimeErrors = 0;
+        renderLogs();
+        updateIssuesKpi();
+    }
+
+    // ===================== FETCH DENGAN DIAGNOSIS =====================
+    async function smartFetch({ method = 'GET', url, bodyObj = null, label = '' }) {
+        const controller = new AbortController();
+        const timeoutMs = getTimeoutMs();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        const start = performance.now();
+
+        const safeLogBody = bodyObj ? { ...bodyObj, pin: bodyObj.pin ? '***' : '' } : null;
+        addLog('REQ', `${method} ${label || url}`, safeLogBody);
+
+        try {
+            const opts = {
+                method,
+                redirect: 'follow',
+                signal: controller.signal
+            };
+            if (method === 'POST') {
+                // Wajib text/plain agar browser tidak mengirim preflight OPTIONS ke Apps Script
+                opts.headers = { 'Content-Type': 'text/plain;charset=utf-8' };
+                opts.body = JSON.stringify(bodyObj || {});
+            }
+
+            const res = await fetch(url, opts);
+            const ms = Math.round(performance.now() - start);
+            const finalUrl = res.url || url;
+            const contentType = res.headers.get('content-type') || '';
+            const rawText = await res.text();
+
+            latencies.push(ms);
+            updateLatencyKpi();
+
+            let json = null;
+            let parseErr = null;
+            try {
+                json = JSON.parse(rawText);
+            } catch (e) {
+                parseErr = e.message;
+            }
+
+            addLog(res.ok && json ? 'RES' : 'WARN', `${label} HTTP ${res.status} (${ms} ms) [${contentType || 'tanpa content-type'}]`, json ? { success: json.success, code: json.code, message: json.message } : rawText.slice(0, 140));
+
+            return {
+                ok: res.ok,
+                status: res.status,
+                statusText: res.statusText,
+                ms,
+                finalUrl,
+                contentType,
+                rawText,
+                json,
+                parseErr,
+                networkError: null
+            };
+        } catch (err) {
+            const ms = Math.round(performance.now() - start);
+            const isAbort = err.name === 'AbortError';
+            const msg = isAbort ? `Timeout setelah ${Math.round(timeoutMs / 1000)} detik` : (err.message || String(err));
+            addLog('ERROR', `${label} gagal (${ms} ms): ${msg}`);
+            return {
+                ok: false,
+                status: 0,
+                statusText: '',
+                ms,
+                finalUrl: url,
+                contentType: '',
+                rawText: '',
+                json: null,
+                parseErr: null,
+                networkError: msg,
+                isAbort
+            };
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
+    function diagnoseTransportError(resp) {
+        if (resp.isAbort) {
+            return 'Server Google Apps Script melebihi batas timeout (bisa karena cold start, spreadsheet sangat besar, atau sinyal lemah). Naikkan timeout atau coba ulang.';
+        }
+        if (resp.networkError) {
+            return 'Browser memblokir atau gagal mencapai server (CORS / DNS / offline / URL salah / ekstensi AdBlock). Pastikan URL berakhiran /exec dan Web App di-deploy dengan akses "Siapa saja (Anyone)".';
+        }
+        if (resp.status === 401 || resp.status === 403 || (resp.finalUrl && resp.finalUrl.includes('accounts.google.com'))) {
+            return 'Server mengarahkan ke halaman login Google. Buka Apps Script -> Deploy -> Kelola deployment -> Edit -> pastikan "Siapa yang memiliki akses: Siapa saja (Anyone)".';
+        }
+        if (resp.status === 404) {
+            return 'URL /exec tidak ditemukan (404). Cek kembali ID deployment Apps Script di kotak konfigurasi.';
+        }
+        if (resp.parseErr && /<!doctype|<html/i.test(resp.rawText)) {
+            if (/accounts\.google\.com|ServiceLogin/i.test(resp.rawText)) {
+                return 'Respons berupa halaman login Google. Ubah akses deployment Web App menjadi "Siapa saja (Anyone)".';
+            }
+            if (/Sistem Posyandu|google\.script\.run/i.test(resp.rawText)) {
+                return 'Server masih mengembalikan HTML aplikasi lama! Anda belum menimpa Code.gs atau belum membuat "Versi baru (New version)" saat Manage Deployments.';
+            }
+            if (/Sorry, unable to open the file|Halaman tidak ditemukan|Error/i.test(resp.rawText)) {
+                return 'Google Apps Script mengembalikan halaman error HTML (kemungkinan kesalahan runtime saat deploy, izin ditolak, atau URL salah).';
+            }
+            return 'Server mengembalikan HTML, bukan JSON. Pastikan doGet/doPost mengembalikan ContentService.createTextOutput(...).setMimeType(JSON).';
+        }
+        if (resp.json && resp.json.message) {
+            const m = String(resp.json.message);
+            if (/tidak ditemukan/i.test(m) && /Sheet/i.test(m)) {
+                return 'Tab sheet belum ada atau namanya berbeda (harus persis: posyandu, peserta, kunjungan). Klik tombol "Verifikasi / Init Sheet" dengan PIN Setup.';
+            }
+            if (/Tidak dapat membuka Google Spreadsheet/i.test(m)) {
+                return 'Cek SPREADSHEET_ID di Code.js dan pastikan akun Google pemilik script memiliki akses Edit ke file Google Sheets.';
+            }
+            if (/Lock/i.test(m) || /timeout/i.test(m)) {
+                return 'LockService sedang sibuk (banyak permintaan tulis bersamaan). Tunggu beberapa detik lalu coba ulang.';
+            }
+        }
+        return '';
+    }
+
+    // ===================== RENDER CHECKLIST & KPI =====================
+    function upsertCheck(item) {
+        const idx = checkResults.findIndex(c => c.id === item.id);
+        if (idx >= 0) checkResults[idx] = item;
+        else checkResults.push(item);
+        renderChecks();
+    }
+
+    function renderChecks() {
+        const el = document.getElementById('checkList');
+        const badgeMap = {
+            ok: ['b-ok', 'OK'],
+            warn: ['b-warn', 'WARN'],
+            fail: ['b-fail', 'FAIL'],
+            run: ['b-run', 'RUN...'],
+            skip: ['b-idle', 'SKIP']
+        };
+        el.innerHTML = checkResults.map(c => {
+            const [cls, lbl] = badgeMap[c.status] || ['b-idle', c.status.toUpperCase()];
+            const metaParts = [];
+            if (c.http) metaParts.push(`HTTP ${c.http}`);
+            if (typeof c.ms === 'number') metaParts.push(`${c.ms} ms`);
+            const fixHtml = c.fix ? `<div class="check-fix"><strong>Diagnosis / Solusi:</strong> ${escapeHtml(c.fix)}</div>` : '';
+            const detHtml = c.detail ? `<details><summary>Lihat detail respons</summary><pre class="code-box">${escapeHtml(typeof c.detail === 'string' ? c.detail : JSON.stringify(c.detail, null, 2))}</pre></details>` : '';
+            return `
+                <div class="check-item ${c.status}">
+                    <div class="check-head">
+                        <div class="check-name"><span class="badge ${cls}">${lbl}</span> ${escapeHtml(c.title)}</div>
+                        <div class="check-meta">${escapeHtml(metaParts.join(' • '))}</div>
+                    </div>
+                    <div class="check-msg">${escapeHtml(c.message)}</div>
+                    ${fixHtml}
+                    ${detHtml}
+                </div>`;
+        }).join('');
+
+        const done = checkResults.filter(c => c.status !== 'run').length;
+        document.getElementById('summaryCount').textContent = `${done}/${checkResults.length} pemeriksaan`;
+        updateIssuesKpi();
+    }
+
+    function updateLatencyKpi() {
+        if (!latencies.length) return;
+        const avg = Math.round(latencies.reduce((a, b) => a + b, 0) / latencies.length);
+        const max = Math.max(...latencies);
+        const el = document.getElementById('kpiLatency');
+        el.textContent = `${avg} ms`;
+        el.className = 'k-val ' + (avg < 2500 ? 'status-ok' : (avg < 5000 ? 'status-warn' : 'status-error'));
+        document.getElementById('kpiLatencySub').textContent = `Maks: ${max} ms (${latencies.length} req)`;
+    }
+
+    function updateIssuesKpi() {
+        const fails = checkResults.filter(c => c.status === 'fail').length;
+        const warns = checkResults.filter(c => c.status === 'warn').length;
+        const anom = dbCache.anomalies.length;
+        const el = document.getElementById('kpiIssues');
+        const total = fails + runtimeErrors;
+        el.textContent = total > 0 ? `${total} Error` : `${warns + anom} Info`;
+        el.className = 'k-val ' + (total > 0 ? 'status-error' : (warns + anom > 0 ? 'status-warn' : 'status-ok'));
+        document.getElementById('kpiIssuesSub').textContent = `${fails} fail, ${warns} warn, ${anom} anomali, ${runtimeErrors} JS`;
+    }
+
+    function setProgress(pct) {
+        document.getElementById('progressFill').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    }
+
+    function setOverallBadge() {
+        const badge = document.getElementById('overallBadge');
+        const fails = checkResults.filter(c => c.status === 'fail').length;
+        const warns = checkResults.filter(c => c.status === 'warn').length;
+        if (fails > 0) {
+            badge.className = 'badge b-fail';
+            badge.textContent = `${fails} GAGAL / ${warns} WARN`;
+        } else if (warns > 0) {
+            badge.className = 'badge b-warn';
+            badge.textContent = `AKTIF (${warns} PERINGATAN)`;
+        } else if (checkResults.length > 0) {
+            badge.className = 'badge b-ok';
+            badge.textContent = 'SEMUA NORMAL';
+        }
+    }
+
+    // ===================== DETEKSI ANOMALI & TABEL =====================
+    function detectAnomalies() {
+        const list = [];
+        const addAnom = (sev, area, msg) => list.push({ sev, area, msg });
+
+        // Cek duplikat ID posyandu
+        const posIds = new Set();
+        dbCache.posyandu.forEach(p => {
+            const k = String(p.id);
+            if (posIds.has(k)) addAnom('ERROR', 'posyandu', `Duplikat ID Posyandu: ${k} (${p.nama}).`);
+            posIds.add(k);
+            if (!String(p.nama || '').trim()) addAnom('WARN', 'posyandu', `Posyandu ID ${k} tidak memiliki nama.`);
+            const leaked = SENSITIVE_KEYS.filter(sk => sk !== 'alamat' && Object.prototype.hasOwnProperty.call(p, sk));
+            if (leaked.length) addAnom('ERROR', 'Privasi', `Endpoint posyandu membocorkan field: ${leaked.join(', ')}.`);
+        });
+
+        // Cek duplikat peserta & privasi
+        const pstIds = new Set();
+        const pstNums = new Set();
+        dbCache.peserta.forEach(p => {
+            const id = String(p.id);
+            const no = String(p.nomor_peserta || '');
+            if (pstIds.has(id)) addAnom('ERROR', 'peserta', `Duplikat ID Peserta: ${id} (${p.nama}).`);
+            pstIds.add(id);
+            if (no && pstNums.has(no)) addAnom('WARN', 'peserta', `Duplikat nomor_peserta: ${no} (${p.nama}).`);
+            if (no) pstNums.add(no);
+            const leaked = SENSITIVE_KEYS.filter(sk => Object.prototype.hasOwnProperty.call(p, sk));
+            if (leaked.length) addAnom('ERROR', 'Privasi', `Endpoint peserta membocorkan data sensitif: ${leaked.join(', ')}!`);
+        });
+
+        // Cek kunjungan / antrean
+        const qKeySet = new Set();
+        dbCache.kunjungan.forEach(k => {
+            if (k.nama_peserta === 'Tidak diketahui') {
+                addAnom('ERROR', 'kunjungan', `Antrean ID ${k.id} (No. ${k.nomor_antrean}) mereferensikan peserta_id yang tidak ditemukan di sheet peserta.`);
+            }
+            if (k.nama_posyandu === '-') {
+                addAnom('ERROR', 'kunjungan', `Antrean ID ${k.id} (No. ${k.nomor_antrean}) mereferensikan posyandu_id yang tidak valid.`);
+            }
+            if (k.usia === '-') {
+                addAnom('WARN', 'kunjungan', `Peserta "${k.nama_peserta}" (Antrean No. ${k.nomor_antrean}) tanggal lahirnya kosong atau format tidak valid.`);
+            }
+            if (!k.is_hari_ini && (k.status === 'MENUNGGU_NON_NAKES' || k.status === 'MENUNGGU_NAKES')) {
+                addAnom('WARN', 'Antrean Lama', `Antrean No. ${k.nomor_antrean} — ${k.nama_peserta} (${k.nama_posyandu}) dari tanggal ${k.tanggal_kunjungan} masih berstatus ${k.status}.`);
+            }
+            const qKey = `${k.tanggal_kunjungan}|${k.nama_posyandu}|${k.nomor_antrean}`;
+            if (qKeySet.has(qKey)) {
+                addAnom('ERROR', 'Duplikat Antrean', `Nomor antrean ganda: No. ${k.nomor_antrean} pada ${k.tanggal_kunjungan} di ${k.nama_posyandu}.`);
+            }
+            qKeySet.add(qKey);
+        });
+
+        // Cek kebocoran field sensitif di Monitor
+        if (dbCache.monitor) {
+            const allMon = [...(dbCache.monitor.non_nakes || []), ...(dbCache.monitor.nakes || []), ...(dbCache.monitor.selesai || [])];
+            const foundLeaked = new Set();
+            allMon.forEach(item => {
+                SENSITIVE_KEYS.forEach(sk => {
+                    if (Object.prototype.hasOwnProperty.call(item, sk)) foundLeaked.add(sk);
+                });
+            });
+            if (foundLeaked.size > 0) {
+                addAnom('ERROR', 'Privasi Monitor', `Endpoint publik getMonitor membocorkan field sensitif: ${[...foundLeaked].join(', ')}!`);
+            }
+        }
+
+        dbCache.anomalies = list;
+        document.getElementById('cntAnomali').textContent = list.length;
+
+        const container = document.getElementById('anomaliContainer');
+        if (!list.length) {
+            container.innerHTML = '<div class="check-item ok"><div class="check-msg">✅ Tidak ditemukan anomali data pada tabel yang berhasil dimuat.</div></div>';
+            return;
+        }
+        container.innerHTML = '<div class="check-list">' + list.map(a => `
+            <div class="check-item ${a.sev === 'ERROR' ? 'fail' : 'warn'}">
+                <div class="check-head">
+                    <div class="check-name"><span class="badge ${a.sev === 'ERROR' ? 'b-fail' : 'b-warn'}">${a.sev}</span> ${escapeHtml(a.area)}</div>
+                </div>
+                <div class="check-msg">${escapeHtml(a.msg)}</div>
+            </div>`).join('') + '</div>';
+    }
+
+    function renderPosyanduTable() {
+        document.getElementById('cntPosyandu').textContent = dbCache.posyandu.length;
+        const el = document.getElementById('posyanduTable');
+        if (!dbCache.posyandu.length) {
+            el.innerHTML = '<p style="padding:12px;" class="helper">Data posyandu kosong atau belum dimuat (memerlukan PIN Petugas).</p>';
+            return;
+        }
+        el.innerHTML = `<table><thead><tr><th>ID</th><th>Nama</th><th>RW</th><th>Alamat</th></tr></thead><tbody>` +
+            dbCache.posyandu.map(p => `<tr><td>${escapeHtml(p.id)}</td><td><b>${escapeHtml(p.nama)}</b></td><td>${escapeHtml(p.rw)}</td><td>${escapeHtml(p.alamat)}</td></tr>`).join('') +
+            `</tbody></table>`;
+    }
+
+    function renderPesertaTable() {
+        document.getElementById('cntPeserta').textContent = dbCache.peserta.length;
+        const el = document.getElementById('pesertaTable');
+        if (!dbCache.peserta.length) {
+            el.innerHTML = '<p style="padding:12px;" class="helper">Data peserta kosong atau belum dimuat (memerlukan PIN Petugas).</p>';
+            return;
+        }
+        const q = (document.getElementById('filterPeserta').value || '').trim().toLowerCase();
+        const rows = dbCache.peserta.filter(p => !q || String(p.nama).toLowerCase().includes(q) || String(p.nomor_peserta).toLowerCase().includes(q));
+        if (!rows.length) {
+            el.innerHTML = '<p style="padding:12px;" class="helper">Tidak ada peserta cocok dengan pencarian.</p>';
+            return;
+        }
+        el.innerHTML = `<table><thead><tr><th>ID</th><th>Nomor Peserta</th><th>Nama</th></tr></thead><tbody>` +
+            rows.map(p => `<tr><td>${escapeHtml(p.id)}</td><td class="mono">${escapeHtml(p.nomor_peserta)}</td><td>${escapeHtml(p.nama)}</td></tr>`).join('') +
+            `</tbody></table>`;
+    }
+
+    function renderKunjunganTable() {
+        document.getElementById('cntKunjungan').textContent = dbCache.kunjungan.length;
+        const el = document.getElementById('kunjunganTable');
+        if (!dbCache.kunjungan.length) {
+            el.innerHTML = '<p style="padding:12px;" class="helper">Belum ada data antrean/kunjungan termuat.</p>';
+            return;
+        }
+        const stFilter = document.getElementById('filterKunjunganStatus').value;
+        const q = (document.getElementById('filterKunjunganQuery').value || '').trim().toLowerCase();
+        const rows = dbCache.kunjungan.filter(k => {
+            if (stFilter !== 'ALL' && k.status !== stFilter) return false;
+            if (q && !String(k.nama_peserta).toLowerCase().includes(q) && !String(k.nama_posyandu).toLowerCase().includes(q)) return false;
+            return true;
+        });
+        if (!rows.length) {
+            el.innerHTML = '<p style="padding:12px;" class="helper">Tidak ada baris yang cocok dengan filter.</p>';
+            return;
+        }
+        el.innerHTML = `<table><thead><tr><th>ID</th><th>No.</th><th>Status</th><th>Tanggal</th><th>Posyandu</th><th>Peserta</th><th>JK</th><th>Usia</th></tr></thead><tbody>` +
+            rows.map(k => {
+                const stCls = k.status === 'SELESAI' ? 'b-ok' : (k.status === 'MENUNGGU_NAKES' ? 'b-run' : 'b-warn');
+                const oldMark = !k.is_hari_ini && k.status !== 'SELESAI' ? ' <span class="badge b-warn">Lama</span>' : '';
+                return `<tr>
+                    <td>${escapeHtml(k.id)}</td>
+                    <td><b>${escapeHtml(k.nomor_antrean)}</b></td>
+                    <td><span class="badge ${stCls}">${escapeHtml(k.status)}</span></td>
+                    <td class="mono">${escapeHtml(k.tanggal_kunjungan)}${oldMark}</td>
+                    <td>${escapeHtml(k.nama_posyandu)}</td>
+                    <td>${escapeHtml(k.nama_peserta)}</td>
+                    <td>${escapeHtml(k.jenis_kelamin)}</td>
+                    <td>${escapeHtml(k.usia)}</td>
+                </tr>`;
+            }).join('') + `</tbody></table>`;
+    }
+
+    // ===================== DIAGNOSTIK UTAMA (AMAN / READ-ONLY) =====================
+    async function runFullDiagnostics() {
+        if (isRunning) return;
+        isRunning = true;
+        document.getElementById('btnRunAll').disabled = true;
+
+        checkResults = [];
+        latencies = [];
+        dbCache.posyandu = [];
+        dbCache.peserta = [];
+        dbCache.kunjungan = [];
+        dbCache.monitor = null;
+        dbCache.anomalies = [];
+        setProgress(5);
+        refreshEnv();
+
+        const badge = document.getElementById('overallBadge');
+        badge.className = 'badge b-run';
+        badge.textContent = 'MEMERIKSA...';
+
+        const url = getApiUrl();
+        const pin = getPin();
+
+        try {
+            // 1. Cek Lingkungan & Format URL
+            let urlValid = true;
+            let urlIssues = [];
+            if (!url) {
+                urlValid = false;
+                urlIssues.push('URL Web App kosong.');
+            } else {
+                if (!/^https:\/\//i.test(url)) urlIssues.push('URL seharusnya memakai https://');
+                if (/\/dev(\?|$)/i.test(url)) urlIssues.push('URL memakai /dev (hanya bisa diakses pemilik script, bukan publik).');
+                if (!/\/exec(\?|$)/i.test(url)) urlIssues.push('URL tidak berakhiran /exec (format Web App Apps Script).');
+                if (!url.includes('script.google.com/macros/s/')) urlIssues.push('Domain bukan script.google.com/macros/s/.');
+            }
+            if (!navigator.onLine) {
+                upsertCheck({
+                    id: 'env', title: '1. Lingkungan Browser & Format URL', status: 'fail',
+                    message: 'Perangkat sedang offline menurut browser.',
+                    fix: 'Aktifkan Wi-Fi atau data seluler sebelum menguji API Google Sheets.'
+                });
+            } else if (!urlValid || urlIssues.length) {
+                upsertCheck({
+                    id: 'env', title: '1. Lingkungan Browser & Format URL', status: urlValid ? 'warn' : 'fail',
+                    message: urlIssues.join(' '),
+                    fix: 'Salin URL Web App /exec dari Apps Script -> Deploy -> Kelola deployment.'
+                });
+            } else {
+                upsertCheck({
+                    id: 'env', title: '1. Lingkungan Browser & Format URL', status: 'ok',
+                    message: `Online. Origin: ${window.location.origin === 'null' ? 'file:// (lokal)' : window.location.origin}. Format URL /exec valid.`
+                });
+            }
+            setProgress(15);
+            if (!urlValid) return;
+
+            // 2. GET Ping Dasar
+            upsertCheck({ id: 'get_ping', title: '2. Koneksi GET Dasar (Status Server)', status: 'run', message: 'Menghubungi URL /exec...' });
+            const rPing = await smartFetch({ method: 'GET', url, label: 'GET /exec' });
+            if (rPing.json && rPing.json.success === true && rPing.json.status === 'online') {
+                upsertCheck({
+                    id: 'get_ping', title: '2. Koneksi GET Dasar (Status Server)', status: rPing.ms > 4500 ? 'warn' : 'ok',
+                    http: rPing.status, ms: rPing.ms,
+                    message: `Online — ${rPing.json.service || 'API'} (${rPing.json.timestamp || '-'}).${rPing.ms > 4500 ? ' Respons lambat (>4.5s, kemungkinan cold start).' : ''}`,
+                    detail: rPing.json
+                });
+                const kpiApi = document.getElementById('kpiApi');
+                kpiApi.textContent = 'ONLINE';
+                kpiApi.className = 'k-val status-ok';
+                document.getElementById('kpiApiSub').textContent = rPing.json.timestamp || 'OK';
+            } else {
+                const kpiApi = document.getElementById('kpiApi');
+                kpiApi.textContent = rPing.status ? `HTTP ${rPing.status}` : 'OFFLINE';
+                kpiApi.className = 'k-val status-error';
+                document.getElementById('kpiApiSub').textContent = rPing.networkError || 'Respons tidak valid';
+                upsertCheck({
+                    id: 'get_ping', title: '2. Koneksi GET Dasar (Status Server)', status: 'fail',
+                    http: rPing.status, ms: rPing.ms,
+                    message: rPing.networkError || 'Respons tidak sesuai format JSON status online.',
+                    fix: diagnoseTransportError(rPing) || 'Pastikan Code.js terbaru sudah disimpan dan di-deploy sebagai Versi baru.',
+                    detail: rPing.json || rPing.rawText.slice(0, 800)
+                });
+            }
+            setProgress(30);
+
+            // 3. GET ?action=monitor (uji baca DB publik)
+            upsertCheck({ id: 'get_mon', title: '3. GET ?action=monitor (Baca 3 Sheet)', status: 'run', message: 'Memeriksa baca database lewat GET...' });
+            const monUrl = url + (url.includes('?') ? '&' : '?') + 'action=monitor';
+            const rGetMon = await smartFetch({ method: 'GET', url: monUrl, label: 'GET ?action=monitor' });
+            if (rGetMon.json && rGetMon.json.success === true && rGetMon.json.data) {
+                const d = rGetMon.json.data;
+                const validSchema = Array.isArray(d.non_nakes) && Array.isArray(d.nakes) && Array.isArray(d.selesai);
+                upsertCheck({
+                    id: 'get_mon', title: '3. GET ?action=monitor (Baca 3 Sheet)', status: validSchema ? 'ok' : 'warn',
+                    http: rGetMon.status, ms: rGetMon.ms,
+                    message: validSchema
+                        ? `Berhasil membaca sheet: ${d.non_nakes.length} menunggu Non-Nakes, ${d.nakes.length} menunggu Nakes, ${d.selesai.length} selesai hari ini.`
+                        : 'Berhasil terhubung, tetapi struktur array monitor tidak lengkap.',
+                    detail: rGetMon.json
+                });
+            } else {
+                upsertCheck({
+                    id: 'get_mon', title: '3. GET ?action=monitor (Baca 3 Sheet)', status: 'fail',
+                    http: rGetMon.status, ms: rGetMon.ms,
+                    message: (rGetMon.json && rGetMon.json.message) || rGetMon.networkError || 'Gagal membaca data monitor.',
+                    fix: diagnoseTransportError(rGetMon),
+                    detail: rGetMon.json || rGetMon.rawText.slice(0, 800)
+                });
+            }
+            setProgress(45);
+
+            // 4. POST getMonitor (uji anti-CORS text/plain & doPost)
+            upsertCheck({ id: 'post_mon', title: '4. POST getMonitor (Uji CORS & doPost)', status: 'run', message: 'Mengirim POST text/plain;charset=utf-8...' });
+            const rPostMon = await smartFetch({
+                method: 'POST', url,
+                bodyObj: { action: 'getMonitor', payload: {}, pin: '' },
+                label: 'POST getMonitor'
+            });
+            if (rPostMon.json && rPostMon.json.success === true && rPostMon.json.data) {
+                const d = rPostMon.json.data;
+                dbCache.monitor = d;
+                document.getElementById('kpiQueue').textContent = `${d.non_nakes.length}/${d.nakes.length}/${d.selesai.length}`;
+                document.getElementById('kpiQueueSub').textContent = `Non-Nakes / Nakes / Selesai`;
+                document.getElementById('dataUpdatedMeta').textContent = `Update server: ${d.updated_at || '-'}`;
+                // Isi sementara tabel kunjungan dari monitor jika nanti user tidak memasukkan PIN
+                dbCache.kunjungan = [...(d.non_nakes || []), ...(d.nakes || []), ...(d.selesai || [])];
+                upsertCheck({
+                    id: 'post_mon', title: '4. POST getMonitor (Uji CORS & doPost)', status: 'ok',
+                    http: rPostMon.status, ms: rPostMon.ms,
+                    message: `CORS & POST berjalan mulus. Update server: ${d.updated_at || '-'}.`,
+                    detail: rPostMon.json
+                });
+            } else {
+                upsertCheck({
+                    id: 'post_mon', title: '4. POST getMonitor (Uji CORS & doPost)', status: 'fail',
+                    http: rPostMon.status, ms: rPostMon.ms,
+                    message: (rPostMon.json && rPostMon.json.message) || rPostMon.networkError || 'POST gagal.',
+                    fix: diagnoseTransportError(rPostMon) || 'Pastikan frontend mengirim POST dengan header Content-Type: text/plain;charset=utf-8.',
+                    detail: rPostMon.json || rPostMon.rawText.slice(0, 800)
+                });
+            }
+            setProgress(60);
+
+            // 5a. Uji penolakan PIN salah (memastikan endpoint petugas terkunci)
+            upsertCheck({ id: 'auth_deny', title: '5a. Keamanan: Uji Tolak PIN Salah', status: 'run', message: 'Memastikan endpoint petugas terkunci...' });
+            const rDeny = await smartFetch({
+                method: 'POST', url,
+                bodyObj: { action: 'getPosyanduList', payload: {}, pin: '__TEST_WRONG_PIN_000__' },
+                label: 'POST getPosyanduList (PIN salah)'
+            });
+            if (rDeny.json && rDeny.json.success === false && rDeny.json.code === 'AUTH_REQUIRED') {
+                upsertCheck({
+                    id: 'auth_deny', title: '5a. Keamanan: Uji Tolak PIN Salah', status: 'ok',
+                    http: rDeny.status, ms: rDeny.ms,
+                    message: 'Endpoint petugas terlindungi dengan baik (PIN salah ditolak dengan kode AUTH_REQUIRED).',
+                    detail: rDeny.json
+                });
+                const ka = document.getElementById('kpiAuth');
+                ka.textContent = 'TERKUNCI';
+                ka.className = 'k-val status-ok';
+                document.getElementById('kpiAuthSub').textContent = 'PIN aktif di server';
+            } else if (rDeny.json && rDeny.json.success === true) {
+                upsertCheck({
+                    id: 'auth_deny', title: '5a. Keamanan: Uji Tolak PIN Salah', status: 'warn',
+                    http: rDeny.status, ms: rDeny.ms,
+                    message: 'Endpoint petugas terbuka TANPA PIN!',
+                    fix: 'Pastikan PETUGAS_PIN diisi di Script Properties atau DEFAULT_PETUGAS_PIN tidak dikosongkan di Code.js.',
+                    detail: rDeny.json
+                });
+                const ka = document.getElementById('kpiAuth');
+                ka.textContent = 'TERBUKA';
+                ka.className = 'k-val status-warn';
+                document.getElementById('kpiAuthSub').textContent = 'Tanpa proteksi PIN';
+            } else {
+                upsertCheck({
+                    id: 'auth_deny', title: '5a. Keamanan: Uji Tolak PIN Salah', status: 'fail',
+                    http: rDeny.status, ms: rDeny.ms,
+                    message: (rDeny.json && rDeny.json.message) || rDeny.networkError || 'Gagal memverifikasi proteksi PIN.',
+                    fix: diagnoseTransportError(rDeny),
+                    detail: rDeny.json || rDeny.rawText.slice(0, 800)
+                });
+            }
+            setProgress(70);
+
+            // 5b. Uji dengan PIN user (initPendaftaran)
+            if (!pin) {
+                upsertCheck({
+                    id: 'auth_ok', title: '5b. Akses PIN Petugas & Baca posyandu/peserta', status: 'skip',
+                    message: 'Dilewati karena kotak PIN masih kosong. Masukkan PIN Petugas lalu jalankan ulang untuk memeriksa sheet posyandu, peserta, dan seluruh riwayat antrean.'
+                });
+                upsertCheck({ id: 'antrean_all', title: '6. Cek Antrean per Status & Routing Error', status: 'skip', message: 'Memerlukan PIN Petugas.' });
+                document.getElementById('kpiPosyandu').textContent = '-';
+                document.getElementById('kpiPeserta').textContent = '-';
+            } else {
+                upsertCheck({ id: 'auth_ok', title: '5b. Akses PIN Petugas (initPendaftaran)', status: 'run', message: 'Mengambil posyandu & peserta...' });
+                const rInit = await smartFetch({
+                    method: 'POST', url,
+                    bodyObj: { action: 'initPendaftaran', payload: {}, pin },
+                    label: 'POST initPendaftaran'
+                });
+                if (rInit.json && rInit.json.success === true && rInit.json.data) {
+                    dbCache.posyandu = rInit.json.data.posyandu || [];
+                    dbCache.peserta = rInit.json.data.peserta || [];
+                    document.getElementById('kpiPosyandu').textContent = dbCache.posyandu.length;
+                    document.getElementById('kpiPeserta').textContent = dbCache.peserta.length;
+                    const ka = document.getElementById('kpiAuth');
+                    ka.textContent = 'PIN VALID';
+                    ka.className = 'k-val status-ok';
+                    document.getElementById('kpiAuthSub').textContent = 'Akses menu 1–3 OK';
+
+                    const stPos = dbCache.posyandu.length === 0 ? 'warn' : 'ok';
+                    upsertCheck({
+                        id: 'auth_ok', title: '5b. Akses PIN Petugas (initPendaftaran)', status: stPos,
+                        http: rInit.status, ms: rInit.ms,
+                        message: `PIN diterima! Terbaca ${dbCache.posyandu.length} Posyandu & ${dbCache.peserta.length} Peserta.` + (dbCache.posyandu.length === 0 ? ' Sheet posyandu masih kosong!' : ''),
+                        fix: dbCache.posyandu.length === 0 ? 'Isi minimal 1 baris di sheet posyandu agar dropdown pendaftaran bisa dipilih.' : '',
+                        detail: { posyandu_count: dbCache.posyandu.length, peserta_count: dbCache.peserta.length, sample_posyandu: dbCache.posyandu.slice(0, 3) }
+                    });
+                } else {
+                    const isWrongPin = rInit.json && rInit.json.code === 'AUTH_REQUIRED';
+                    if (isWrongPin) {
+                        const ka = document.getElementById('kpiAuth');
+                        ka.textContent = 'PIN SALAH';
+                        ka.className = 'k-val status-error';
+                        document.getElementById('kpiAuthSub').textContent = 'Cek ulang PIN';
+                    }
+                    upsertCheck({
+                        id: 'auth_ok', title: '5b. Akses PIN Petugas (initPendaftaran)', status: 'fail',
+                        http: rInit.status, ms: rInit.ms,
+                        message: (rInit.json && rInit.json.message) || rInit.networkError || 'Gagal memuat initPendaftaran.',
+                        fix: isWrongPin ? 'PIN tidak cocok dengan PETUGAS_PIN di Script Properties / Code.js.' : diagnoseTransportError(rInit),
+                        detail: rInit.json || rInit.rawText.slice(0, 800)
+                    });
+                }
+                setProgress(82);
+
+                // 6. Ambil semua status antrean (termasuk SELESAI lintas tanggal)
+                upsertCheck({ id: 'antrean_all', title: '6. Cek Antrean per Status (kunjungan)', status: 'run', message: 'Memeriksa 3 status antrean...' });
+                const statuses = ['MENUNGGU_NON_NAKES', 'MENUNGGU_NAKES', 'SELESAI'];
+                const combined = [];
+                const statusCounts = {};
+                let antreanErr = null;
+                for (const st of statuses) {
+                    const rA = await smartFetch({
+                        method: 'POST', url,
+                        bodyObj: { action: 'getAntrean', payload: { status: st }, pin },
+                        label: `POST getAntrean (${st})`
+                    });
+                    if (rA.json && rA.json.success === true && Array.isArray(rA.json.data)) {
+                        statusCounts[st] = rA.json.data.length;
+                        combined.push(...rA.json.data);
+                    } else {
+                        antreanErr = (rA.json && rA.json.message) || rA.networkError || `Gagal status ${st}`;
+                        break;
+                    }
+                }
+                if (antreanErr) {
+                    upsertCheck({
+                        id: 'antrean_all', title: '6. Cek Antrean per Status (kunjungan)', status: 'fail',
+                        message: antreanErr,
+                        fix: 'Pastikan PIN valid dan tab kunjungan memiliki header lengkap.'
+                    });
+                } else {
+                    dbCache.kunjungan = combined;
+                    upsertCheck({
+                        id: 'antrean_all', title: '6. Cek Antrean per Status (kunjungan)', status: 'ok',
+                        message: `Total ${combined.length} baris kunjungan terbaca — Non-Nakes: ${statusCounts.MENUNGGU_NON_NAKES}, Nakes: ${statusCounts.MENUNGGU_NAKES}, Selesai: ${statusCounts.SELESAI}.`,
+                        detail: statusCounts
+                    });
+                }
+                setProgress(92);
+
+                // 7. Uji Routing Error Action Tidak Dikenal
+                const rBad = await smartFetch({
+                    method: 'POST', url,
+                    bodyObj: { action: '__diag_invalid_action__', payload: {}, pin },
+                    label: 'POST action tak dikenal'
+                });
+                if (rBad.json && rBad.json.success === false && /tidak dikenal/i.test(String(rBad.json.message || ''))) {
+                    upsertCheck({
+                        id: 'routing_err', title: '7. Penanganan Error Action Tidak Dikenal', status: 'ok',
+                        http: rBad.status, ms: rBad.ms,
+                        message: `Server merespons error JSON bersih: "${rBad.json.message}"`,
+                        detail: rBad.json
+                    });
+                } else {
+                    upsertCheck({
+                        id: 'routing_err', title: '7. Penanganan Error Action Tidak Dikenal', status: 'warn',
+                        http: rBad.status, ms: rBad.ms,
+                        message: 'Respons untuk action tak dikenal tidak sesuai ekspektasi.',
+                        detail: rBad.json || rBad.rawText.slice(0, 500)
+                    });
+                }
+            }
+
+            // 8. Audit Integritas & Privasi
+            detectAnomalies();
+            renderPosyanduTable();
+            renderPesertaTable();
+            renderKunjunganTable();
+            const anomErr = dbCache.anomalies.filter(a => a.sev === 'ERROR').length;
+            const anomWarn = dbCache.anomalies.filter(a => a.sev === 'WARN').length;
+            upsertCheck({
+                id: 'integrity', title: '8. Audit Integritas Relasi & Privasi Data',
+                status: anomErr > 0 ? 'fail' : (anomWarn > 0 ? 'warn' : 'ok'),
+                message: dbCache.anomalies.length === 0
+                    ? 'Tidak ada referensi yatim, duplikat, antrean lama, maupun kebocoran NIK/No. HP/Alamat.'
+                    : `Ditemukan ${anomErr} error dan ${anomWarn} peringatan data. Lihat tab "Anomali Data" di bawah.`,
+                fix: anomErr > 0 ? 'Periksa tab "Anomali Data" dan perbaiki baris terkait di Google Sheet atau Code.js.' : ''
+            });
+
+            document.getElementById('envLastRun').textContent = new Date().toLocaleTimeString('id-ID', { hour12: false });
+            setProgress(100);
+            setOverallBadge();
+            showToast('Pemeriksaan diagnostik selesai.');
+        } finally {
+            isRunning = false;
+            document.getElementById('btnRunAll').disabled = false;
+        }
+    }
+
+    async function runQuickPing() {
+        const url = getApiUrl();
+        if (!url) return showToast('Isi URL Web App terlebih dahulu.', true);
+        const r = await smartFetch({ method: 'GET', url, label: 'Quick GET Ping' });
+        if (r.json && r.json.success) {
+            showToast(`ONLINE (${r.ms} ms) — ${r.json.service || 'API OK'}`);
+            upsertCheck({
+                id: 'get_ping', title: '2. Koneksi GET Dasar (Status Server)', status: 'ok',
+                http: r.status, ms: r.ms, message: `Online — ${r.json.timestamp || ''}`, detail: r.json
+            });
+        } else {
+            showToast('Ping gagal! Cek log konsol.', true);
+            upsertCheck({
+                id: 'get_ping', title: '2. Koneksi GET Dasar (Status Server)', status: 'fail',
+                http: r.status, ms: r.ms,
+                message: r.networkError || 'Respons bukan JSON online.',
+                fix: diagnoseTransportError(r),
+                detail: r.json || r.rawText.slice(0, 600)
+            });
+        }
+        setOverallBadge();
+    }
+
+    async function runWriteValidationTest() {
+        const url = getApiUrl();
+        const pin = getPin();
+        if (!pin) return showToast('Masukkan PIN Petugas untuk uji validasi write API.', true);
+
+        const tests = [
+            { action: 'prosesPendaftaran', payload: { posyandu_id: '' }, expect: /Lokasi Posyandu/i },
+            { action: 'updateNonNakes', payload: { kunjungan_id: '' }, expect: /ID kunjungan/i },
+            { action: 'updateNakes', payload: { kunjungan_id: '' }, expect: /ID kunjungan/i }
+        ];
+        let allOk = true;
+        const results = [];
+        for (const t of tests) {
+            const r = await smartFetch({ method: 'POST', url, bodyObj: { action: t.action, payload: t.payload, pin }, label: `Dry-Run ${t.action}` });
+            const pass = r.json && r.json.success === false && t.expect.test(String(r.json.message || ''));
+            if (!pass) allOk = false;
+            results.push({ action: t.action, pass, ms: r.ms, message: (r.json && r.json.message) || r.networkError || 'Error' });
+        }
+        upsertCheck({
+            id: 'dry_run', title: 'Uji Validasi Write API (Tanpa Menulis Data)', status: allOk ? 'ok' : 'fail',
+            message: allOk
+                ? 'Ketiga endpoint tulis (prosesPendaftaran, updateNonNakes, updateNakes) merespons validasi LockService dengan benar tanpa mengubah baris di Sheet.'
+                : 'Salah satu endpoint tulis tidak memberikan respons validasi yang diharapkan.',
+            detail: results
+        });
+        showToast(allOk ? 'Validasi Write API OK (0 baris berubah).' : 'Ada masalah pada validasi Write API.', !allOk);
+        setOverallBadge();
+    }
+
+    async function runSetupCheck() {
+        const url = getApiUrl();
+        const pin = getPin();
+        if (!pin) return showToast('Masukkan PIN Setup terlebih dahulu.', true);
+        if (!confirm('Menjalankan setupDatabaseSheets akan memverifikasi tab posyandu, peserta, kunjungan dan membuat tab/header HANYA jika belum ada atau kosong. Data lama tidak dihapus. Lanjutkan?')) return;
+
+        const r = await smartFetch({ method: 'POST', url, bodyObj: { action: 'setupDatabaseSheets', payload: {}, pin }, label: 'POST setupDatabaseSheets' });
+        const ok = r.json && r.json.success === true;
+        upsertCheck({
+            id: 'setup_db', title: 'Verifikasi / Inisialisasi Struktur Sheet', status: ok ? 'ok' : 'fail',
+            http: r.status, ms: r.ms,
+            message: (r.json && r.json.message) || r.networkError || 'Gagal menjalankan inisialisasi.',
+            fix: ok ? '' : diagnoseTransportError(r),
+            detail: r.json || r.rawText.slice(0, 600)
+        });
+        showToast(ok ? 'Struktur sheet terverifikasi.' : 'Gagal setup sheet.', !ok);
+        setOverallBadge();
+    }
+
+    // ===================== PLAYGROUND MANUAL =====================
+    function updatePlaygroundTemplate() {
+        const action = document.getElementById('pgAction').value;
+        const methodSel = document.getElementById('pgMethod');
+        const payloadEl = document.getElementById('pgPayload');
+        const warn = document.getElementById('playgroundWarn');
+        const mutating = ['prosesPendaftaran', 'updateNonNakes', 'updateNakes', 'setupDatabaseSheets'].includes(action);
+        warn.style.display = mutating ? 'block' : 'none';
+
+        if (action === 'ping' || action === 'monitor') {
+            methodSel.value = 'GET';
+            payloadEl.value = '{}';
+            document.getElementById('pgUsePin').checked = false;
+            return;
+        }
+        methodSel.value = 'POST';
+        document.getElementById('pgUsePin').checked = action !== 'getMonitor';
+
+        const templates = {
+            getMonitor: {},
+            initPendaftaran: {},
+            getPosyanduList: {},
+            getPesertaList: {},
+            getAntrean: { status: 'MENUNGGU_NON_NAKES' },
+            prosesPendaftaran: { posyandu_id: '', peserta_id: '', nama: '' },
+            updateNonNakes: { kunjungan_id: '', berat_badan_kg: '', tinggi_badan_cm: '' },
+            updateNakes: { kunjungan_id: '', sistolik_mmhg: '', diastolik_mmhg: '', gula_darah: '' },
+            setupDatabaseSheets: {},
+            aksi_tidak_dikenal_test: {}
+        };
+        payloadEl.value = JSON.stringify(templates[action] || {}, null, 2);
+    }
+
+    async function sendPlayground() {
+        const url = getApiUrl();
+        const method = document.getElementById('pgMethod').value;
+        const action = document.getElementById('pgAction').value;
+        const usePin = document.getElementById('pgUsePin').checked;
+        const pin = usePin ? getPin() : '';
+        const out = document.getElementById('pgOutput');
+        const meta = document.getElementById('pgMeta');
+
+        if (['prosesPendaftaran', 'updateNonNakes', 'updateNakes'].includes(action)) {
+            if (!confirm(`Aksi "${action}" dapat mengubah data Google Sheets asli. Yakin kirim request ini?`)) return;
+        }
+
+        let targetUrl = url;
+        let bodyObj = null;
+        if (method === 'GET') {
+            if (action === 'monitor') targetUrl = url + (url.includes('?') ? '&' : '?') + 'action=monitor';
+        } else {
+            try {
+                const payload = JSON.parse(document.getElementById('pgPayload').value || '{}');
+                bodyObj = { action, payload, pin };
+            } catch (e) {
+                out.textContent = '// JSON Payload tidak valid: ' + e.message;
+                return showToast('JSON Payload tidak valid!', true);
+            }
+        }
+
+        out.textContent = '// Mengirim request...';
+        const r = await smartFetch({ method, url: targetUrl, bodyObj, label: `Playground ${method} ${action}` });
+        meta.textContent = `HTTP ${r.status || 'ERR'} • ${r.ms} ms • ${r.contentType || '-'}`;
+        if (r.json) {
+            out.textContent = JSON.stringify(r.json, null, 2);
+        } else {
+            out.textContent = (r.networkError ? `ERROR: ${r.networkError}\n\n` : '') + (diagnoseTransportError(r) ? `DIAGNOSIS: ${diagnoseTransportError(r)}\n\n` : '') + (r.rawText || '(kosong)');
+        }
+    }
+
+    // ===================== EKSPOR LAPORAN =====================
+    function buildReportText() {
+        const lines = [
+            '=== LAPORAN DIAGNOSTIK SISTEM POSYANDU ===',
+            `Waktu       : ${new Date().toLocaleString('id-ID')}`,
+            `Origin      : ${window.location.origin}`,
+            `URL API     : ${getApiUrl()}`,
+            `Online      : ${navigator.onLine}`,
+            `JS Errors   : ${runtimeErrors}`,
+            '',
+            '--- HASIL PEMERIKSAAN ---'
+        ];
+        checkResults.forEach(c => {
+            lines.push(`[${c.status.toUpperCase()}] ${c.title}${c.http ? ` (HTTP ${c.http})` : ''}${typeof c.ms === 'number' ? ` (${c.ms} ms)` : ''}`);
+            lines.push(`   ${c.message}`);
+            if (c.fix) lines.push(`   Solusi: ${c.fix}`);
+        });
+        if (dbCache.anomalies.length) {
+            lines.push('', '--- ANOMALI DATA ---');
+            dbCache.anomalies.forEach(a => lines.push(`[${a.sev}] ${a.area}: ${a.msg}`));
+        }
+        lines.push('', '--- LOG TERAKHIR ---');
+        logs.slice(-40).forEach(l => lines.push(`[${l.time}] [${l.level}] ${l.message}`));
+        return lines.join('\n');
+    }
+
+    async function copyReport() {
+        const txt = buildReportText();
+        try {
+            await navigator.clipboard.writeText(txt);
+            showToast('Laporan diagnostik disalin ke clipboard.');
+        } catch (e) {
+            const ta = document.createElement('textarea');
+            ta.value = txt;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast('Laporan disalin (mode kompatibilitas).');
+        }
+    }
+
+    function downloadReport() {
+        const blob = new Blob([buildReportText()], { type: 'text/plain;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `diagnostik-posyandu-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.txt`;
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast('Laporan diunduh.');
+    }
+
+    // ===================== INIT =====================
+    (function init() {
+        const savedTheme = localStorage.getItem('posyandu_diag_theme');
+        if (savedTheme === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+            document.getElementById('btnTheme').textContent = '🌙 Mode Gelap';
+        }
+        const savedPin = sessionStorage.getItem('posyandu_diag_pin');
+        if (savedPin) {
+            document.getElementById('pinInput').value = savedPin;
+            document.getElementById('rememberPin').checked = true;
+        }
+        document.getElementById('rememberPin').addEventListener('change', (e) => {
+            if (!e.target.checked) sessionStorage.removeItem('posyandu_diag_pin');
+        });
+        document.getElementById('pinInput').addEventListener('input', () => {
+            if (document.getElementById('rememberPin').checked) {
+                sessionStorage.setItem('posyandu_diag_pin', document.getElementById('pinInput').value.trim());
+            }
+        });
+        if (!getApiUrl()) document.getElementById('apiUrl').value = DEFAULT_URL;
+        refreshEnv();
+        addLog('INFO', 'Alat diagnostik siap. PIN tidak disimpan di kode sumber (aman untuk repo publik).');
+    })();
+</script>
+</body>
+</html>
