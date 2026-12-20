@@ -1,0 +1,3565 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Sistem Posyandu Terintegrasi v2 — Pendaftaran, Pengukuran Non-Nakes, Pemeriksaan Nakes, Monitor Antrean Real-Time, dan Laporan Harian.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Sistem Posyandu v2</title>
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzBmMTcyYSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwNjRlM2IiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImFjYyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMzRkMzk5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzE0YjhhNiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMDgiIGZpbGw9InVybCgjYmcpIi8+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIxNjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNhY2MpIiBzdHJva2Utd2lkdGg9IjIwIiBzdHJva2Utb3BhY2l0eT0iMC4zNSIvPgogIDxyZWN0IHg9IjIxNiIgeT0iMTI4IiB3aWR0aD0iODAiIGhlaWdodD0iMjU2IiByeD0iMjIiIGZpbGw9InVybCgjYWNjKSIvPgogIDxyZWN0IHg9IjEyOCIgeT0iMjE2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjgwIiByeD0iMjIiIGZpbGw9InVybCgjYWNjKSIvPgogIDxwYXRoIGQ9Ik0xNjggMjU2IGg0NiBsMjAgLTM4IGwzMiA3NiBsMjQgLTM4IGg1NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGYxNzJhIiBzdHJva2Utd2lkdGg9IjE0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg==">
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAABQQklEQVR4nO29eXwd1Xk+/rznzNz9al8tWZZ3Gy/Y2BgwZsdm3wKE0ARCUkhSmqRpmja/pk2TNmlCmjbtt79m30i+pCQkgSTsuw0Gg8EGvMuLLMuSta9Xd5055/3+MXOvrmxZlmzJkoyez2cwkubOnDvzvu953uW8h3B6IIBLBLDBzv5lqHxeESuczYyVAJcAdAGBTSaaR0AOAAZAp2mMUxgbMABioJeY9zLIAngTQK1EeJsk3utr2ts+8COXGMAGDUCP9eDGWrgknC/B6Z/DJXPOZYi1DKxhxjIiKiFyhsHp05gHu9YUJjvc90yu2DEzmLmVCO8SsJGgn4+07n8LgEp/AoDI+nn0hzRG15VwhF4DQLBk3lImcTeYryXCQiIBOF8errSnNZ2y/p2y/GcWGP2GMP2vAIiICCACswYzdoPoKWL9y2jr3m3954EwBoow2kIm3H9dwV+wlpn/lgiXkxCSWTtqD1auOUh/sSm8f+EaQGaApKMPAqy1YsZLRPTtaOue591zB8jXaGC0hG/AVJUWfCFoLQAwawBsAyTQ/yWmMIXBoAHWABlEjqhozc8fpQhHU+uTxmgogICrkf7SuecRxNcEMoKfHuSUpZ/CSJGmxkQkBABo8PMM/eV4y7433XMysneyOEVrfHtaE41g8dyvChYbBWgts9bMWrnXl5gS/imMHARHdgSzVsxaC9BawWJjsHjuVwEYALQrg6d0k5OFBKACRbPPIWF8j4Q4z5F5VgCd0qBcMGjAFDcVEp2s4NEKajiyRUKCtX6TtX1/rP3AVriyeDJXPJlBZfh+oGTevUTiOwSEmZXtCv7JfVHKihIwBJjB6a80FRadnHAlgYQT5YHIivbxSSsEA6yIpMFAhFl/Pta69yc4Sb9gpIPIcK5g8bwfkJCfZD4Fq58WeoaAZrByxk4eockjY0ZesAWANktzmkTQE2XN0smpTGGig7USVkPPDEDD7okXc8IOckp5HI+QQJIAcjj+ySmDOxuQBGv1w2jb3k+5fxiRXzCSGwsAurBwfjgh+b9IyI+zVmmeP7IvQO4AFQtWDJIEmedvNstz63xzy2qD582s884u6QkuLu8RXo828vKSJjxqzLIhUxh1MDRZ3e1+AIjtasxJHeoM9W2urYrvPDIrebh7purqm84pLVxlcOguj9gnZQCahJSs1c98ij7X0VETwQiUYLiCKwDo3NyqfNvrf4aEWMXatgEyRjRcV+PZYgIYRn6gxTundEfo4rnb869fUhdYWtHrQdiyEJeqM+KJ7GjIg6VFdGd9qY4kfe5DmvIDJjLS78iQOri4okn4vLb/rGndZmHQ8npyUxZSMl7XHOx9dntl74t7zortPLJUtUZmsmKQKRwZGbEisE3CMFjrzUYyfnVPT30XhqkEwxEmAkDl5eW+XpWznkicy2xbAJkjGSEIYEsTiOCpzNuTu3bRKwW3rqgJnT+vw4ChI7UN4diWA8WRbfXTYzVNc+2OvjK7L1ECpTyc0gGe8gMmFQgAmTIBSbYR8rWI3EC7f1bp/tDSqkOhc2a0BpfO6hYwdLS2Pqfrt2/P7n5y2wWJmpZz2dLSVYQRGju2iAyTWb+VI3svbWpqSmBg9vm44zzR3yUAO1gy70ES8qOsRyj8BA3Fgpnhqczfk3fjsheLP3nRTn9FedTu7Pa2/2lLdc/rNYvi+5qX2t3xCraUJ31np3SE0qOc0oDJBleAneS/8yuSpGXI1+KdUbQrfO6s7YU3LN8fmFMVsaO9nvaHNs3q+NVblyb2NJ3HmgUZNMLZgC0Shsla/SLauvceOKFShSFk5wQKcIkBbLCDxfN+QFJ+coS0h0FgtrQQAU9P3i1nP1b+99e96SsvjqfqWgIt/7txcdcrNWus5q6z2NYGiNxoQda01W8BpmjP5ER/7Q9l/s8JeDCDBMEoCB0MLa9+o+wjF20OrpjZrRMJ2fLdlxa2/mTjrXZLpHrks4FLh1TaMXZk+HhnD3VRJ85fPOdjQpo/Y61sOBp1YhAYmolthn9JxevT/vHaP+WtXdRiNXb7mn/56uKul3ZekWruWQBGfzRg1GLFU5gESDu9xJoJDBi5/qbw+bNfLvuzi94Krqjuiu06nHvka09d0vvi7pvBLCBHNBvYJKShlfXxWNv+n2OIPMHxBE4A0MGSeUsBeh1gH4Yb7SFotlmQIZJ5Nyz9/fRv3vyKDAWt9t+/Vd36603XJuraVgAAiZP2/KdwZoFdgylYM4zCcF3RdcsfL7/3ku0U8Ojm//PCorYfbPiI3ZsoJlMMVwncMgpKALzarSod1CkeTKAJuF0AtSJYEtlMJJa5ZQ0njvO7wi/D3vbSv7r8wbLPXbnLbop46v/tiYu71+/6AFvKR4boj/1PYQr9cCizYgEAwcWV66v+/sY/BBZV9Ha/sKu04Yu//2jqcNeCESiBIhKSWb8bbQ2vAmZp4LfHJMoGUYDbJfBbFSye+1WSxleGzfsJmi0tjOLQ4Rnf/8j/5FwwuyO69VBe/b8/+YH43qbVJE82xDWF9xUcVsCstDCLwwcrPnH5Q/nXn1Nv9UbN2g//9K74tsYLyCMUeBgGOeMP2P8cbdv31bRsD7zdQDjx/qLZK2xpbAJzunx5aOpztPCvmt3RvWFXaf23Hv+k3d5X5WrtFMefwvBB0KxYkCljZfdc8sOyj6zebSUtWXvnj+92lWA4xtShQkTaUPYFPe0HtuAoKjSoAgSK560XQlwyLOrj0h6jKHh4xvc/8j95ly1obfzeC4tbfrbhPp20c2hkzssUptAPgoZmxyhfvuiRWV+744VUX9SsvfPHd8e3N14wTDqkiITUWm+Ite29FEMogASggqXzLwXoZQxP+JltJhH2ds782T3fylk1u6Pl5xsWHvnZy/ezpf1Twj+FUQADAGumvMsX/ab6Sze9pCTR/mv/z/2J/W1LhzkTKJCQAF8WbalZj6yoUPYH3Rvprww34AoNJoNSZZ+54mc5Fzi0p+nBDZ/ElPBPYfTgpEMF6e6Xdt7R9PMNZ5shn1XxrVt/ZRQGm9hmcVTZ/HEvwlp/xf0xc35aQCUAHSydfxkJeam7kmsY1l+LvOuXPFr2+XW7Yu/W59Z/6/FP6qQdGmHMdgpTOBEIzup5bv3tmx9tfWjjvLzLFrSWfu6KX5JBKWjHdg/xecmsNQl5abB0/mVwKJAE+hUgbf2/TFk/DzEczZYW/sXT3qz6tzteVi29Zv0Dj99ht/dVTVn+KYwRCALMKTvY/PNX7u5740BByacu25t3/ZJHoUDDmAXYnQW+nP4ZcBTASXqVzlpMJC5i1oyhrT9DsxABs2/al294TAQ8dt03/3hZbH/zKjKFmhL+KYwZGIIkabsnVl7/wON3qOYeT8UDt683q/Jr2NJiQBnNsZDMmonERcHSWYvhzAJCACskALA27iEhDPSvwxocbneWvBuXP5q3dmFL+2NvVfds2P0BEmIquTWFsQdDkCF0bH/zqob//7nzvUWhZMlnLv+t8BhxaIfqD/FhRUIYrI17nJ9XSAFssYEVJohvcKg/HV+IHepDZmXu/vJ/vHZTorHb1/rQazeypT0QU2t2p3DaQBDEXRt2Xt/98p6S0o9fciBwXvUGtvUJqBAJ1hogvgFYYQJbbAGAwyXRFYLkXKcfy5BWnIgIeTcue85XXhxv+78blyTqO86e4v3HRboeXWcd6gRH9rknrGd/X4JBJIh1JFnY8uCGyzllUfG9F70qAmbUzRsc75kJgLUgOTdcEl0BwKm7UNBXgYhcBRgcBM0Wk1mZu7f4UxfvSNS1BLpe2L7O/dsU+gU9LcTpGZHALDKHZjnkkX3uwBaRR1/7/Q0GkRAc3dmwpuuF7eX51y9pCqyc8SrbjKFnAdYgIgV9FeCWNxOw2um8QEOJMhGA8JWLN/gryqP1//q781MtvXNI0PuV+2dbZ+GueaMBRFDKGIgYfm8rDCMGAKIo/wBJocB87LMm0rqjewbbth8MgWisEgDBVkFHKbKu7byq93PjMYKA1gkr2PabNy7Ov2rJb4o+cv7rsTcPXs6KPaDjUXIiMDsyD8AIlc0p1grLs6JCg4FZMRl5vraiDy7fY3d2ertf2X2JO4z30zrd9Awp3NpFt90xAV6zA8HAEVGQV0f5uS1iWlEzzapuIcNQYnpphHLCFpQmygtaQ92AI3Gn8NCyhTpQlwcAvP9wsWppL0Jbe4Xu6pmOSHQax5PlA5SiXyGc8b0f4MwCiO5qXN3z6r4X865Z0tQ884XtiZrmFWSK48mlcLpSY3mobE6xwcyLSFCR26p5cEEmMBSTd27p9vCqs9qbf/bcglRL91zX+p/pwp+29DRA4LzedirK2yWml++RVdMa6az5R2T1tAgFvAqWJrYswb0REwA4ZUlubnWWkba0BYa8m3DbvgjBYlppBABo7qwuwzT2UNCrOJqUurXdz9v2lqn6hnJ96Mg8bmlbyvFkOTSL95kyEARYJ1Lhzie2nl1w6TnPBFfP2ZqsaVmB48+IBDCToCJmXmSwpvOEIHLbUB0v/k8kiUNrZu8gGLp30/7FbGuTjGHXZk9GOALkCL3T0j4crBVFBXvksrPelssX1ct5Vb0AwNGk1D29Ht3cGoBmyhbizL+GMeIelpxIGgDAsbijPOlrG4YWF55zWF65+iD5zI2qvinI2/eVWm9vW66PtCxBT+98KDZcZehX4DOTJjFAFN1+eLnV3bY+77rF+7seeauX41bOEJFJTSCpNZ1nQFD5kJd3F7XLHF9b/o3LaqO1B3Ni+5qWDu0uTGo4kTDX2lPA10TlJVvl2Qu3GOsu2CsKC5IciRu6p9ej6hpDmU8dT8i1pswBOEI8FERW46+0Ag1yXe7p9XBXtxeaCR5TidXLG/zXXVzLseQf1IY3Z1hvb1+mDzWuRG/fXDAIIjMrnFmKwE5k0mrrnd39/I6KgttX1nur8vfEdzWvInlcGuRAULlBGqvYec7HPZEVwyzPPRhYWtHb9shbM+zu2DQnaHQGPci04GsWEKRRkLvTWL7oeWPthTvk3Bm93B01dUenT3XVe9NW+BjBzAi7a6k9HkWGoSkYsOH1KGhNFPAqSHHcKAVHk84sbNmCI30OhUokHL8gfV0h+o/053p6Paqr2wsA4vzlDf5rLq7VHT1Pqhden2O9sfVybm5fBVv5zkBFIBBYp5Q38u6hGSW3X7Hft6DsQHx386qhPsNgkMYqA8NZ6E6AZ0FprYHcVOy9+ipWbJJjqc6EB5gt+Iqml230XHH+M3LNeYco7LfVkTa/qqnLzQi9R/RnyrUm2EpkhD0cskRu0IIQzAlL6CPNQR2JerBle75q68wnIZVqaJpBiWRg8MWopGlGpRMl8vmSYn51M0xTyVlVvRTwKsBxkjnSZ3IqJTP3NgydrRDc0+tRHV0+GFIbN1y+x7jpyt32lh2/U89uuFQdqL8SKTvnjFIEAgNMsf2tszTi6wMrZxzqfnzbcFaNGQYTzSceYgZgCGEIO3zuzIMKUSO2r2WOs5nHpHeAnZfvCL5N08te81x54dPG1RfVciRu6K5uLzo6fY7Qm/1Cb9siTTsoNycl8sMpTlhC1zeG9faastSOfXO5u6dEd/ZUUzxRzCkrDKUCblz/xBH8PbXOv0SAlFFIkUTA3yRyw43IDbcac6r304KZzbJ6ei8VhFPcHTV1T68HqZTzstPK4Cqqbm4NAIBcMKPTvPBzD1ubt7+onnjxikEUYXL7ckRINXfNiu4+nJNz4bymlhx/u+qKlWLw3kIEZjDRfIOc3RidXx4LR8i9ZsI7q7hHdUY8dkekbJLzf3dRviOQVFn6imftmqfSgq9qG8Iw5ACLmrH0htSiuChOYb+t6puC+rWt05Pv7VrMR1rnc6RvJpKpAjcT6cQagP7UCpGjcNldsAcHZQ6lgrBVEMlUge7sWQQAqW17AENGEAoclsVFNeKsWTvkOUsPyXlVvZxSpNs7fUgkjcx3cGkaR+Km6qr3yqryXvNf0orw0uVq38FrYWt/lu8x+V6u6wfovkRx8lBbOOfC+W0i5O20O6OlNPjXSbdcyzEwVN99p+afzDx/S3BpZXdkW0Oe6ksUT2L+n6Y7hIKcXebqlX/wfPTmd3RXxJMR/KOtPQDKDaZEYUFSd/R4rSdeWqje272Cm1uXcTxZBs0y8zgJgKCBWWAHhH4LO5Ln5j5lyn7aArYKo6v3LNXZe5baW3uL9fSr7VSUt0vOn7XFWLdmu5xf3cOdEY/u6vZCa8qeFTiRNNT++hxZWRYxv/k3/5t6cv0b9tMbbuDG1ovdgMpknA0IThM2M777SEnh1ec1mBX5DalDnQtP8Dk2MLwXwsLr0ZxIGmwr3ygM+HTDsbqaBUwjYpw97zHPX971DExDq/31OYMKvhAsykpiEILtt7eXJV9++PysqEp/8skReKBf4EdTeI7XGY9BlN5ARCKZKuKGlovthpaL1aZ3jlB5yTvG+cteNy674CCF/bZqaAkgZUl4TJVRhFRKqt21ecaKJU2eay7+7+SPH3lDbdj8YY4lKlxaNOl8PGaWKpbyEgxNYljlIsNod8KALMs5YuTlJeN7morZ0ubx08wTEumwJlF50Rvmn938kHn+0hZV1xiC1jSo4E8ri3I8YdiPv7RgQAQlHVenARZ+PKzlQMeVXIUAwPHEND5QPy118PA1qWc29Eey5lT1qvqm4DGKEOkzVVeP1/OhG7bqdRfttH708E2q5qDTjW0yzQYEBjMlDneUA4BnZsEReq3W+csQGFarQxn0RCV8th2JB5hZEk2aTSoUmCWESMiVSx/y/e2fP6vb2n1qf31ORgiADMcX00qjUJqsXz++3Nr0zvXo6lkMd0OHLEs/Eetu+hWiX0EFOnuW2C+8vkRt2togls5/2rzt2tfknKrejPJnUSPd3BqAYWjfN7/wq9Qv/7jDenr9JxFPlkLQ8JqiTRCovmQQAIz8QHQ4b2l4vT41BEMTCTHmW9ePIjQ0S4QChzw3r/2h+YG1e1VNXe4xdCdlSSrMT4j8cCr14GPnWJu23oCunsUAjrb2k8MSDlQGDQI4lqhUm967T2+ruUYsnf+052MfXE9+n60bmkJHO8tqd22eecu6nWLxnH9K/fDXf84tHasmk4NMkjKbrwzn/JFtcDE5kOH7NL1sg/fTd/1CFBfFVU1d7jF0xzC0nF/dk3r6lZmOI9hyMYDs8oGJaO1HAjci5ShyWhHiNXWrzdUr/ui568Z3dWunl/tinsyz8ZhKNzSFRHFhzP9v/993kt/56Q1qW82dANJLDieLIRgWzjQFSBetkVi5+EH/Fz/xpGpoCei2dv/RVl+UFsc42mcmv/a9G+3te27PCgWeCYJ/NJxZIT2jdfUssp58aZHaufc5887rHzPOXtCh6hpDmdCvx1ScSBoci5u+r3z6sdRDjx+wHn/xb2DbwUnlFwwDZ5ICaKeNtowZay/8H+9dH3hb1R4OD6jRcetx5JyqXuv3zy5MPb3+o+iJzs7i+KMv+Kd6tdH1ttKKoAGQPtiwLvkfP11lr1r2K+8nPvQKd3Z7OZEwsjPLqqYu17zpyl0oL/yy9cs/fhZ90WrQ5PILhsKZogCu8IuY57arHzA/dN1Otbs272jKQwG/RTlhK/H1793sTOtu3c9oc3x3sw/WDLZPbWs/kgIkBVgzRnG7WOe7CtJI2Xnq1bf+MlF3eJHn03f9UhQXxXVLW2AAJTrSEjRXnN0kioq/kfzOT750JinBmTCVZSy/57ZrHjBvXLtH7dyffwzlKSuJ6baOQPzvHvi8em/Ph0EZSziqVp+EANsKdk8MOmFBhn0wcvwjP8LOv6w07J4YOGmB5Ki/LqermiCtDzdfmvjad79iv/T6TDmnqhcpq1+4PabSLW0BUVES9X7+3m8gFDwIzSe9OfVEwmSfATSYBYWCdcbdN/23sWr5EXWoIQyft39LnJQl5fzqHuuRp89K/fGFvzwqtDeqdIeEgN0Xh6c4B/k3r0Tw7Cr4KgsBSSdFZYgIqdYeRHc1ovvlXYjta4IMuXnI0aNGDi0SpBCNzUg9/PhX1IFDv/B98RPPqpqDuQP8gq5urygvivn+6dP/kvzPB/+cj7SsmWxh0qMxmRUgQ3uMu2/6b8+FqxrUoYZwxvK7pcly4azuxLd+eLXavP0uaO0bsxcmCHYkjrxLF2LavZfBU54PthTYOu72VMNCID+I4OLpKLxuOdp+9yZaf70JZEonNzG6/oEEkQazV73x7ifif/2NGb4vf+ZBjvSZGb/AMDT39Hoo4Ld8X/3s9+Nf+MY0RKKzJjMdmqwUiPs5/zUPmKuWH1EH3eQW4Ai/ECyKi+KJr/z3B9Qb790HZp9LeUb9RZEg6L4ECq9bhuov3QwjLwi7KwodS4JtBbb1SR86noLdEwOYUf7nl2Ha/WvB1pgxD6elCJHWBxuuiv/Td+7nRMKg3JxUui4KhqE5FjcRT0jvX3/8AYSCdWCWGMHu7BMJk1EBnFClYUQ9t179LfPGtXv0kZZghvakhb+kKJ74yn9+0uH7mQK1Uf++JAgqmkT43Nmo/OzVUNEkOGWDDOFYaaLs+s6RH4Ic7s+A1d6L4lvORcmHLoDqS46FT4D0XSFIcUPLRYmvf+/Luqk9QPl5yYxfYBiaEwlDVJT1+wROde2kU4LJqAAazMK4cvV3zTuv3zGo5S8pise/9O379eHmS13KM2ZxfdYMEfCi/OOXAEo7vQXEGNyKAJISdncUxbedh8DcMqh4ymnnNDaQEKTQF52Z/M5PvqQbW4NUmJ8YMBN0dPnk9LI+76c/8m0YRsStu58sZTIAJp8CKGiW4pzFv/B+9La31O7avMEsf/xL376fDzdfMtYOGgmCjiURXj4D/pkl0PGUs9fxmN0QYKUhg17kXb4InLLHRtn6IUGk0BetzihBfl4yowQeU+m2Dr+cO6vL84F1/w5BSUyybnaTSQEUNEuqKN3o/4dPPa4OHQ4PCHVqTaKoIHG6hB8A3B5LCC6pAsQwdmkYrXtaCsGF0yACHjj9XMcUA5WgqT1APp89QAmaWoLmndfvECsX/Sq9pdFYD2q0MFkUQINZUsjX4P3cPT9Vh5qC2QvCkbKkcdac7uR//OSm0yb8gLPbuSHgnV7oJKpOw0o5IgLbCmZJLoycANjWp6Now1GCSLQ69d1ffEqUFSYgBGc6Xfi8ttpdm+f/wn1PU0XpxsmUI5gMCpDurZM0b73me6KwIIFE0sgoQCJpyIWzuuPf+N41anvNneMSlx69DO3I7nl67yshSHFr54r4Fx64X1ZX9GUUAAAMqVVDS8D7uXt+SiFfw2SJDE0OBWAWYuWiX5k3XbFXN7UEM9QnZUlRWd5n/frJRWrz9o+6VZyT4TtNVkgIUvpw86XxB350vZwxPZKJDAnBSCQNUViQMG+95nsQIuF+ZkL7AxNdWJxMb2nhW/4v3Pe0qqnLzXZ6KRRIqdqGnNQfXvgstPZgEi7jm4QQEKT11h13p3735BJRWd6XUYK0P3DL2hqxdP7vJoM/MJEVwBFmKWPm3bf8Qje3+2DI/oepNVFebir1/Yc+gUSyyM1GTuTvc6YgY2CsJ9f/hdpfn0uhQGqAP1BzMNf3mXueRH5470SnQhNZYBiaSSye96h5ztIW7ot5Mrw/ZUk5d0Zv8ts/uplbO1ZO9nqUSQhnvXA8WZz6wUOfoJywNcAfcOFZd9GvQJSuBZmQVGiiKoBT55OfU+P77D1PqsONoQzvt20hSotj1iNPn6W2770jq45/CqcXjlPc0rEy8V8/u17OndGbnSnWLW0B887rd4jZVc9MZCo0kQVHm2tWPArT0AOjDYbmRNSwnnj53vQON5ji/eMFxx/YVnOb/exrM6gwJytTLLU+3Bwwb7/mSXiNHmBiZoknogIoMAuaVrLJc/ctW52F2+6KrpQl5cyKvuSPfnsV98Wqpnj/uMPteK19qT88d6fIzenf/EMI5r6Yx1i5uE0uO+t3blfsKQUYBgSIbM+6ix7nnl4z05FAa6LCnIT9zMZqvb3mtinqM2EgQC4V+u5Dl8rpFQOiQupgY8j84HWvUsDb7Pa5m1BUaKIJkHIaWBW/aVx7yQHd1u3PWH9bCVFUkEw9+dIHoLQPUyHPiQQCEau3tt+qWtqOaUAgK8qjYumCJwbdF22cMdEUYHDrb9tCTCuNpn7++xV8pPV81/pPRX0mDpyWKfFkqfWjh2+SM4+aBRqbgubt1250Z4EJ5RBPJAVwrX/JG8dYfwBQmqyNW27BxBrzFPohIIjV/vqr7Le2lwzIDQycBcZ5mAMxkYRJAKTNK89/6ljrXxa1fvfUMnT3LjjT+tKcQXD4vWUH7ceeWycqSuKwVaZiVDU2Bc1br34Nfm8bJlBEaKIIkgYzIT+8x7jo/Drd0eMbYP2TKWlteuemcRzfFIYHZxY4cPhK67V3y46ZBaor+mR1xUZoBiYIDZooCgAwYCxf9CwF/P2ryG1biLKSmPX0hvlT1n9SID0LhNTzr6wR08timVnAkFq3dnrlVZe8DCmSmCCzwEQQJqeC0+9tMdat2a5a2gZwf/KZ2n7jnSuyzp3CxAaBiPWB+otVzcH+4kUhmHv7vMaqxS1UWrjVjQiN+ywwERRAQzNERckWOXdGL9y9cZ1qz2DKev3dcm5uWzVV6jxpIEBgjiam2c++ulSWFscz2WFBTJAsF855wz133MOiE0GgCAQtlyzcwpG40e/8KiHKixLqpddXQ2kP+nc0nDyYYBGP0woC1PaaS9my+mVMCNZtHT554Tl74PF0YwLQoPFWAKfoLRw4bFx1UY1ube+nP4bUur3Hqw41npvudj+eAx0RNDtdHAwJ1+F7v4FAxNzVu8DeurOUQsFUumkBx+KmsWxhhygvfmsiOMPjrQAMBkRx4S5RmJvMOEy2LURJUdx+esMCRKIzJ5XzqxnC7wE0YHfHIILe07JWeILB4fe28qmXXl8tyosSmXcriJGwhZg1fedEMGzjLVQO/Vm68G2OJWV/3Q8Thf222rZ7pVs/MjnMqNYQQS9iOxtx4J6fYd8Hf4im7zznNMl6/4FAgKpvXKnbe7yZxUxpGnTRubvgMbsxzjRoPN+M49R6PL1y5eJDurPbm1nw4hZRcVPrcrfvzcQ3ocwQXhPJunYc+uzDSOxtAadstH5/PdoffB0y5AOrcQ96nE4IEDEisWp709bpIieczKZBck51D+WEa10/6X2pABqaQUV5O+Wcqt5MpwfbFiIUTNnbd5dzIlWMk21pKIRzEI39AQCaQT4T7Q++Bqs1ApnrBwRBFgTR+fstsDr6nKa2o+kYn47vlv0cRw4NzZJ37ptLBTlWhgbBCW/LmZXvuKI/bgow7t2hZVX5rgE9fjQTFeeleOvupdAsR7zcUQhAa3AsDjCD5BjWzAkCJ5IgpSCDJvrea0D3c7sgc/2ZBrbkkUg19SD2bj3yrlgAFUmc8nzmyCYDyZRzKDFmIsRau8rtAQwDGFkjLocGHWxYzgnruQzFNaTmzl6TFs3dh7e32xjHwsbxVAABAouKaY0Dwp+CmKNJqVva5o3YSRICHI+DfD4Y5yyCnDsTVF6cicqMCTSjK1iEvtYQ+n6xFdwXB+UGgQzdIRArtD5Xi+jSleBeAZxqU1sC2PbAvPdOGGqMGmOxszuN7uqF3l8HtWs/dEcXKOB3/jg8hSMQgXv7Zqq6hhyRE0pyKiUBQMfippwzo90yzQgsKx/jVN4+XgrgfFmPp5POXtDIkT4z02nM41G6vjHM3X2z3Gl3eA9FEDgWh7F4HswPXAVZWe6YyrFuHciMlJCIv3EQqZfeA4X8gMqSDs0grwfJrQfAR2IgnxdI6VOLDLmiIhbMdprjjkm+wYk9SCGANSugO3tgPbMB9vo3AY/pjP/E93Uukkrl8Xt7KujaS2u4rd3ZayCVkqKqIkJ54QPc2rHSTXS+jxSAmRD2N8qqaZH0Js3QmkQgZFnb9pTDssIYrlUQAhyNwbx4FTx33QIo5VAgYFgfP5WvAc2goB/6N8+CEkkgHMiy/nCExGMArR2gmoOQFywF98UAOoVZIP2V4snTQJ6dO1DAD+9dt0CUlyL18J8ArzncC2gwpG48UkFh/060uItiNBMFvUoU5x9ULR0rcZpaqx6N8XKCnfh/Xs5hCvttd70oYCtBBUGLd+ydB80GhpMkEcKx/OeeDe/dtwCJpMOL086bswPk2BwAEA5Av1MD9e5eIOTvF/5sB5mcDfPsTTswqjGPsfxumcN9jkqBuyMwr1gN89arwbGE8/thQtU3LRrQ3MDNB1BZyeHxzAeMa4BaFBUcgTqqn4wUrLt6Sod1ASLAtiHyc+G57WqnXbjmEb2YUwM5G1f86RU349sv8LBswFYuDWOQzwv99i5wU7tjPSdbmQQRIAU40gfzitUwFs0DxxP9hmCIT4IA7osX656omZ0P4EjcQGVZm9s76H2lAAQCU1lR84AEmOsAc3ekclhWgZwojHHeMojiAiBlDeeFjA60BoI+6Ld2Qb9TAwR9zu8EAfEkxKJZENVl4GTKOd+U0N0R6G37QV7P5C2RYAYJAeOy852Xc+KvQSAC4vEy3dwcJI9HpWcCTsQMWVXeCSnjSPsLpxnjoQBOXF/KOM2pbuHeyEAH+EhzELF4ybAcYGaQaUAsmAVY6jSWHLizTDwJ66Gn3Pv235uVgnn3tZDnLQYSKaQ3tCMQ1Fu7nITYZC2PIAKnLIiqaaD8XECd8Lk7gm0rP++tL6JgwM4kxBIJQ1RO60MocGS8EmLjSYGITGNAD3kypOaeiJdTVt4wPg0oBQqHIEqLwbZ9+iZRxUDQD/Xqu9D7GwC/17X+AogmIFctglw8G2LhTJDf61h7ZsDnhd59ENzS4TjGk40GAf3PPScEUVbs7IJ54ufOYDa4qycHXs9R79xI7982LhifGYAZCPiaxbTSCGf1+ie/X+FIa57bUHWYkWY6fbQHAMBOHD+egP3Eq4CZFmQ35Or3wnP3dQ4NmlMJqioDkm6/KFNCd/ZOfhoEDHTyhwnd0VVEUg5Meob9tsjLqR+vjPD4zQCGjA9oqqo1wetRqqmtcEK3Onetv/3sm9AHGl3rz85m2NE4jIuWgeZUOgmxcBBy+XxwKosG0RlAg0YOBgPc1VMKn6EzUT8AkILJ54mO18DGMRNMfEwECAAZhjXY2acE5tGxtsyAKcFtXbB/9yKQbcWVBoJ+GNdf5ESApADbNuTKhbD/uKH/vCwaRIW5zrnDVQStT5+NFCO38CcCCXG8d/u+qgVy1wDk11Je0EJLWwCAMx36TK0bmma4tn90Hgoz4PWAMqHHU3ipWgPhAOwfPArd1gXKDTmCLwXQE4VxzQWgOZVAb9T5XSKVoUF8qNkJf2bRIOPqC8BJy5k9hvwOzn8oFDgNIV5nrzNOWk4+ZXSUgECA7uyeMVjZC1VV1GJPrXPeaca4zQAkhH3ML6VgTiRCo3YTdsoQ1LZ9UO/tcwq6TnEmYGao594E+X1ujREBKRtUkg/jQ+v6oz4AoDQoNwS5fD6sffUgv2cADZJrzzuxgLEbcTIM2M+9Ad3cATLG0IEWBE6kIM+eC7l0rhPGHaWZgFN2aPBZXx4rC6cJ40eBjtMnkpzVX6MD7Vh//d4+pH7+R1A47ITtThEU8AOGcIRQCnA8AfO2yyGmFYG7+/qL3QhD06DWTlBBzolpkCFh/egxWI+td51uYMxYg5TgSATej90Eee4iIJ488Qw1fAz+bsexZ+i4l0OPOdIUKBw6qkrzFJDm4kSArSBKCyDXne+WB2S9S3F8GsRdvdBb90Bet8aJEg0mZEoDOUGoZ9+A9dh6UFHe2IdOpbtAy+uZnGHaEeL9s1aPR/FwywIgCNzWDWPd+RClBUBqEEuuNCgUgFw+b0A0CELC3vDOENlrN9waTcD60yugoN+ZQZR2DubR/U5HH+8TnPkzgFuXw9G406VhNGYAIrDSIK8J865rIK9d7VSfDibIBHDKglyzDPaTrzn3JwJ8HugDDeD6ZtCMMtfhzLJHikE5AVgPPwu9v+HY2SuWGBtBlQIcjY8sOjWJMREVYPSeulssR+WFMFadBaSt6KnCXSFlXLMaYtUioC/WL9hHQwggmYKYVQExtwp6xwEg4HNmj54+qHdqYM6tAsdT/eui3BJq3dYF+6nX+7PJQP9agGXznGuPdrZEEEQ0DiovBOxRV4IJp1HjpwDHc3ZpkOjQyUIQOJaEvHQF5JWrRtFiupEZZqA7cuI1s5pBHhNy5QKod2ucUxkgw4B6ezeMmy4ZOHtoBvxeqN+84IRbc4L94dbeKIybLobnM3eMuCR52CAAtgLHkqObZe/fMfKo34tx6xYwHgowdEx4RkUt9hxwzhuduznTecoevXpDQn9OYTjLGwXAqRTk8vlOLD+bBu0/igYxAX4PeH8DrD9tcLi/4gyVo5J8GLdfCY7ExoampJ8RYTSvfXpzPyPAuDnBx4sJj8lDSNcLpf891SPTLWGYAkICSFqgqjKIOZVOriBdX98Xg3qnBuRxmmk59McD+0+vAtFEf1RGCHBf3HG4i/Mz2eZRXwCT/axG/TXQse9WCkYyGRz1mw0T4xsFOnpzZcsWFAjE4ez+OOH44inBXRssVy7sr1zNokGZdQNBH/Tbu2G//BaQPVskkhCzK2Fct8ZxUk9rAeAoweuNDmb0eBzzAOOhAM4Cib5Yhao9lEsBv5WpD49GDTFvRguESGG4hOUkqhLHBYPRIOYsGtSSWSlmPfYyYGc51W521rzlEidxZp/OtQ9DYPhjIBAgKkoPc8ISA2hvd9TUbV2zx2tZ5PjNAMzH3lszweOx3RVCJ/q8Swti4I4up//PRI5fn4gGbdkNys+B2rwT+t29WSvMBBBLQi6ZDXnRcmdB/am2VTkVpJ97LA5u73JCy8MwUyBS8PsTsOxBBv9+mwEAhtZePlBfQsHggBVCckZlBAFfy7BWCAkBTiSgDtQ7JQITWgMwNA3aWgPu6YP10LNHrTBzMlPmnVc5pdfj3V6RATIN6KY26PZOp1nW0Bljx70VIinmVzdzNGoMWAHY1BJENFE6ohY4o4hx7ArBUh1pKyGft784J71AIjfcOKwFEsyAaUJtfs9doC0mdvr+eDTIY0AfaYP14BPghha3zNoNe/bFIZbNc+L+ffHxtf4AwBowDKhN74Atazg0iN3VcG2itDg6YAGUz2urhqZc2Ha6Bc5px7i2RUFbe8WgCyRyw63Du4pb7XmoEdZzr4LCwdNbMz9SZNOg2Vk0SAgglnAyxWaWRVXOCjPzzqswIWoUbGcppL1tN+xNW52iwGE2HqOgr50K8vpb4Ds7ANk4dKRkPBdAjWdXCOju3mkcTfb3hXSdIjl35l4IDG9PAK1BAR+sp9bDevF1UF6O8xgH1Mvw2B4jgZsUMy5ZDmg18JUbWS0ypQD6YjAuWg65ZDYQSx6b9Brz7+ZeX2vnOeeFofbVIfXg70cyEzk5gLKSPeQz+7XFzQFwc+u08VoOCYxvJhi6t69Kt7b74TEdGiQEc6TPpAUzmyGNGJQKYViWgQBTIvXw4+CeCMx1F4HCQYdn26de/nxCaAYzD89+kRPRoeULQPk5bgmEGKhMbpUpCnIgb74UHE+Bs6mGmxc7LXRICJBpgLWG/fpWJH/zJBCPO+0Rh1dW4kSApk87NCAC5EK1dlaPybiHifFSAAGAKZEqtrfXlHsuOPeQ7u70wTA0JxKGrJ7ei1DgMLp7Fw6rZySzQy88Aqk/vQD7vd0wVp0NObsKVJg/5n6B8JkQcpjr+AUA2wLK82GfNRPqtW1OvD97jILAkQS8t14Gc+40cFfEWX+QfX0GdCzuKN4YgYjAfVHYhxqhtuyAvXMfyDRGIvwMQMAworRodiN393gG7AFR1xjSnd1zyclpjAsbGc9iOAaz5LqGabTu4gPodn+rmaggnJKlhXtVV+/CYWeGXUGgYADc2ILUI0+CfF7H2RwrGREEHU9hxpduRmhZFVQ0BRpGgoq1hszV6LpyNhpf2TZwKQAROGXDKMlF1V1LYITbwf6suD8DZAjYkThqH/gNVCTh7EAzFt/RbTyWDr2Sz+v8fvgFhU4P2FDgsDF/Tqduc/eAc3cAtXfsKaWkVTAGIx82xlkBAK4/Mg+meCXjCAtijsQNsWDWdlVz8AaM1DHSGvCYbtsR7dTMjJVrJQgcT4HYhpQABA+v5y0BlEoifN4MmMVhqFgK5NIgkgQdsVD8ubXwVYSheuIQRlZ0iwGSDE0MxOJOVnisFICd70ihgPPDyCtpGQzIyrL3KOy3+xvjahK5ORbvOlANrT0Yxz3gxlMBCIKgmjuWqvqmYLYfoDu7vfLcs+usp1/thWXlYaQRgmw+bYztBhmO5FPGZxwWiMAJBU9lPgJLKtC7vgYiz6kPszuj8M8rRf6t50BFkgCJYxlc+mcpnPvLsdsgI+MEnxwECCznz9599B5wkIDaV7d8vIrg+gc4fnD9gESJ2rG3TISCKdi2gBCMRNKQc6p6qSh/xylvpTnWEaCT5ODsJsHyb1oG1gzVE4fdGYWnMh+ln7kCwmOAT7Sxx0SLcB07OmK/t0Wct/SQbnd8PAAO/29oCeiO7nkYR/4/rjd2oaFZ6re3nUMFOVY2DYIC5PyZb0+ErTTHAiQIui+JnCsWYsa/fxDBlTNQePtKzPnVvci5dD50NDksf2ICQ0MzZHnJO3L29AhSljMV27YQRQUJ9crmuZRIlmCcN0Af7xVhzh5SDS1LOJZ8NDNFGoZWLW1+46qLtlmb3mmhZKoUI6VBkwGCoKNJ5F69CLlXLXL4f9yCmvzCDwACgmzj/OUbubPbk01/KDdo6b0HzwI72+SO7yDHFwQiRm/fLOuVzVWU3koTABJJQ86d0SunlWydCDuKjxnImQl0NAm7Nw621Zkg/NqN/tQbl11wUHdFvAPoz4HDYX24+dzxqv/JxvgrAKChtFdvfnelKC1IZu8ozp3dHuO8Za+NZ5TgtMBdjEInvx3pRIOT/Z038xUKBfu3R03Tn41bZnM0Vula//HdpGU8b+7C3VH8yArd2uXL7CBiGFp39PiMK9ccQH54D5xFE2fmLHBmwUl+eYxe44oL3tJt7f3vVDNRwKvUtt0rx7P8IRsTQQEEiDR6o7Ps51+bK0qK4rD7a8bJ51XG8kXPjv+jmsIwoaGZxPSy180LljdzX8yTLn+mgN+y9xzM0w1Nq8c7+pPGuA/ABQMg+413roApOBMNMgytmloCxro12yngbQZjahaY+HCc3wvOfYXbO70Z628rIYoLE/aTL52HpJ2LcY7+pDFRFECAiLm5bZW9eUcp5YT6neGUJeXcGb1i6YInMI5rR6cwLCgwE5UXv2nedNk+3dbtz9T+CGKOxQ21a/8V4y/2/ZgoCpB2hj3qmfWXi/KiRMZx8phKHWwMmbdfu3FqFpjwIBDZnnUXPc49vWYm9GnbQkwri1qPPnM2ItHqiRTUmBCDcCEgiNWBw1fab20voVAgNWAWqCiPZs0CUx7BxIOCZkHlxW8a115yQLd1+zOhTwCwbGFteucmTADak42JpACOZbfskP3Yc+tERUl8wCxwuDHk+fgHX0Z+Tg2cPcSmZoGJAyfyYxpR844bfq2bsyI/aev/u6eWobt3wUSy/sAEGoiL488CWhP5fba5ZsWj4zzGKRwLDc0k51Q9a65Z3pSJ/KTRb/0nHCaaAgycBaaXxTKzgGFo3dAU8tx9y1ZRNe0lOG1VpmaB8YcGs6RQ4JDn/g//QR1sDGUqe1OWlNMr+qxHnz57Ilp/YIINxoWAIK32H1pnP/XKTCrMSWRmAUNq3dzuM++6+REYRi9Gr9vnFE4eDADG5ef/ivLyktk5HHhMpVra/PYrb31o3EZ3AkxEBXCE2taB1JMvfUCUZEWEhGDui3mMs+Z1yguWPeTmC6ZmgfGDgmYpqqa95Lnr5nd0Q1Mo4/imLClnT49Yv378Yu6NVrvtLiecvE24AbmQEKT5SOv5yR/++jxRWd6XsSyuQ+z71EfWU0XpRmiWAE7DyvcpHAWX+vgaPPd/+CHV0BLoL3nQRKFAynp9a7l6d9dtEBOP+qQxIQeVBaE2vHk3d3Z702tJnd8K1m0dPu/n7vkphXwNU1Gh0w43uSWS5q3XfE8UF8WRSsmM42srISpK4tav/nSnm/WdsKXsE1kBBIgUx5Jlqe8/dOuARRVCMMfipigsSJi3XvM9t5kuMOUPnC5oaBZy5eKHzJuu2KubWoIDqM+Mykjyx4+s4iOtq13rP4brUk8NE1kBgLRDXFN3feqhP54tqir6lcBjKt3SFjBvumKvXLXkF1NRodMGBc2Sppdt8P3Vx59V+w7lwOd1dn5xqY9dczDPXv/mPe75E9LypzHRFSDdC0RaT67/C7W/PndAbsBjKlVTl+v74iefEdWVz42bPzAe8874zHUazBI5wVrfl+//kWpqCQyI92tNlJebSv3goU8gniwZVk+nccZEVwDApUKIJ4tT33/oE5SXmxqwsYbHVKrmYK7vq3/1M5pW8tp4KAGN3kbSw4c87fsiaDALCvoavH/98QcQt2SmiQGQKVpMfvtHN3NLx0qIiRn1ORoTfoAuJAQpbu1Ymfz2j26W82f2ZKgQ4PgE3b0e719/7CcIB+tcp3jslcDdLtXq6Du9wigEVE8MerQ3sTs+NJgFpIh5brv2u3JWVS/H4mY27xeV5X2p/318qdq+946JHPU5GpNikC4cf2D73jtSv/jDMlFZ3jfAKU4kDAr7Le/n7/0GQqdHCQgAmBHdcdjd+XHseQlrDeGRiO1rgR2JQwxvg4pTQZbwX/OAvOLCWn2kpb+Pk20LCgVSal9tnvXk+r9A/2YXE5r6pDGZFMDZNYJA1hMvfd56Y0uFmFYazSiBYWjuiXpERUn0dCkBaw3h8yCy9SBSbREI0xhzbk4AWDF6Xt3jrCEeW6UbIPzmjWv36Iam/lIHd5MLeL06+V8PfhGJZLHL+yeNXE2agbpws8R20P7lHz+r6o6EqTA/kUmSGYbmji7fACUYS5+AAeGRSLX0ou2RNyDDPvAY7uDCloKRH0L3ht2IbKmFCHqd5lljg2OEXx2szxkg/EKwKCpIJP7lvz+J3uisiZrtHQqTarAuBIg090Wrk//+o3/Qja1BynW7ygGAx1T9SvDxb1Bp4WZXCcZEMlkxZMiL9ie2ou0Pb8MsDDnt0tUobtShGWxrGAUh9G2vx5EfvADynHBrolOBgmaBoL/e86Gbvm5cd3mNOtQQzg53AoAoKkjEv/Tt+7mh5WLX6Z2w8f7jYTIqAJCODPVFq5Pf+cmXOBI3KeC3BihBV7dXFOQl/P/5pf8Q08tehuZ0f/ExkRrhNdH43efQ8utNEAEPZNifaXgLfQoHEYTfAyMvgN439qHun38PFU2MFfdnuN36kBva7/2be79urF1dewzt0ZpkdUVf4h//41N8uPmSySr8wORVAACQIFKIRKuT//nze+H1agr47AF0KJWSurE14P/Ol74nVi75Odht1z3as4Eb7RY+E0d+9CJq//G36N20D3ZfAsJrQgQ8EP6TOAIecMpGdFcjDn/nKdR99fdOJ2mvORbUx1mkrlmI6WUv+7/1xa+Kovz4AIfXtfxy1vRI/IEf3KAPN186mYUfGP/WiKcKJzza1Hph/G+/Wer93Mf+TVSURbmjywePqdLtOFTt4bD/i/c9lXr4ycPW0+s/iXiyNCtOPTrRinQz6pAPfe8cRN/WgzCLc+CtLOifCUYKIqRaepBq6oZO2ZAhrzPc0Rd+BWYJIRJy1dKHfH/zsedUQ0vAcXKP5fzxz3/jft3QfNlkF35g8isAkJ4JevrmJL/zsy95P3/vN+T0sj7d1uHPKIEQrPbX55i3rNspFs/5p9QPf/3n3NKxyo2hj2rMmjVDBrxgAHZPDFZb7yldjwwJ8hgwvCZYa4wy73EooWaJUOCQ5+a1PzQ/sHav2ncoJ/3cAAC2LeDxqAznn+S0JxuTmQJlQ0L0+wT2vtp8UVocG5As85hKNzSFRHFhzP/Nv/tPY/lZv4SguOsbjKpkscvfyRAQQS/kKRxpZ5dPvkf/oEOE28IEzELMrHzO9w/3/4tx+eqDqqYuF4ahszO8FPZb5DfVmSb8wJmjAIAzE2j0RatT3/n5N+xnN8yTC2d1I2XJ7NohTiQN3dbu937pU4+b993xj1Re9AaYRZZvMHomluFEcE7hGINIT5rrS+QED5jXXf4N/wNf+Al8Xlu3ZW1YCGQyvLq5IxD/4r9/9UwTfuDMoEDZcNos2nZu6nfP/L062Ojw2SNtfqRSMmPZXEpkLF/cbK5e+Z/JH//6Yv329ps5lqjIokXZ27WfCXConmYB0+iVC2Y8Z973ocdFUUFC1TaEYUidKW1IR3rmV/ekHnp8qfX0+k8ikSyd6KXNJ4MzTQEAt8scmH1q83v3xr/wwBzPp+/6pSguiuumlmAmlu0xFff0erir2+u970Ov6JuufMv66SPXq/2H1iFl55whiuCENQEJzQKCbJpe9pp5+3W/M9csb1IHG0P6SHPwaKtPoUCKcsJW4p//5xa1reZOgMVEXNA+GhieAozjHk4nCSdjLIj14eZLE1/77kzPzWt/aN52VY2qOZgLANmzgT7SHIRhaN8//9VvrM3bX1ZPvHiFqq2/Akk71xF/0lnXnQzKkB6vgGaZFnzPlRc+bVx9Ua3u6PSqmrpceEw1wOrbSshZlRF757781Ne/mw4UMDCJyhs4/X5oWDI7LAVgxZKhCQaNehhiDOEIqyCFaGxG6uHH/0nv3PeI5y/vegZCsG5pc9awCsFpIVD763NkVXmv+a+f/1/rtXdfsl/YuJoP1F3MfYlKVxGAbOGaWEgn+YTj0wDwGj2ictpG44IVr5k3XbaPe6Jmhu4cbfVzAylRVhJP/eS351ovv3FPVqh4clEeSQoA2NbDGveJFYAAq6Gzyop0+oJnTW8SHplkS/vcWWEyWEPHOWb22e/sutv+u2+u9Fyx5jfmndfu1IdbAhyLmxlhcJ1kVVOXK6un9Zhf+fSjat+hF+znNi5R22ou4a6ehbCVfxBlGI+ZITur7TjxDIIgjZzQfjFv5kbj0vO3mBec3aLbe7yq9nAYQvAAwbdtAcPQcn51j7XxnfLEN354Hze2XuwUOU0yvs8gEMFfXXIYAOK7m6pYMwhDL8oxMJwFy5oJShN5DAVB9miO+zTBKYMQxOjqPSv1+6e/orbt/pNx61XPGsvPalf1TUGkLJnJG3hERhHg89qee257A1q/aW/dWWq/vOl8fahxJSLR2dAskN7lx+1fl3XP0VSKo0s4nGs7Qg8QgQK+Rioredc4f9nr8pLz6kRu0NKtLtXJdnABpLPlYlpZVLd3+hLf+vFV6t1dtyNp5bmUJ/3MJhuY/IazPpyH9ezZwFAviUEkCCoSL+7b1ZgTWlzZLUO+NivRFyJBPMybTBS45dSOM6dqDt6s/uOnl9jLzvqd+cFrX5NzqnoHUwRoTfpIcxAA5MLqDnPNOY/qjp4n9eb3Kuyd++bogw3LONI3E4lUkbsuGVkzBNAvvJw1jqGQfV7/kW4NnzZXptGHUKBeVJZtM+bP2S1WLamX1RV93BM1dVe3V3V1ewe1+EKwKCuJwbKF9esnllkbN38QPdHZIMJkWshyFBgMEqZMBudXtFiJTp/d1FM+DOkkg4FeAnJwvJlAEDhhh6y6jrBx3qxOmeNvt9oiMycH+xkU6T3INFJ2vnrzvfv0jpprxNL5T5u3HaUIR/kIHImbqqveC0Nqcf7yBt9Vaw5ySr2gahtyeFfNNFV/pEIfalrIsXgxYrFpsFXYFVwasfinzyUCpOyD39tGPl87lRfvlTOmHaK5s44Yi+Z2UNhvcyRu6K5ur9pfn5MZczqR5YY0M4KvNFmPPLnMeuOd69DZsyTzLJy7TUbhz0D4zF5vZV5fsrnXa/fGC4dYpefsYQz0GsRcAyHOBfNgCkAgMKe02be5tqr0z67cF5hVuj9xoPXcMf0mpwcCBAYRcyxRqTa9d5/eVnONWLrgKfMDV22Sc6p6dUenl3uiHudsV6g8wnGyeno9qqvbCwCUE0jJqy7Za4b9u2DpF3Rf1NQNR0Jc21DI3ZGQbu0oQU9vEQRp3dE9gy07AMKxMyiRFkX5B4iEYp8nLivLD8HnTYn51c2itDhKBXlJ8pmaY0nJvRFTd3T60JZuG2noY6y9ZqKA3xJlhQmOxI1jBJ+o34eYzCAwK01Gce7B4IqZ3e3/u6la98RLSNLxqBCDiEjrGgPAiTg9MzPFdjXNUkhsCCyuPNT10k4FDTl5J4EM0rSIQXAV4d1P6Pf2XC9mVGySV128wVi1uAUK4M5uL8fizqYPaWXIqpXRbe1+tLlXFYJFYUGcqirrYBqaTFPDl5lFDCg9+JOTginsd96H0sSxpITSxJE+k21b8JHmIDTToGNwxwHNBI+pRHFRnMJ+2961Py/1qz9drGoOXILevrnOt6b+iNEZhMDMolqJsNW3ua6KU9oD84Q03TZYYLMAXcBD5dwFwTrcNSte1xwMnzOrWYa8HSqSLAFBg8+IhzhQEeKJaWr3gVvVvrprrZKiLfKs2Zvl6uU1xrKFHRxNSu7s9nIi4UTQBhNEAJxKSU6l+ssw0vueiRPEp49kbQOVPjd9/WxHFuinNwBgGFoUF8UpL2ipg40h64mXFqp3d63Ujc3nI2UVON9ygOBPfvOVBkOQFCqwZHqdRkomdjXNYh4yAsQEghbYbEBz05AizBAkCaozWt7zzLbp5Z9au9tbVbQzuv1wCYkzQfYHYIAiQGs/H2lZYze1rLFffavTqijdLGZO3y3XrNwt51T3kEey7omaHI0ZSKXkAOsMYDDFOGmkhT19D8PQFPZbFAxb5JGsGloC1uPPn6X31C7Sh5vP5WhsejpClJXIO7MEH3CqmhQLszDYkHvZwsN92/bnJw+2LSRBJ85YaW4ySPCbrvU/vjQTNKe0EXlxz6Jpn7p+Z/jc2duiOxsunWRRoJEgHX3hjBVO2QW6tuFqfbDhanvj252Um3NAzKx811g0dz/NruoQVRURCnoVR5MSyZTkaMw4qRlADzIDeDyKgl6b/EGbAl4FAKq+KWhv21fMew7MUPvqlqOjew7HExWZUEZaic8A5/aEYEZg7rT3grNm9tZ//dfnqu5EMQziIdiJYDCT4DcNItqpFbcTUbFbeji4UAtCfFfT0mht3bOFNy7f1/Gntw9bHdEqknSm0KDB0B/LdxxmJ1qSsgu4raNAtXacq97apuH1dFJOqE4U5tVRRVmdLC/uQHVFp6yqjMA0NAW8CtKZCTiaPH5ySWsacG531IQUrOubQvae2iI0NBWrxpYK7uiqQkf3HE6miqC1N0voAUL2Qp8z1UClwdAQ5JGpgnWLt2pEjb6NB5awYiKZiWwd+xkQseY2IWmn0de8vy1YMu8dIlrHzINn/xiCDGK7NVLV+du3Z1d+8eZ3g8uqX+9+YUfVmf+MMyCknw3BqY9xbToSqSJOdBSplo6V2H0ANpGGIfsQDDSBoERuTgP5PH0AQDMqD5AU6ugtX5mZSEilGppmUCLlZ9ZSt3fNBpgQS5TCtsNQ2jMwS+DSG+r/DSZT9vZUQWBWTP6qovfy1p7d2L2+pji+q2mFswLvuIKpiUgC/E5f8/42AwAYeJ2I1jmh0OPHTlmx6Hli+4Vln758V/ldF7/Z99aBy1UkUQxxRs8Cg2Ggde1XiH7KYascdPfmAIDu7D0rc+6e2qGvfHQeIP0/A2lN9l/fT889GwwGkSS76MZzX5B5IavzV28u09FkDpliCHlkBhGY8TrgPjwJ8awr/Md/mAwiU3Bib/OK9ofemBVcUd0VPm/Oi6ynNq9GP8+W6BdIhzIRaQhSmcP5Xf/fBh4MkXV+5veZTHL6Pu8XinN8uLF/38yid4o+sKq2b+u+gsjLu68Encj5JQFmlhDPAu6DjLQGt2hW+1wFON7aOycpZmnZ/tAbV+pE0ij78EWbjYJQAysWoKnW5EchW1hl1iGO+lv2QUedPyXsg8Ox/h6ZKLrt/GdlXshq/f4rK+3OeAkZQ5ZzaICEZrUv0hrcAkfgVxjAFgtMjzthTT6+ILuzQLKmZXnTd9cvDK6o7iq6/pzH3L9NYQqnBwRmW1No2YyXSj54fm3Pxp3FkRd3r4M8UeKLtdNOkh4HtljACkMAWxQAkLAfZK1tgIZyopxZQLPR/uMNd8T2NOSU33vJ9sCiildY6alZYApjj3Tcvzh0qPIz1zzHWokjX3n8Jrs7XkTyRPsRkGStbRL2g87PW1Sa8ohoS+0OZv0qkSAM1UvTiQhpu7WvsvGrT1xOIa+q/odbfm8WhQ5NUaEpjDEYGkSmjJX/xZW/CCyt6D3yX88vjm9vXO06vkPRREUkiFm/Gm2p3QGHJuk0V3Kq2oX4Gmf9PMQwiEyhIy/tufHId55b4j+rPFL+F1f+gkwZg3ZmiVP+qlOYwtEgaGamwmvO/k3xbavqetbvLW774St3MbMAndBPcqYHIb6WuRr6nQUFQERbal5mrdaT4wwM1VGZQCBmFm0/fOWunpd2lxReu/xw6Ucv/hHAafGfUoIpjB4Iii0tcy+c94fpf3PtpsThLn/j3//+z3RPotBNxp7I+gvWan20peZlOHKvgIHecnoW+OdhSa4Tg9W6N1F4+G9/+3GrL26U33XhrtzLF/3aDY2OWSPaKbzP4Ap/YEH5psq/u+55URCy6z/78I2JfW1nk2eomH8/XOv/z5krusj+YHoWWM9abyASJ+6rzxBkCp063D2v9s4f323Fk8asr93xQt7li37DmoWzTnPKJ5jCSYNB0Gnhn/Ufd/1fb2VB4uDHf3ZV9PUDV5F3WMKviIRkrTdEW2rWI8v6A8dyJgFA5xbNXmFLY5O7xO/EFYROsZzwL63YNOvh+34phNQtP99wdusjb3yMLeU/w+uFpjAWIGhoCGZG3pr5j1b8zTUveWcWxuvu+7/ruv+47Q4YdHRGfDA4fZGItKHsC3raD2yBK+PpE44WSg3cLnvaD2yB1t8gISXAJ95dhSHII1R8W+MFtXf++G4NJSo+d/WWivuv/G8jL9DAdiZEOkWJpnAiMAiKFQsYIlZ04zk/n/mvtz/jCv9aV/izu3EMdSlFQkpo/Q1H+G8/ZqOUwS5AwO0CqBXBkshmIrGMWQ+vP4wzXQnfnOJ3Kx649eG8yxa0Rl7fX1j/709+IL63aTUEgUTGYZnKbE5hINwFVmxreErCtdM+cfmvCm8972Cipctf/+mHr4++duAayGFZfiBNfVi/G20NrwJmaeC3xxjh411EANDBknlLAXodYB+Gu5jCpUNGYaCx9HNXPlTyqYv3quY+T8N3nzuv++Vd16reRAlJAQhMKcIUHKQFX2mQx0iEls94ofL+q14MLKvs6Vm/u6TxS3+8I7G3dTl5xHB7UbktISkB8Opo695tOIr69N/6+JAAVKB4zseENH/GWtkYbitF4cwEZMhk3g1Lfz/9mze/YhblJntf3lPS9ItXLonuOHyRTlhhEplWHJhShvcdnMpWhmDFIEnKO6v4reJbz3uh5IPn17JWovn/vLCo7QcbPmL3JIqHG+1xYZOQhlbWx2Nt+38OV5YHO/EEAneJAWywg8XzfkBSfpK1bQM0/H6imokVwzOjcFfJZy97tOSe1bVIAV0vbC9ve+TNNdFdjRfoWCoPABxlQLYyDGN8U5gkcGhHf4ZIOK3fATJFwltd9G7xDStfLrp55UFZkJPqXr+jpPnrT14X23b4IjAERhREYZuEYbBSP4y27f1UWoaPd/aJBCy9wMIOlsx7kIT8KGvbAsgc3mAcUWZLE3mNRPC8mS8W//ma1/OvX9YEpdDz2r6irj9tWRrZ0Xi21dozl1PKl74rEaVHl10DP4XJBM5+g/1tF0iSNgqCh/xzy7cVXnX21rx1i4/IcMjqe3tfQeuPXl0ReWHXWrs7XkKmAAZrH3P8G1okDJO1+kW0de89cBiLwhDBl+FcmABQeXm5r1flrCcS5zKPSAn6Q1q2hgh6IsGVM14t/PB5b+Rds6TJDBYkrM52f/fLu8ojW2pnxA+0zko2d83S0UQRp3SAmd3hT+nA5AK5hgyAIePS7+kxSsJ1/pmlB0KLp9fnXr7ocKi6os9Cwuh9paaw46FNyyIv11xud8TKSRJGZvUBgC0iw2TWb+XI3kubmpoSGEYydrgUw8kP5Fbl217/MyTEqhHRIXeEIGJoLdhmkNdI+GYXbQudP+u9nOvP3pd76dx2D8KWhbiM7W0MJw92hKJ7Gko5ZpmJQ+0VOpr0uz37pzDRoQFI0r5ZJfXCZ1rBhRXN3mkF0cCyyh6PDFsWUjK6rTav64nt1X2v1CyJ725eofuSeUQEN8RJI2u44NIerTcbyfjVPT31XTiO03s0RiJRAoAuLJwfTkj+LxLy46zVyey06LYccbx+ABAhb7d3RsEe34KyA8EVM+rDq+c2e6uLYmY4L0kwpjLJkxgMTXai25ts7vXGNh0o7ttcWxXf2TQzebBtoeqOl7kOsGPxRyz4TrSHhJSs1c98ij7X0VETwTCFHxi5k5m5cLB43g9IyE8yKzjJsiHXEQyG/jW0ynGWAYBMoWWOv1WEvF1mRW4DkdSemYVNRkEgCkuJqXzyZAAx21omdjdVMYPspp5yO5LMU93Rck4pDxiO0AtKh0BPIgLoyByRBOu0wwtgBMKPkd808xkBQAVK5t1LJL5DQJhZpRfTnMw1+x1dhoBi9HN/AERD9DmdwkQEA/37GaeDGtmRvpFb+6xLsyKSBgMRZv35WOven8AJ1oy42uBUxMrJExTNPoeE8T0S4jwnYXxSs8HRoxrMeZlSgcmHgT0u0sHQk7+cY/WFBGv9Jmv7/lj7ga0YIs5/IpyiUN0ugd8qAEaweO4/gsQ/EJHB/Ts6v3961ExhLKEAEJEQzGyD9b9G2/Z9HYCdJYMnhdGwqhnO5S+dex5BfE2A1gJAliKceT0ppzDWSO9wSe4CLWjw8wz95XjLvjfdc0bE9wfDaAllxi8AgGDJgrXM/LdCZBQBANtu25UpN3YKQ0E7nUnIILdNldb8PBF9O9q653n3nJPi+4NhtK1yWridSJGrCES4nISQzBqud6vcFMnUzDAF19IzAyRBREQCrLVixktHCf4A+RoNjJXwSfRPYQiWzFvKJO4G87VEWEgk4KTGGW5D3qPru6cK4848ZAc2snamIXLKXgjMGszYDaKniPUv3SpO9zwM3a3kJDHWQnb0VCXDJXPOZYi1DKxhxjIiKiFKl4y4pw2xV8cUJjEo3cXXfd+OEWwlwrsEbCTo5yOt+99Cv6APoNZjMqSxuvBREMAl4uiqvFD5vCJWOJsZKwEuAegCAptMNI+G2rhvCpMJmQ3piHkvgyyANwHUSoS3SeK9vqa97QM/cokBbNAYRapzPPw/bINbx8n4XyMAAAAASUVORK5CYII=">
+  <style>
+/* =====================================================================
+ * Sistem Posyandu Terintegrasi v2 — Modern Mobile-First Dark/Light CSS
+ * Ringan, tanpa dependency eksternal, ramah layar 360px s/d TV Monitor
+ * ===================================================================== */
+
+:root {
+  --bg: #0b1120;
+  --bg-elevated: #111827;
+  --surface: #151f30;
+  --surface-2: #1c283d;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(148, 163, 184, 0.28);
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  --primary: #10b981;
+  --primary-hover: #059669;
+  --primary-soft: rgba(16, 185, 129, 0.14);
+  --teal: #14b8a6;
+
+  --info: #38bdf8;
+  --info-soft: rgba(56, 189, 248, 0.14);
+  --warn: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.15);
+  --danger: #f43f5e;
+  --danger-soft: rgba(244, 63, 94, 0.15);
+  --done: #34d399;
+  --done-soft: rgba(52, 211, 153, 0.14);
+
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --nav-h: 64px;
+  --top-h: 62px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+[data-theme="light"] {
+  --bg: #f1f5f9;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --border: rgba(15, 23, 42, 0.10);
+  --border-strong: rgba(15, 23, 42, 0.20);
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-dim: #64748b;
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --primary-soft: rgba(16, 185, 129, 0.12);
+  --info-soft: rgba(14, 165, 233, 0.12);
+  --warn-soft: rgba(245, 158, 11, 0.13);
+  --danger-soft: rgba(244, 63, 94, 0.12);
+  --done-soft: rgba(16, 185, 129, 0.12);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+a { color: var(--primary); }
+
+/* ===== APP SHELL ===== */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  padding: 8px 14px;
+}
+
+.topbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #064e3b, #0f172a);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--warn);
+  display: inline-block;
+  flex-shrink: 0;
+}
+.status-dot.live { background: var(--primary); box-shadow: 0 0 8px rgba(16,185,129,0.65); }
+.status-dot.demo { background: var(--warn); }
+.status-dot.offline { background: var(--danger); }
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.top-select, .top-date {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 13px;
+  min-height: 36px;
+  max-width: 195px;
+}
+
+.icon-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  width: 36px;
+  height: 36px;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.icon-btn:hover { background: var(--primary-soft); border-color: var(--primary); }
+.icon-btn:active { transform: scale(0.95); }
+.icon-btn svg { width: 18px; height: 18px; }
+.icon-btn.spinning svg { animation: spin 0.9s linear infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== MODE / PENDING BANNER ===== */
+.banner-stack {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 14px;
+}
+
+.banner {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.banner.warn { background: var(--warn-soft); border-color: rgba(245, 158, 11, 0.35); color: var(--text); }
+.banner.danger { background: var(--danger-soft); border-color: rgba(244, 63, 94, 0.35); }
+.banner.info { background: var(--info-soft); border-color: rgba(56, 189, 248, 0.35); }
+
+/* ===== NAVIGATION ===== */
+.nav-tabs {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 45;
+  height: var(--nav-h);
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.nav-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 4px 2px;
+  position: relative;
+  transition: color 0.15s, background 0.15s;
+}
+.nav-btn svg { width: 20px; height: 20px; }
+.nav-btn.active { color: var(--primary); }
+.nav-btn.active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 22%;
+  right: 22%;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: var(--primary);
+}
+
+.nav-badge {
+  position: absolute;
+  top: 6px;
+  right: calc(50% - 19px);
+  background: var(--info);
+  color: #0b1120;
+  font-size: 10px;
+  font-weight: 800;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+}
+.nav-badge.warn { background: var(--warn); }
+
+@media (min-width: 900px) {
+  .nav-tabs {
+    position: sticky;
+    top: auto;
+    bottom: auto;
+    height: auto;
+    border-top: none;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 14px;
+  }
+  .nav-btn {
+    flex-direction: row;
+    gap: 7px;
+    font-size: 13px;
+    padding: 9px 16px;
+    border-radius: 10px;
+  }
+  .nav-btn.active { background: var(--primary-soft); }
+  .nav-btn.active::before { display: none; }
+  .nav-badge { position: static; margin-left: 2px; }
+  .main-content { padding-bottom: 32px !important; }
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  flex: 1;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 14px calc(var(--nav-h) + 26px);
+}
+
+.tab-panel { display: none; animation: fadeIn 0.16s ease; }
+.tab-panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.section-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+.section-desc {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ===== CARDS & GRIDS ===== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.card + .card { margin-top: 14px; }
+.card-title {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 820px) {
+  .grid-2 { grid-template-columns: 1fr 1fr; }
+  .grid-2.asymmetric { grid-template-columns: 1.05fr 1.25fr; }
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+@media (min-width: 720px) {
+  .kpi-grid { grid-template-columns: repeat(5, 1fr); }
+  .kpi-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.kpi-label { font-size: 11.5px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+.kpi-val {
+  font-size: 26px;
+  font-weight: 800;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.kpi-card.info .kpi-val { color: var(--info); }
+.kpi-card.warn .kpi-val { color: var(--warn); }
+.kpi-card.done .kpi-val { color: var(--done); }
+.kpi-card.danger .kpi-val { color: var(--danger); }
+
+/* ===== FORMS ===== */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 11px;
+}
+@media (min-width: 560px) {
+  .form-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+  .form-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+}
+.span-2 { grid-column: 1 / -1; }
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.field .req { color: var(--danger); }
+.field input, .field select, .field textarea {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  min-height: 44px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field textarea { min-height: 76px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+.field .hint { font-size: 11.5px; color: var(--text-dim); }
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.08s, opacity 0.15s;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.btn-sm { min-height: 36px; padding: 6px 12px; font-size: 13px; border-radius: 8px; }
+.btn-block { width: 100%; }
+
+.btn-primary { background: var(--primary); color: #052e16; }
+.btn-primary:hover:not(:disabled) { background: #34d399; }
+.btn-secondary { background: var(--surface-2); border-color: var(--border-strong); color: var(--text); }
+.btn-secondary:hover:not(:disabled) { border-color: var(--primary); }
+.btn-warn { background: var(--warn); color: #1c1917; }
+.btn-danger { background: var(--danger-soft); border-color: rgba(244,63,94,0.4); color: var(--danger); }
+.btn-ghost { background: transparent; color: var(--text-muted); }
+.btn-ghost:hover { color: var(--text); background: var(--surface-2); }
+
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+/* ===== SEGMENT / PILL TABS ===== */
+.seg-tabs {
+  display: inline-flex;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+.seg-btn {
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.seg-btn.active { background: var(--primary); color: #052e16; }
+
+/* ===== BADGES ===== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.badge-non { background: var(--info-soft); color: var(--info); border: 1px solid rgba(56,189,248,0.28); }
+.badge-nakes { background: var(--warn-soft); color: var(--warn); border: 1px solid rgba(245,158,11,0.3); }
+.badge-done { background: var(--done-soft); color: var(--done); border: 1px solid rgba(52,211,153,0.3); }
+.badge-batal { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(244,63,94,0.3); }
+.badge-neutral { background: var(--surface-2); color: var(--text-muted); border: 1px solid var(--border); }
+
+/* ===== QUEUE LIST ITEMS ===== */
+.queue-list { display: flex; flex-direction: column; gap: 9px; max-height: 620px; overflow-y: auto; padding-right: 2px; }
+.queue-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.queue-item:hover { border-color: var(--primary); }
+.queue-item.selected { border-color: var(--primary); background: var(--primary-soft); }
+
+.q-num {
+  min-width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.q-num.non { color: var(--info); border-color: rgba(56,189,248,0.4); }
+.q-num.nakes { color: var(--warn); border-color: rgba(245,158,11,0.4); }
+.q-num.done { color: var(--done); border-color: rgba(52,211,153,0.4); }
+
+.q-body { flex: 1; min-width: 0; }
+.q-name { font-weight: 700; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.q-meta { font-size: 12px; color: var(--text-muted); display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+
+.peserta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+.peserta-row + .peserta-row { margin-top: 8px; }
+
+/* ===== SUMMARY CHIPS INSIDE NAKES FORM ===== */
+.metric-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.metric-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.metric-box .k { font-size: 11px; color: var(--text-muted); }
+.metric-box .v { font-size: 16px; font-weight: 750; font-variant-numeric: tabular-nums; margin-top: 1px; }
+
+.alert-inline {
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  margin: 8px 0;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.alert-inline.warn { background: var(--warn-soft); border-color: rgba(245,158,11,0.35); color: var(--text); }
+.alert-inline.danger { background: var(--danger-soft); border-color: rgba(244,63,94,0.35); color: var(--text); }
+.alert-inline.ok { background: var(--done-soft); border-color: rgba(52,211,153,0.35); color: var(--text); }
+
+/* ===== MONITOR WALLBOARD ===== */
+.monitor-stage.is-fullscreen {
+  background: var(--bg);
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.monitor-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(16,185,129,0.16), rgba(20,184,166,0.06));
+  border: 1px solid rgba(52,211,153,0.3);
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.monitor-clock { font-size: 28px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+.monitor-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 860px) {
+  .monitor-cols { grid-template-columns: 1fr 1fr 1fr; }
+}
+.monitor-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 750;
+}
+.monitor-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 9px;
+}
+.monitor-card .big-no {
+  font-size: 30px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  min-width: 60px;
+  text-align: center;
+  line-height: 1;
+}
+.monitor-card.non .big-no { color: var(--info); }
+.monitor-card.nakes .big-no { color: var(--warn); }
+.monitor-card.done .big-no { color: var(--done); }
+
+/* ===== TABLES ===== */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th, td {
+  padding: 9px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+th {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  position: sticky;
+  top: 0;
+}
+tr:last-child td { border-bottom: none; }
+td.wrap-cell { white-space: normal; min-width: 140px; }
+
+/* ===== BAR BREAKDOWN ===== */
+.bar-row { margin-bottom: 9px; }
+.bar-label { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; }
+.bar-track { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--primary), var(--teal)); }
+
+/* ===== ACCORDION (PANDUAN) ===== */
+.accordion-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 8px;
+  background: var(--surface-2);
+}
+.accordion-head {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: left;
+}
+.accordion-body {
+  display: none;
+  padding: 0 14px 14px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.accordion-item.open .accordion-body { display: block; }
+.accordion-body ol, .accordion-body ul { margin: 6px 0 0; padding-left: 20px; }
+.accordion-body li { margin-bottom: 4px; }
+.accordion-body code {
+  background: var(--bg);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 12.5px;
+  color: var(--primary);
+}
+
+/* ===== MODAL & TOAST ===== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(4px);
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-box {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 22px;
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.ticket-box {
+  text-align: center;
+  padding: 14px 6px;
+}
+.ticket-no {
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  margin: 10px 0;
+}
+
+.toast-wrap {
+  position: fixed;
+  top: 72px;
+  right: 14px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 340px;
+  pointer-events: none;
+}
+.toast {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 13px;
+  box-shadow: var(--shadow);
+  pointer-events: auto;
+  animation: slideIn 0.18s ease;
+}
+.toast.error { border-left-color: var(--danger); }
+.toast.warn { border-left-color: var(--warn); }
+@keyframes slideIn { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+
+.empty-state {
+  text-align: center;
+  padding: 28px 14px;
+  color: var(--text-muted);
+  font-size: 13.5px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.pin-lock {
+  max-width: 380px;
+  margin: 26px auto;
+  text-align: center;
+}
+.pin-input {
+  letter-spacing: 0.35em;
+  font-size: 22px !important;
+  text-align: center;
+  font-weight: 800;
+}
+
+.app-footer {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--text-dim);
+  padding: 10px 14px calc(var(--nav-h) + 12px);
+}
+@media (min-width: 900px) { .app-footer { padding-bottom: 20px; } }
+
+/* ===== PRINT MODE ===== */
+.print-only { display: none; }
+@media print {
+  body { background: #fff !important; color: #000 !important; font-size: 11px; }
+  .topbar, .nav-tabs, .banner-stack, .no-print, .toast-wrap, .modal-backdrop, .app-footer { display: none !important; }
+  .main-content { padding: 0 !important; max-width: 100% !important; }
+  .tab-panel { display: none !important; }
+  #tab-rekap { display: block !important; }
+  .card, .kpi-card { box-shadow: none !important; border: 1px solid #ccc !important; background: #fff !important; color: #000 !important; break-inside: avoid; }
+  .table-wrap { overflow: visible !important; border: 1px solid #999 !important; }
+  th { background: #eee !important; color: #000 !important; position: static !important; }
+  td, th { white-space: normal !important; padding: 5px 6px !important; border-color: #ccc !important; }
+  .print-only { display: block !important; margin-bottom: 12px; }
+  .badge { border: 1px solid #999 !important; color: #000 !important; background: transparent !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="9.5" y="3.5" width="5" height="17" rx="1.6" fill="#34d399"/>
+            <rect x="3.5" y="9.5" width="17" height="5" rx="1.6" fill="#14b8a6"/>
+            <path d="M6.5 12h2.4l1.2-2.2 1.8 4.4 1.3-2.2h4.3" stroke="#0b1120" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div style="min-width:0">
+          <div class="brand-title">Sistem Posyandu v2</div>
+          <div class="brand-sub">
+            <span id="connDot" class="status-dot demo"></span>
+            <span id="connText">Mode Demo Lokal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <select id="globalPosyandu" class="top-select" aria-label="Pilih Posyandu" title="Lokasi Posyandu aktif"></select>
+        <input type="date" id="globalDate" class="top-date" aria-label="Tanggal layanan" title="Tanggal layanan">
+        <button id="btnSync" class="icon-btn" type="button" title="Sinkronisasi data sekarang" aria-label="Sinkronisasi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+          </svg>
+        </button>
+        <button id="btnTheme" class="icon-btn" type="button" title="Ganti tema Gelap / Terang" aria-label="Ganti tema">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav class="nav-tabs" aria-label="Menu utama">
+    <button class="nav-btn active" data-tab="daftar" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+        <line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
+      </svg>
+      <span>Daftar</span>
+    </button>
+    <button class="nav-btn" data-tab="nonnakes" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 6h18v12H3z"/><path d="M7 10h2m4 0h4M7 14h10"/>
+      </svg>
+      <span>Non-Nakes</span>
+      <span id="badgeNonNakes" class="nav-badge" style="display:none">0</span>
+    </button>
+    <button class="nav-btn" data-tab="nakes" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+        <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/>
+      </svg>
+      <span>Nakes</span>
+      <span id="badgeNakes" class="nav-badge warn" style="display:none">0</span>
+    </button>
+    <button class="nav-btn" data-tab="monitor" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+      </svg>
+      <span>Monitor</span>
+    </button>
+    <button class="nav-btn" data-tab="rekap" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+        <line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+      </svg>
+      <span>Rekap</span>
+    </button>
+    <button class="nav-btn" data-tab="pengaturan" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+      </svg>
+      <span>Admin</span>
+    </button>
+  </nav>
+
+  <!-- BANNERS -->
+  <div class="banner-stack">
+    <div id="demoBanner" class="banner warn" style="display:none">
+      <span><strong>Mode Demo Lokal aktif</strong> — Data simulasi tersimpan di perangkat ini. Untuk terhubung ke Google Sheets <em>Database Sistem Posyandu v2</em>, buka menu <strong>Admin</strong> (PIN default <code>224466</code>).</span>
+      <button type="button" class="btn btn-sm btn-secondary" data-jump-tab="pengaturan">Hubungkan API</button>
+    </div>
+    <div id="pendingBanner" class="banner info" style="display:none">
+      <span id="pendingText">0 perubahan menunggu sinkronisasi.</span>
+      <div class="btn-row">
+        <button id="btnFlushPending" type="button" class="btn btn-sm btn-primary">Kirim Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- ==================== TAB 1: PENDAFTARAN ==================== -->
+    <section id="tab-daftar" class="tab-panel active">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Meja Pendaftaran</h1>
+          <p class="section-desc">Cari peserta lama untuk langsung masuk antrean, atau daftarkan peserta baru.</p>
+        </div>
+        <div class="btn-row">
+          <div class="seg-tabs">
+            <button type="button" class="seg-btn active" data-daftar-mode="lama">Peserta Lama</button>
+            <button type="button" class="seg-btn" data-daftar-mode="baru">Peserta Baru</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid cols-4">
+        <div class="kpi-card"><div class="kpi-label">Total Hari Ini</div><div id="kpiDaftarTotal" class="kpi-val">0</div></div>
+        <div class="kpi-card info"><div class="kpi-label">Menunggu Non-Nakes</div><div id="kpiDaftarNon" class="kpi-val">0</div></div>
+        <div class="kpi-card warn"><div class="kpi-label">Menunggu Nakes</div><div id="kpiDaftarNakes" class="kpi-val">0</div></div>
+        <div class="kpi-card done"><div class="kpi-label">Selesai</div><div id="kpiDaftarDone" class="kpi-val">0</div></div>
+      </div>
+
+      <div class="grid-2 asymmetric">
+        <!-- Left: Search Existing OR New Participant Form -->
+        <div>
+          <div id="panelPesertaLama" class="card">
+            <div class="card-title">
+              <span>Cari Peserta Terdaftar</span>
+              <span id="pesertaCountChip" class="badge badge-neutral">0 peserta</span>
+            </div>
+            <div class="field" style="margin-bottom:12px">
+              <input type="search" id="searchPesertaInput" placeholder="Ketik Nama, NIK, No. Peserta (PST-...), No. HP, atau Nama Ibu..." autocomplete="off">
+            </div>
+            <div id="pesertaSearchList"></div>
+          </div>
+
+          <div id="panelPesertaBaru" class="card" style="display:none">
+            <div class="card-title">
+              <span>Registrasi Peserta Baru</span>
+              <span class="badge badge-done">Otomatis Dapat Antrean</span>
+            </div>
+            <form id="formPesertaBaru" class="form-grid cols-2">
+              <div class="field span-2">
+                <label for="pNama">Nama Lengkap <span class="req">*</span></label>
+                <input id="pNama" type="text" required placeholder="Contoh: Siti Rahmawati">
+              </div>
+              <div class="field">
+                <label for="pJK">Jenis Kelamin <span class="req">*</span></label>
+                <select id="pJK" required>
+                  <option value="P">Perempuan (P)</option>
+                  <option value="L">Laki-laki (L)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pDob">Tanggal Lahir <span class="req">*</span></label>
+                <input id="pDob" type="date" required>
+                <span id="pAgePreview" class="hint">Usia akan dihitung otomatis</span>
+              </div>
+              <div class="field">
+                <label for="pKategori">Kategori <span class="req">*</span></label>
+                <select id="pKategori" required>
+                  <option value="Balita">Balita</option>
+                  <option value="Anak">Anak</option>
+                  <option value="Remaja">Remaja</option>
+                  <option value="Dewasa">Dewasa</option>
+                  <option value="Ibu Hamil">Ibu Hamil</option>
+                  <option value="Ibu Menyusui">Ibu Menyusui</option>
+                  <option value="Lansia">Lansia</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pNik">NIK (16 digit)</label>
+                <input id="pNik" type="text" inputmode="numeric" maxlength="16" placeholder="Opsional, 16 angka">
+              </div>
+              <div class="field">
+                <label for="pHp">No. HP / WhatsApp</label>
+                <input id="pHp" type="tel" inputmode="tel" placeholder="08xxxxxxxxxx">
+              </div>
+              <div class="field">
+                <label for="pIbu">Nama Ibu / Pendamping</label>
+                <input id="pIbu" type="text" placeholder="Nama ibu kandung / wali">
+              </div>
+              <div class="field span-2">
+                <label for="pAlamat">Alamat / RT-RW</label>
+                <input id="pAlamat" type="text" placeholder="Alamat lengkap singkat">
+              </div>
+              <div class="span-2 btn-row">
+                <button id="btnSubmitBaruVisit" type="submit" class="btn btn-primary btn-block">Simpan &amp; Ambil Nomor Antrean</button>
+                <button id="btnSubmitBaruOnly" type="button" class="btn btn-secondary btn-block">Simpan Biodata Saja (Tanpa Antrean)</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right: Today's Queue Preview -->
+        <div class="card">
+          <div class="card-title">
+            <span>Antrean Hari Ini</span>
+            <span id="daftarLastSync" class="badge badge-neutral">Belum sync</span>
+          </div>
+          <div id="daftarQueueList" class="queue-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: NON-NAKES ==================== -->
+    <section id="tab-nonnakes" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Meja Non-Nakes (Pengukuran)</h1>
+          <p class="section-desc">Pilih peserta dari antrean untuk mencatat BB, TB, LK, LiLA, LP, dan catatan kader.</p>
+        </div>
+        <div class="seg-tabs">
+          <button type="button" class="seg-btn active" data-nn-filter="MENUNGGU_NON_NAKES">Menunggu</button>
+          <button type="button" class="seg-btn" data-nn-filter="MENUNGGU_NAKES">Sudah Diukur</button>
+        </div>
+      </div>
+
+      <div class="grid-2 asymmetric">
+        <div class="card">
+          <div class="card-title">
+            <span id="nnListTitle">Antrean Menunggu Pengukuran</span>
+            <span id="nnCountChip" class="badge badge-non">0</span>
+          </div>
+          <div class="field" style="margin-bottom:10px">
+            <input type="search" id="nnSearch" placeholder="Filter nama atau nomor antrean...">
+          </div>
+          <div id="nnQueueList" class="queue-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Form Pengukuran Fisik</span>
+            <button id="btnNnReset" type="button" class="btn btn-sm btn-ghost">Reset</button>
+          </div>
+          <div id="nnEmpty" class="empty-state">Pilih peserta di daftar antrean sebelah kiri untuk mulai menginput hasil pengukuran.</div>
+          <form id="formNonNakes" style="display:none">
+            <div id="nnSelectedInfo" class="alert-inline ok" style="margin-top:0"></div>
+            <div class="form-grid cols-2">
+              <div class="field">
+                <label for="nnBB">Berat Badan (kg) <span class="req">*</span></label>
+                <input id="nnBB" type="number" step="0.1" min="0" max="300" inputmode="decimal" required placeholder="cth: 12.5">
+              </div>
+              <div class="field">
+                <label for="nnTB">Tinggi / Panjang Badan (cm) <span class="req">*</span></label>
+                <input id="nnTB" type="number" step="0.1" min="0" max="250" inputmode="decimal" required placeholder="cth: 88.0">
+              </div>
+              <div class="field">
+                <label for="nnLK">Lingkar Kepala (cm)</label>
+                <input id="nnLK" type="number" step="0.1" min="0" max="100" inputmode="decimal" placeholder="cth: 47.0">
+              </div>
+              <div class="field">
+                <label for="nnLiLA">Lingkar Lengan Atas / LiLA (cm)</label>
+                <input id="nnLiLA" type="number" step="0.1" min="0" max="100" inputmode="decimal" placeholder="cth: 15.2">
+              </div>
+              <div class="field">
+                <label for="nnLP">Lingkar Perut (cm)</label>
+                <input id="nnLP" type="number" step="0.1" min="0" max="200" inputmode="decimal" placeholder="cth: 72.0">
+              </div>
+              <div class="field">
+                <label>IMT (BMI) Otomatis</label>
+                <div id="nnBmiBox" class="metric-box" style="min-height:44px;display:flex;align-items:center;justify-content:space-between">
+                  <span class="k">IMT</span><span class="v">—</span>
+                </div>
+              </div>
+              <div class="field span-2">
+                <label for="nnCatatan">Catatan Non-Nakes</label>
+                <textarea id="nnCatatan" placeholder="Contoh: Nafsu makan baik, hadir bersama ibu, imunisasi terjadwal..."></textarea>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:12px">
+              <button id="btnSaveNonNakes" type="submit" class="btn btn-primary btn-block">Simpan &amp; Teruskan ke Nakes</button>
+              <button id="btnNnCancelVisit" type="button" class="btn btn-sm btn-danger">Batalkan Antrean</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: NAKES ==================== -->
+    <section id="tab-nakes" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Meja Nakes (Pemeriksaan)</h1>
+          <p class="section-desc">Tinjau hasil pengukuran Non-Nakes, lihat riwayat, lalu catat pemeriksaan medis &amp; rujukan.</p>
+        </div>
+        <div class="seg-tabs">
+          <button type="button" class="seg-btn active" data-nk-filter="MENUNGGU_NAKES">Menunggu Nakes</button>
+          <button type="button" class="seg-btn" data-nk-filter="SELESAI">Selesai</button>
+        </div>
+      </div>
+
+      <div class="grid-2 asymmetric">
+        <div class="card">
+          <div class="card-title">
+            <span id="nkListTitle">Antrean Menunggu Pemeriksaan</span>
+            <span id="nkCountChip" class="badge badge-nakes">0</span>
+          </div>
+          <div class="field" style="margin-bottom:10px">
+            <input type="search" id="nkSearch" placeholder="Filter nama atau nomor antrean...">
+          </div>
+          <div id="nkQueueList" class="queue-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>Form Pemeriksaan Nakes</span>
+            <button id="btnNkHistory" type="button" class="btn btn-sm btn-secondary" style="display:none">Lihat Riwayat</button>
+          </div>
+          <div id="nkEmpty" class="empty-state">Pilih peserta di daftar antrean sebelah kiri untuk mencatat pemeriksaan kesehatan.</div>
+          <form id="formNakes" style="display:none">
+            <div id="nkSelectedInfo" class="alert-inline warn" style="margin-top:0"></div>
+            <div id="nkNonNakesSummary" class="metric-strip"></div>
+            <div id="nkNonNakesNote" class="alert-inline" style="display:none;margin-top:-4px;margin-bottom:12px"></div>
+
+            <div class="form-grid cols-3">
+              <div class="field">
+                <label for="nkSis">Sistolik (mmHg)</label>
+                <input id="nkSis" type="number" inputmode="numeric" min="40" max="300" placeholder="cth: 120">
+              </div>
+              <div class="field">
+                <label for="nkDia">Diastolik (mmHg)</label>
+                <input id="nkDia" type="number" inputmode="numeric" min="20" max="200" placeholder="cth: 80">
+              </div>
+              <div class="field">
+                <label for="nkGula">Gula Darah (mg/dL)</label>
+                <input id="nkGula" type="number" step="0.1" inputmode="decimal" min="0" max="1000" placeholder="cth: 110">
+              </div>
+            </div>
+            <div id="nkVitalAlert" class="alert-inline warn" style="display:none"></div>
+
+            <div class="form-grid cols-2" style="margin-top:10px">
+              <div class="field span-2">
+                <label for="nkKeluhan">Keluhan Utama</label>
+                <textarea id="nkKeluhan" placeholder="Keluhan yang disampaikan peserta / orang tua..."></textarea>
+              </div>
+              <div class="field span-2">
+                <label for="nkTindakan">Tindakan / Edukasi / Pemberian</label>
+                <textarea id="nkTindakan" placeholder="Contoh: Edukasi gizi seimbang, pemberian Vitamin A / PMT, konseling..."></textarea>
+              </div>
+              <div class="field">
+                <label for="nkRujukanPreset">Status Rujukan</label>
+                <select id="nkRujukanPreset">
+                  <option value="">Tidak Ada Rujukan</option>
+                  <option value="Puskesmas">Rujuk ke Puskesmas</option>
+                  <option value="Rumah Sakit">Rujuk ke Rumah Sakit</option>
+                  <option value="Lainnya">Lainnya (tulis detail)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="nkRujukanDetail">Detail Rujukan (Opsional)</label>
+                <input id="nkRujukanDetail" type="text" placeholder="Poli / keterangan rujukan">
+              </div>
+              <div class="field span-2">
+                <label for="nkCatatan">Catatan Nakes</label>
+                <textarea id="nkCatatan" placeholder="Rencana tindak lanjut / kunjungan berikutnya..."></textarea>
+              </div>
+            </div>
+
+            <div class="btn-row" style="margin-top:12px">
+              <button id="btnSaveNakes" type="submit" class="btn btn-primary btn-block">Simpan &amp; Selesaikan Layanan</button>
+              <button id="btnNkBackToNon" type="button" class="btn btn-sm btn-secondary">Kembalikan ke Non-Nakes</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: MONITOR ANTREAN ==================== -->
+    <section id="tab-monitor" class="tab-panel">
+      <div id="monitorStage" class="monitor-stage">
+        <div class="monitor-hero">
+          <div>
+            <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.06em;color:var(--primary);font-weight:700">Layar Status Antrean Real-Time</div>
+            <h1 id="monTitle" style="margin:2px 0;font-size:24px;font-weight:850">Posyandu</h1>
+            <div id="monSub" style="font-size:13px;color:var(--text-muted)">Pembaruan otomatis aktif</div>
+          </div>
+          <div style="text-align:right">
+            <div id="monClock" class="monitor-clock">--:--:--</div>
+            <div class="btn-row" style="justify-content:flex-end;margin-top:6px">
+              <select id="monInterval" class="top-select" style="min-height:34px" title="Interval auto-refresh">
+                <option value="10">Refresh 10 dtk</option>
+                <option value="15" selected>Refresh 15 dtk</option>
+                <option value="30">Refresh 30 dtk</option>
+                <option value="60">Refresh 60 dtk</option>
+                <option value="0">Manual</option>
+              </select>
+              <button id="btnMonPrivacy" type="button" class="btn btn-sm btn-secondary" title="Sembunyikan sebagian nama di layar publik">Samarkan Nama</button>
+              <button id="btnMonSound" type="button" class="btn btn-sm btn-secondary" title="Aktifkan suara panggilan otomatis saat klik kartu">Suara: ON</button>
+              <button id="btnMonFull" type="button" class="btn btn-sm btn-primary">Layar Penuh</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid cols-4">
+          <div class="kpi-card"><div class="kpi-label">Total Antrean</div><div id="monTotal" class="kpi-val">0</div></div>
+          <div class="kpi-card info"><div class="kpi-label">Meja Non-Nakes</div><div id="monNon" class="kpi-val">0</div></div>
+          <div class="kpi-card warn"><div class="kpi-label">Meja Nakes</div><div id="monNakes" class="kpi-val">0</div></div>
+          <div class="kpi-card done"><div class="kpi-label">Selesai</div><div id="monDone" class="kpi-val">0</div></div>
+        </div>
+
+        <div class="monitor-cols">
+          <div class="card">
+            <div class="monitor-col-head">
+              <span style="color:var(--info)">Menunggu Non-Nakes</span>
+              <span id="monColNonCount" class="badge badge-non">0</span>
+            </div>
+            <div id="monColNon"></div>
+          </div>
+          <div class="card">
+            <div class="monitor-col-head">
+              <span style="color:var(--warn)">Menunggu Nakes</span>
+              <span id="monColNakesCount" class="badge badge-nakes">0</span>
+            </div>
+            <div id="monColNakes"></div>
+          </div>
+          <div class="card">
+            <div class="monitor-col-head">
+              <span style="color:var(--done)">Selesai Dilayani</span>
+              <span id="monColDoneCount" class="badge badge-done">0</span>
+            </div>
+            <div id="monColDone"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: REKAP & LAPORAN ==================== -->
+    <section id="tab-rekap" class="tab-panel">
+      <div class="print-only">
+        <h2 style="margin:0">Laporan Rekapitulasi Layanan Posyandu</h2>
+        <p id="printMeta" style="margin:4px 0 0"></p>
+      </div>
+
+      <div class="section-header no-print">
+        <div>
+          <h1 class="section-title">Rekapitulasi &amp; Laporan</h1>
+          <p class="section-desc">Ringkasan layanan harian atau rentang tanggal, siap ekspor CSV (Excel) atau cetak.</p>
+        </div>
+        <div class="btn-row">
+          <button id="btnExportCsv" type="button" class="btn btn-primary btn-sm">Ekspor CSV</button>
+          <button id="btnPrintReport" type="button" class="btn btn-secondary btn-sm">Cetak / PDF</button>
+        </div>
+      </div>
+
+      <div class="card no-print">
+        <div class="form-grid cols-3" style="align-items:end">
+          <div class="field">
+            <label for="repStart">Dari Tanggal</label>
+            <input id="repStart" type="date">
+          </div>
+          <div class="field">
+            <label for="repEnd">Sampai Tanggal</label>
+            <input id="repEnd" type="date">
+          </div>
+          <div class="field">
+            <label for="repPosyandu">Filter Posyandu</label>
+            <select id="repPosyandu"><option value="">Semua Posyandu</option></select>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:10px;justify-content:space-between">
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm btn-secondary" data-rep-range="today">Hari Ini</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-rep-range="7d">7 Hari</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-rep-range="month">Bulan Ini</button>
+          </div>
+          <button id="btnLoadReport" type="button" class="btn btn-sm btn-primary">Tampilkan Laporan</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" style="margin-top:14px">
+        <div class="kpi-card"><div class="kpi-label">Total Kunjungan</div><div id="repTotal" class="kpi-val">0</div></div>
+        <div class="kpi-card done"><div class="kpi-label">Selesai</div><div id="repDone" class="kpi-val">0</div></div>
+        <div class="kpi-card info"><div class="kpi-label">Menunggu Non-Nakes</div><div id="repNon" class="kpi-val">0</div></div>
+        <div class="kpi-card warn"><div class="kpi-label">Menunggu Nakes</div><div id="repNakes" class="kpi-val">0</div></div>
+        <div class="kpi-card danger"><div class="kpi-label">Rujukan</div><div id="repRujukan" class="kpi-val">0</div></div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:14px">
+        <div class="card">
+          <div class="card-title">Distribusi per Kategori Peserta</div>
+          <div id="repByKategori"></div>
+        </div>
+        <div class="card">
+          <div class="card-title">Distribusi per Posyandu</div>
+          <div id="repByPosyandu"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Rincian Kunjungan</span>
+          <input id="repTableSearch" type="search" placeholder="Cari nama / status / rujukan..." class="top-select no-print" style="max-width:220px">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tgl</th>
+                <th>No</th>
+                <th>Posyandu</th>
+                <th>Nama Peserta</th>
+                <th>Kat.</th>
+                <th>Status</th>
+                <th>BB/TB</th>
+                <th>LK/LiLA/LP</th>
+                <th>TD / GDS</th>
+                <th>Rujukan</th>
+                <th>Keluhan / Tindakan</th>
+              </tr>
+            </thead>
+            <tbody id="repTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: PENGATURAN & PANDUAN (PIN) ==================== -->
+    <section id="tab-pengaturan" class="tab-panel">
+      <div id="pinLockBox" class="card pin-lock">
+        <div style="font-size:32px;margin-bottom:8px">🔒</div>
+        <h2 style="margin:0 0 6px">Akses Pengaturan &amp; Panduan</h2>
+        <p style="margin:0 0 14px;color:var(--text-muted);font-size:13px">Masukkan PIN admin (default: <code>224466</code>) untuk membuka pengaturan API Google Sheets, manajemen Posyandu, dan panduan interaktif.</p>
+        <form id="formPinUnlock" class="form-grid">
+          <div class="field">
+            <input id="pinInput" type="password" inputmode="numeric" maxlength="12" class="pin-input" placeholder="••••••" autocomplete="off" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Buka Akses</button>
+          <div id="pinError" class="alert-inline danger" style="display:none;margin:0"></div>
+        </form>
+      </div>
+
+      <div id="adminContent" style="display:none">
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Pengaturan &amp; Panduan Admin</h1>
+            <p class="section-desc">Konfigurasi koneksi Google Apps Script (<code>Database Sistem Posyandu v2</code>), Posyandu, dan panduan petugas.</p>
+          </div>
+          <button id="btnLockAdmin" type="button" class="btn btn-sm btn-danger">Kunci Kembali</button>
+        </div>
+
+        <div class="grid-2">
+          <!-- API Connection -->
+          <div class="card">
+            <div class="card-title">
+              <span>Koneksi Google Apps Script API</span>
+              <span id="apiModeBadge" class="badge badge-neutral">Demo</span>
+            </div>
+            <div class="field">
+              <label for="apiUrlInput">URL Web App v2 (<code>.../exec</code>)</label>
+              <input id="apiUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec">
+              <span class="hint">Disimpan di perangkat pada kunci <code>posyandu_v2_api_url</code>. Kosongkan untuk Mode Demo Lokal. Jangan memakai URL deployment v1 lama.</span>
+            </div>
+            <div class="btn-row" style="margin-top:12px">
+              <button id="btnTestApi" type="button" class="btn btn-secondary btn-sm">Tes Koneksi (Ping)</button>
+              <button id="btnSaveApi" type="button" class="btn btn-primary btn-sm">Simpan &amp; Muat Data</button>
+              <button id="btnClearApi" type="button" class="btn btn-danger btn-sm">Ke Mode Demo</button>
+            </div>
+            <div id="apiTestResult" class="alert-inline" style="display:none;margin-top:10px"></div>
+
+            <hr style="border:none;border-top:1px solid var(--border);margin:14px 0">
+            <div class="card-title"><span>Inisialisasi &amp; Tautan Cepat</span></div>
+            <div class="btn-row">
+              <button id="btnInitDb" type="button" class="btn btn-secondary btn-sm">Cek / Init Header Sheet</button>
+              <button id="btnCopyShareLink" type="button" class="btn btn-secondary btn-sm">Salin Tautan Auto-Koneksi</button>
+              <button id="btnResetDemo" type="button" class="btn btn-danger btn-sm">Reset Data Demo</button>
+            </div>
+          </div>
+
+          <!-- Manage Posyandu -->
+          <div class="card">
+            <div class="card-title"><span>Kelola Lokasi Posyandu</span></div>
+            <form id="formPosyandu" class="form-grid cols-2" style="margin-bottom:14px">
+              <input id="posEditId" type="hidden">
+              <div class="field span-2">
+                <label for="posNama">Nama Posyandu <span class="req">*</span></label>
+                <input id="posNama" type="text" required placeholder="Contoh: Posyandu Melati 1">
+              </div>
+              <div class="field">
+                <label for="posRw">RW</label>
+                <input id="posRw" type="text" placeholder="01">
+              </div>
+              <div class="field">
+                <label for="posStatus">Status</label>
+                <select id="posStatus">
+                  <option value="AKTIF">AKTIF</option>
+                  <option value="NONAKTIF">NONAKTIF</option>
+                </select>
+              </div>
+              <div class="field span-2">
+                <label for="posAlamat">Alamat</label>
+                <input id="posAlamat" type="text" placeholder="Alamat lokasi Posyandu">
+              </div>
+              <div class="span-2 btn-row">
+                <button id="btnSavePosyandu" type="submit" class="btn btn-primary btn-sm">Simpan Posyandu</button>
+                <button id="btnCancelPosEdit" type="button" class="btn btn-ghost btn-sm" style="display:none">Batal Edit</button>
+              </div>
+            </form>
+            <div id="posyanduManageList"></div>
+          </div>
+        </div>
+
+        <!-- PIN & Security -->
+        <div class="card" style="margin-top:14px">
+          <div class="card-title"><span>Ubah PIN Admin</span></div>
+          <form id="formChangePin" class="form-grid cols-3" style="align-items:end">
+            <div class="field">
+              <label for="newPin1">PIN Baru (4–12 angka)</label>
+              <input id="newPin1" type="password" inputmode="numeric" maxlength="12" placeholder="PIN baru">
+            </div>
+            <div class="field">
+              <label for="newPin2">Ulangi PIN Baru</label>
+              <input id="newPin2" type="password" inputmode="numeric" maxlength="12" placeholder="Konfirmasi PIN">
+            </div>
+            <button type="submit" class="btn btn-secondary">Simpan PIN Baru</button>
+          </form>
+          <p class="hint" style="margin:8px 0 0">PIN melindungi menu operasional Admin &amp; Panduan di perangkat ini (serta tervalidasi di server saat Live API aktif). Proteksi utama database tetap pada pengaturan akses berbagi Google Sheet.</p>
+        </div>
+
+        <!-- Interactive Guide -->
+        <div class="card" style="margin-top:14px">
+          <div class="card-title"><span>Panduan Penggunaan Interaktif</span></div>
+
+          <div class="accordion-item open">
+            <button type="button" class="accordion-head">1. Setup Awal Google Sheets &amp; Apps Script (3 Menit) <span>▾</span></button>
+            <div class="accordion-body">
+              <ol>
+                <li>Buka Google Sheet <code>Database Sistem Posyandu v2</code>.</li>
+                <li>Klik <strong>Extensions → Apps Script</strong>, tempel kode <code>Code.gs</code>, lalu simpan.</li>
+                <li>Pilih fungsi <code>setupDatabase</code> lalu klik <strong>Run</strong> (tab <code>posyandu</code>, <code>peserta</code>, <code>kunjungan</code> tidak akan menimpa data lama).</li>
+                <li>Klik <strong>Deploy → New deployment → Web app</strong> (Execute as: <strong>Me</strong>, Who has access: <strong>Anyone</strong>).</li>
+                <li>Salin URL berakhiran <code>/exec</code>, tempel di kolom <em>URL Web App v2</em> di atas, lalu klik <strong>Tes Koneksi</strong> &amp; <strong>Simpan &amp; Muat Data</strong>.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-head">2. Meja Pendaftaran (Perangkat 1) <span>▾</span></button>
+            <div class="accordion-body">
+              <ul>
+                <li>Gunakan tab <strong>Peserta Lama</strong> untuk mencari warga berdasarkan Nama, NIK, No. Peserta, No. HP, atau Nama Ibu — lalu tekan <strong>+ Antrean</strong>.</li>
+                <li>Untuk warga baru, pilih tab <strong>Peserta Baru</strong>. Usia &amp; saran kategori otomatis dihitung dari Tanggal Lahir.</li>
+                <li>Sistem otomatis membuat <code>PST-xxxx</code>, Nomor Antrean harian per Posyandu, dan mengirim kartu antrean berstatus <code>MENUNGGU_NON_NAKES</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-head">3. Meja Non-Nakes (Perangkat 2) <span>▾</span></button>
+            <div class="accordion-body">
+              <ul>
+                <li>Pilih warga dari daftar <strong>Menunggu</strong>.</li>
+                <li>Masukkan <strong>BB (kg)</strong>, <strong>TB (cm)</strong>, LK, LiLA, LP, dan catatan kader. IMT (BMI) dihitung otomatis sebagai indikator cepat.</li>
+                <li>Klik <strong>Simpan &amp; Teruskan ke Nakes</strong> agar status berubah ke <code>MENUNGGU_NAKES</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-head">4. Meja Nakes (Perangkat 3) <span>▾</span></button>
+            <div class="accordion-body">
+              <ul>
+                <li>Hasil pengukuran Non-Nakes langsung tampil di bagian atas form. Klik <strong>Lihat Riwayat</strong> untuk melihat kunjungan sebelumnya.</li>
+                <li>Catat Tekanan Darah, Gula Darah, Keluhan, Tindakan, Rujukan, dan Catatan Nakes. Indikator tensi/gula darah tinggi tampil otomatis sebagai peringatan bantu petugas.</li>
+                <li>Klik <strong>Simpan &amp; Selesaikan Layanan</strong> (status <code>SELESAI</code>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-head">5. Layar Monitor Antrean &amp; Sinyal Lemah <span>▾</span></button>
+            <div class="accordion-body">
+              <ul>
+                <li>Tab <strong>Monitor</strong> dapat dibuka di TV/tablet ruang tunggu dengan mode <strong>Layar Penuh</strong> dan opsi <strong>Samarkan Nama</strong>.</li>
+                <li>Klik salah satu kartu antrean untuk memanggil dengan suara (bahasa Indonesia, jika browser mendukung Web Speech API).</li>
+                <li>Jika internet terputus saat menyimpan di Live Mode, data masuk ke <strong>antrean pending lokal</strong> dan bisa dikirim ulang dengan tombol <strong>Kirim Sekarang</strong> saat sinyal kembali.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    Sistem Posyandu Terintegrasi v2.0 • Dikembangkan oleh Kharizal A (Tegal)
+  </footer>
+</div>
+
+<!-- MODAL: TICKET ANTREAN -->
+<div id="modalTicket" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="ticket-box">
+      <div class="badge badge-done">Pendaftaran Berhasil</div>
+      <div id="ticketPosyandu" style="margin-top:10px;color:var(--text-muted);font-size:13px"></div>
+      <div id="ticketNo" class="ticket-no">01</div>
+      <div id="ticketName" style="font-size:20px;font-weight:800"></div>
+      <div id="ticketMeta" style="font-size:13px;color:var(--text-muted);margin-top:4px"></div>
+      <div class="btn-row" style="justify-content:center;margin-top:18px">
+        <button id="btnTicketClose" type="button" class="btn btn-primary">Selesai / Daftar Berikutnya</button>
+        <button id="btnTicketGoNn" type="button" class="btn btn-secondary">Buka Non-Nakes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: RIWAYAT PESERTA -->
+<div id="modalHistory" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-box" style="max-width:680px">
+    <div class="card-title">
+      <span id="histModalTitle">Riwayat Kunjungan</span>
+      <button id="btnHistClose" type="button" class="btn btn-sm btn-ghost">Tutup</button>
+    </div>
+    <div id="histModalBody"></div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
+<script>window.__POSYANDU_SINGLE_FILE__ = true;</script>
+<script>
+/**
+ * Konfigurasi Default Sistem Posyandu v2
+ *
+ * Jika Anda sudah men-deploy Code.gs sebagai Web App dari Google Sheet
+ * "Database Sistem Posyandu v2", Anda bisa menempel URL (.../exec) di bawah ini
+ * agar semua perangkat otomatis terhubung tanpa perlu mengisi manual di menu Pengaturan.
+ *
+ * Jika dibiarkan kosong (""), aplikasi tetap berjalan dalam Mode Demo/Offline Lokal,
+ * dan URL API juga dapat diisi langsung melalui menu Pengaturan (PIN default: 224466)
+ * atau lewat parameter tautan: ?api=https://script.google.com/macros/s/.../exec
+ */
+window.POSYANDU_CONFIG = {
+  APP_NAME: 'Sistem Posyandu v2',
+  APP_SUBTITLE: 'Pendaftaran • Non-Nakes • Nakes • Monitor',
+  APP_VERSION: '2.0.0',
+  DEFAULT_API_URL: '',
+  STORAGE_KEY_API_URL: 'posyandu_v2_api_url',
+  DEFAULT_ADMIN_PIN: '224466',
+  DEFAULT_REFRESH_SEC: 15,
+  CREATOR_CREDIT: 'Dikembangkan oleh Kharizal A — Tegal',
+};
+
+</script>
+<script>
+/* =====================================================================
+ * Sistem Posyandu Terintegrasi v2 — Client Application (Vanilla JS)
+ * Dikembangkan oleh Kharizal A (Tegal)
+ * Mendukung 3 mode otomatis:
+ *   1. gas-native  : saat di-host langsung di Google Apps Script Web App
+ *   2. fetch-api   : saat di-host di GitHub Pages / hosting + URL API v2
+ *   3. local-demo  : mode simulasi/offline lokal (data fiktif di localStorage)
+ * ===================================================================== */
+(function () {
+  'use strict';
+
+  const CFG = window.POSYANDU_CONFIG || {
+    APP_NAME: 'Sistem Posyandu v2',
+    APP_VERSION: '2.0.0',
+    DEFAULT_API_URL: '',
+    STORAGE_KEY_API_URL: 'posyandu_v2_api_url',
+    DEFAULT_ADMIN_PIN: '224466',
+    DEFAULT_REFRESH_SEC: 15,
+  };
+
+  const KEYS = {
+    API_URL: CFG.STORAGE_KEY_API_URL || 'posyandu_v2_api_url',
+    THEME: 'posyandu_v2_theme',
+    POSYANDU: 'posyandu_v2_selected_posyandu',
+    LOCAL_PIN: 'posyandu_v2_local_pin',
+    CACHE: 'posyandu_v2_cache',
+    DEMO_DB: 'posyandu_v2_demo_db',
+    PENDING: 'posyandu_v2_pending_queue',
+    MON_PRIVACY: 'posyandu_v2_mon_privacy',
+    MON_SOUND: 'posyandu_v2_mon_sound',
+    MON_INTERVAL: 'posyandu_v2_mon_interval',
+    ADMIN_SESSION: 'posyandu_v2_admin_unlocked',
+  };
+
+  const state = {
+    mode: 'local-demo', // 'gas-native' | 'fetch-api' | 'local-demo'
+    apiUrl: '',
+    activeTab: 'daftar',
+    daftarMode: 'lama',
+    nnFilter: 'MENUNGGU_NON_NAKES',
+    nkFilter: 'MENUNGGU_NAKES',
+    selectedPosyanduId: '',
+    tanggal: getLocalToday(),
+    posyandu: [],
+    peserta: [],
+    queue: [],
+    summary: { total: 0, menunggu_non_nakes: 0, menunggu_nakes: 0, selesai: 0, batal: 0, rujukan: 0 },
+    selectedNnVisitId: '',
+    selectedNkVisitId: '',
+    reportItems: [],
+    reportMeta: null,
+    lastSync: '',
+    monitorPrivacy: false,
+    monitorSound: true,
+    monitorIntervalSec: 15,
+    monitorTimer: null,
+    clockTimer: null,
+    adminUnlocked: false,
+    adminPin: '',
+    isSyncing: false,
+    isSaving: false,
+  };
+
+  /* ===========================
+   * INITIALIZATION
+   * =========================== */
+
+  function init() {
+    applyTheme(localStorage.getItem(KEYS.THEME) || 'dark');
+    state.monitorPrivacy = localStorage.getItem(KEYS.MON_PRIVACY) === '1';
+    state.monitorSound = localStorage.getItem(KEYS.MON_SOUND) !== '0';
+    state.monitorIntervalSec = Number(localStorage.getItem(KEYS.MON_INTERVAL) ?? CFG.DEFAULT_REFRESH_SEC);
+    if (isNaN(state.monitorIntervalSec)) state.monitorIntervalSec = 15;
+
+    // Cek parameter ?api= yang valid dari tautan auto-koneksi
+    captureApiUrlFromQuery();
+    detectMode();
+
+    // Load cache cepat agar UI langsung tampil
+    state.selectedPosyanduId = localStorage.getItem(KEYS.POSYANDU) || '';
+    const dateInput = el('globalDate');
+    dateInput.value = state.tanggal;
+    el('repStart').value = state.tanggal;
+    el('repEnd').value = state.tanggal;
+    el('monInterval').value = String(state.monitorIntervalSec);
+
+    if (sessionStorage.getItem(KEYS.ADMIN_SESSION) === '1') {
+      state.adminUnlocked = true;
+      state.adminPin = sessionStorage.getItem(KEYS.ADMIN_SESSION + '_p') || getLocalPin();
+    }
+
+    if (state.mode === 'local-demo') {
+      ensureDemoDb();
+    } else {
+      loadCache();
+    }
+
+    bindEvents();
+    updateConnectionUi();
+    updateMonitorButtons();
+    renderAll();
+    updatePendingBanner();
+
+    // Sinkronisasi awal
+    syncBootstrap(false);
+    startClock();
+    restartMonitorTimer();
+    registerServiceWorker();
+  }
+
+  function captureApiUrlFromQuery() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const qApi = (params.get('api') || '').trim();
+      if (qApi && isValidGasUrl(qApi)) {
+        localStorage.setItem(KEYS.API_URL, qApi);
+        params.delete('api');
+        const cleanUrl = window.location.pathname + (params.toString() ? '?' + params.toString() : '') + window.location.hash;
+        window.history.replaceState({}, '', cleanUrl);
+        toast('URL API dari tautan berhasil disimpan otomatis.', 'ok');
+      }
+    } catch (e) { /* ignore */ }
+  }
+
+  function isValidGasUrl(url) {
+    return /^https:\/\/script\.(google|googleusercontent)\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec/.test(String(url || '').trim());
+  }
+
+  function detectMode() {
+    if (window.google && window.google.script && window.google.script.run) {
+      state.mode = 'gas-native';
+      state.apiUrl = '';
+      return;
+    }
+    const stored = (localStorage.getItem(KEYS.API_URL) || '').trim();
+    const fallback = (CFG.DEFAULT_API_URL || '').trim();
+    state.apiUrl = stored || fallback;
+    state.mode = state.apiUrl ? 'fetch-api' : 'local-demo';
+  }
+
+  function registerServiceWorker() {
+    if (state.mode === 'gas-native' || window.__POSYANDU_SINGLE_FILE__) return;
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  }
+
+  /* ===========================
+   * API ADAPTER (GAS / FETCH / LOCAL DEMO)
+   * =========================== */
+
+  async function apiCall(action, payload = {}, options = {}) {
+    const body = Object.assign({ action }, payload);
+
+    if (state.mode === 'gas-native') {
+      return new Promise((resolve, reject) => {
+        window.google.script.run
+          .withSuccessHandler((res) => {
+            if (!res || res.ok === false) reject(new Error((res && res.error) || 'Permintaan gagal di server.'));
+            else resolve(res);
+          })
+          .withFailureHandler((err) => reject(new Error((err && err.message) || String(err))))
+          .apiDispatch(body);
+      });
+    }
+
+    if (state.mode === 'fetch-api') {
+      const readOnly = ['ping', 'bootstrap', 'listPosyandu', 'listPeserta', 'queue', 'history', 'report'].includes(action);
+      try {
+        let res;
+        if (readOnly && options.preferGet) {
+          const qs = new URLSearchParams({ action, payload: JSON.stringify(payload) }).toString();
+          res = await fetch(state.apiUrl + (state.apiUrl.includes('?') ? '&' : '?') + qs, {
+            method: 'GET',
+            redirect: 'follow',
+          });
+        } else {
+          // Gunakan text/plain agar Google Apps Script tidak terkena CORS preflight OPTIONS
+          res = await fetch(state.apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(body),
+            redirect: 'follow',
+          });
+        }
+        const text = await res.text();
+        let data;
+        try {
+          data = JSON.parse(text);
+        } catch (parseErr) {
+          throw new Error('Respon server bukan JSON. Pastikan URL Web App berakhiran /exec dan akses deployment diatur ke Anyone.');
+        }
+        if (!data || data.ok === false) {
+          throw new Error((data && data.error) || 'Server mengembalikan kesalahan.');
+        }
+        return data;
+      } catch (err) {
+        // Fallback GET untuk operasi baca bila POST gagal akibat jaringan/browser tertentu
+        if (readOnly && !options.preferGet) {
+          try {
+            return await apiCall(action, payload, { preferGet: true });
+          } catch (ignore) {}
+        }
+        throw err;
+      }
+    }
+
+    // LOCAL DEMO MODE
+    return localDemoDispatch(body);
+  }
+
+  /* ===========================
+   * LOCAL DEMO DATABASE (Fiktif & Anonim)
+   * =========================== */
+
+  function ensureDemoDb() {
+    let raw = localStorage.getItem(KEYS.DEMO_DB);
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.posyandu)) return parsed;
+      } catch (e) {}
+    }
+    const today = getLocalToday();
+    const demo = {
+      posyandu: [
+        { id: 'PSY-01', nama: 'Posyandu Melati 1', rw: '01', alamat: 'Jl. Contoh Kenanga No. 1 (Demo)', status_aktif: 'AKTIF', created_at: today },
+        { id: 'PSY-02', nama: 'Posyandu Mawar 2', rw: '02', alamat: 'Jl. Contoh Flamboyan No. 2 (Demo)', status_aktif: 'AKTIF', created_at: today },
+      ],
+      peserta: [
+        { id: 'P-10001DEMO', nomor_peserta: 'PST-0001', nama: 'Aisyah Putri (Contoh)', jenis_kelamin: 'P', tanggal_lahir: '2024-06-15', nik: '', no_hp: '080000000001', alamat: 'RT 01 RW 01', nama_ibu: 'Ibu Nadia', kategori: 'Balita', created_at: today },
+        { id: 'P-10002DEMO', nomor_peserta: 'PST-0002', nama: 'Budi Santoso (Contoh)', jenis_kelamin: 'L', tanggal_lahir: '1960-03-10', nik: '', no_hp: '080000000002', alamat: 'RT 02 RW 01', nama_ibu: '-', kategori: 'Lansia', created_at: today },
+        { id: 'P-10003DEMO', nomor_peserta: 'PST-0003', nama: 'Rina Kurnia (Contoh)', jenis_kelamin: 'P', tanggal_lahir: '1994-11-22', nik: '', no_hp: '080000000003', alamat: 'RT 03 RW 01', nama_ibu: '-', kategori: 'Ibu Hamil', created_at: today },
+        { id: 'P-10004DEMO', nomor_peserta: 'PST-0004', nama: 'Hendra Wijaya (Contoh)', jenis_kelamin: 'L', tanggal_lahir: '1988-08-05', nik: '', no_hp: '080000000004', alamat: 'RT 01 RW 02', nama_ibu: '-', kategori: 'Dewasa', created_at: today },
+      ],
+      kunjungan: [
+        {
+          id: 'K-20001DEMO', tanggal_kunjungan: today, posyandu_id: 'PSY-01', peserta_id: 'P-10001DEMO',
+          nomor_antrean: 1, status: 'MENUNGGU_NON_NAKES', waktu_daftar: '08:10:00',
+          berat_badan_kg: '', tinggi_badan_cm: '', lingkar_kepala_cm: '', lingkar_lengan_cm: '', lingkar_perut_cm: '',
+          catatan_non_nakes: '', waktu_non_nakes: '', sistolik_mmhg: '', diastolik_mmhg: '', gula_darah: '',
+          keluhan: '', tindakan: '', rujukan: '', catatan_nakes: '', waktu_nakes: '', updated_at: today + ' 08:10:00'
+        },
+        {
+          id: 'K-20002DEMO', tanggal_kunjungan: today, posyandu_id: 'PSY-01', peserta_id: 'P-10002DEMO',
+          nomor_antrean: 2, status: 'MENUNGGU_NAKES', waktu_daftar: '08:15:00',
+          berat_badan_kg: 62.5, tinggi_badan_cm: 165, lingkar_kepala_cm: '', lingkar_lengan_cm: 26, lingkar_perut_cm: 88,
+          catatan_non_nakes: 'Datang mandiri, jalan baik', waktu_non_nakes: '08:21:00',
+          sistolik_mmhg: '', diastolik_mmhg: '', gula_darah: '', keluhan: '', tindakan: '', rujukan: '', catatan_nakes: '', waktu_nakes: '',
+          updated_at: today + ' 08:21:00'
+        },
+        {
+          id: 'K-20003DEMO', tanggal_kunjungan: today, posyandu_id: 'PSY-01', peserta_id: 'P-10003DEMO',
+          nomor_antrean: 3, status: 'SELESAI', waktu_daftar: '08:05:00',
+          berat_badan_kg: 58.2, tinggi_badan_cm: 158, lingkar_kepala_cm: '', lingkar_lengan_cm: 25.4, lingkar_perut_cm: '',
+          catatan_non_nakes: 'Kunjungan rutin', waktu_non_nakes: '08:12:00',
+          sistolik_mmhg: 118, diastolik_mmhg: 76, gula_darah: 98, keluhan: 'Tidak ada keluhan berarti',
+          tindakan: 'Edukasi gizi & jadwal kontrol bulan depan', rujukan: '', catatan_nakes: 'Kondisi stabil', waktu_nakes: '08:25:00',
+          updated_at: today + ' 08:25:00'
+        },
+      ],
+    };
+    localStorage.setItem(KEYS.DEMO_DB, JSON.stringify(demo));
+    return demo;
+  }
+
+  function saveDemoDb(db) {
+    localStorage.setItem(KEYS.DEMO_DB, JSON.stringify(db));
+  }
+
+  function getLocalPin() {
+    return (localStorage.getItem(KEYS.LOCAL_PIN) || CFG.DEFAULT_ADMIN_PIN || '224466').trim();
+  }
+
+  function localDemoDispatch(p) {
+    const db = ensureDemoDb();
+    const today = getLocalToday();
+    const tNow = getLocalTime();
+    const stamp = today + ' ' + tNow;
+
+    const enrich = (k) => {
+      const pos = db.posyandu.find((x) => x.id === k.posyandu_id) || {};
+      const pes = db.peserta.find((x) => x.id === k.peserta_id) || {};
+      return Object.assign({}, k, {
+        nomor_antrean: Number(k.nomor_antrean) || 0,
+        posyandu_nama: pos.nama || k.posyandu_id,
+        posyandu_rw: pos.rw || '',
+        nomor_peserta: pes.nomor_peserta || '',
+        nama: pes.nama || '(Tanpa Nama)',
+        jenis_kelamin: pes.jenis_kelamin || '',
+        tanggal_lahir: pes.tanggal_lahir || '',
+        nik: pes.nik || '',
+        no_hp: pes.no_hp || '',
+        alamat: pes.alamat || '',
+        nama_ibu: pes.nama_ibu || '',
+        kategori: pes.kategori || '',
+      });
+    };
+
+    const buildSum = (items) => {
+      const s = { total: 0, menunggu_non_nakes: 0, menunggu_nakes: 0, selesai: 0, batal: 0, rujukan: 0 };
+      items.forEach((it) => {
+        s.total++;
+        if (it.status === 'MENUNGGU_NON_NAKES') s.menunggu_non_nakes++;
+        else if (it.status === 'MENUNGGU_NAKES') s.menunggu_nakes++;
+        else if (it.status === 'SELESAI') s.selesai++;
+        else if (it.status === 'BATAL') s.batal++;
+        const r = String(it.rujukan || '').trim().toLowerCase();
+        if (r && r !== 'tidak' && r !== '-') s.rujukan++;
+      });
+      return s;
+    };
+
+    const makeId = (pref) => {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+      let suf = '';
+      for (let i = 0; i < 4; i++) suf += chars[Math.floor(Math.random() * chars.length)];
+      return pref + '-' + Math.floor(10000 + Math.random() * 90000) + suf;
+    };
+
+    const upsertPes = (item) => {
+      const nama = String(item.nama || '').trim();
+      if (!nama) throw new Error('Nama peserta wajib diisi.');
+      const nik = String(item.nik || '').replace(/\D+/g, '');
+      if (nik && nik.length !== 16) throw new Error('NIK jika diisi harus 16 digit.');
+      if (item.id) {
+        const idx = db.peserta.findIndex((x) => x.id === item.id);
+        if (idx >= 0) {
+          db.peserta[idx] = Object.assign({}, db.peserta[idx], item, { nama, nik });
+          return db.peserta[idx];
+        }
+      }
+      let maxNo = 0;
+      db.peserta.forEach((x) => {
+        const m = /^PST-(\d+)$/i.exec(x.nomor_peserta || '');
+        if (m) maxNo = Math.max(maxNo, parseInt(m[1], 10));
+      });
+      const rec = {
+        id: makeId('P'),
+        nomor_peserta: 'PST-' + String(maxNo + 1).padStart(4, '0'),
+        nama,
+        jenis_kelamin: item.jenis_kelamin === 'L' ? 'L' : 'P',
+        tanggal_lahir: item.tanggal_lahir || '',
+        nik,
+        no_hp: String(item.no_hp || '').trim(),
+        alamat: String(item.alamat || '').trim(),
+        nama_ibu: String(item.nama_ibu || '').trim(),
+        kategori: item.kategori || suggestKategori(item.tanggal_lahir),
+        created_at: today,
+      };
+      db.peserta.push(rec);
+      return rec;
+    };
+
+    const addVisit = (posId, pesId, tgl, allowDup) => {
+      const activeDup = db.kunjungan.find((k) =>
+        k.tanggal_kunjungan === tgl && k.posyandu_id === posId && k.peserta_id === pesId &&
+        k.status !== 'SELESAI' && k.status !== 'BATAL'
+      );
+      if (activeDup && !allowDup) {
+        throw new Error(`Peserta masih dalam antrean aktif hari ini (No. ${activeDup.nomor_antrean}).`);
+      }
+      let maxA = 0;
+      db.kunjungan.forEach((k) => {
+        if (k.tanggal_kunjungan === tgl && k.posyandu_id === posId) {
+          maxA = Math.max(maxA, Number(k.nomor_antrean) || 0);
+        }
+      });
+      const v = {
+        id: makeId('K'), tanggal_kunjungan: tgl, posyandu_id: posId, peserta_id: pesId,
+        nomor_antrean: maxA + 1, status: 'MENUNGGU_NON_NAKES', waktu_daftar: tNow,
+        berat_badan_kg: '', tinggi_badan_cm: '', lingkar_kepala_cm: '', lingkar_lengan_cm: '', lingkar_perut_cm: '',
+        catatan_non_nakes: '', waktu_non_nakes: '', sistolik_mmhg: '', diastolik_mmhg: '', gula_darah: '',
+        keluhan: '', tindakan: '', rujukan: '', catatan_nakes: '', waktu_nakes: '', updated_at: stamp,
+      };
+      db.kunjungan.push(v);
+      return v;
+    };
+
+    switch (p.action) {
+      case 'ping':
+        return {
+          ok: true, service: 'Mode Demo Lokal', version: CFG.APP_VERSION,
+          spreadsheetTitle: 'Penyimpanan Browser (Demo)', today, serverTime: stamp,
+          counts: { posyandu: db.posyandu.length, peserta: db.peserta.length, kunjungan: db.kunjungan.length },
+        };
+      case 'verifyPin':
+        return { ok: true, valid: String(p.pin || '').trim() === getLocalPin() };
+      case 'updatePin':
+        if (String(p.pin || '').trim() !== getLocalPin()) throw new Error('PIN tidak valid.');
+        if (!/^\d{4,12}$/.test(String(p.newPin || ''))) throw new Error('PIN baru harus 4–12 digit angka.');
+        localStorage.setItem(KEYS.LOCAL_PIN, String(p.newPin));
+        return { ok: true };
+      case 'initDatabase':
+        return { ok: true, message: 'Mode Demo Lokal aktif (database simulasi siap).' };
+      case 'bootstrap': {
+        const tgl = p.tanggal_kunjungan || today;
+        const posId = p.posyandu_id || '';
+        const q = db.kunjungan
+          .filter((k) => k.tanggal_kunjungan === tgl && (!posId || k.posyandu_id === posId))
+          .map(enrich)
+          .sort((a, b) => a.nomor_antrean - b.nomor_antrean);
+        return { ok: true, today, serverTime: stamp, posyandu: db.posyandu, peserta: db.peserta, queue: q, summary: buildSum(q) };
+      }
+      case 'listPosyandu':
+        return { ok: true, items: db.posyandu };
+      case 'savePosyandu': {
+        if (String(p.pin || '').trim() !== getLocalPin()) throw new Error('PIN tidak valid.');
+        const it = p.item || {};
+        if (!String(it.nama || '').trim()) throw new Error('Nama Posyandu wajib diisi.');
+        if (it.id) {
+          const idx = db.posyandu.findIndex((x) => x.id === it.id);
+          if (idx >= 0) db.posyandu[idx] = Object.assign({}, db.posyandu[idx], it);
+        } else {
+          let maxN = 0;
+          db.posyandu.forEach((x) => {
+            const m = /^PSY-(\d+)$/i.exec(x.id || '');
+            if (m) maxN = Math.max(maxN, parseInt(m[1], 10));
+          });
+          db.posyandu.push({
+            id: 'PSY-' + String(maxN + 1).padStart(2, '0'),
+            nama: String(it.nama).trim(),
+            rw: String(it.rw || '').trim(),
+            alamat: String(it.alamat || '').trim(),
+            status_aktif: it.status_aktif === 'NONAKTIF' ? 'NONAKTIF' : 'AKTIF',
+            created_at: today,
+          });
+        }
+        saveDemoDb(db);
+        return { ok: true, items: db.posyandu };
+      }
+      case 'savePeserta': {
+        const saved = upsertPes(p.item || {});
+        saveDemoDb(db);
+        return { ok: true, item: saved };
+      }
+      case 'registerVisit': {
+        const v = addVisit(p.posyandu_id, p.peserta_id, p.tanggal_kunjungan || today, !!p.allowDuplicate);
+        saveDemoDb(db);
+        return { ok: true, item: enrich(v) };
+      }
+      case 'registerNewAndVisit': {
+        const pes = upsertPes(p.peserta || {});
+        const v = addVisit(p.posyandu_id, pes.id, p.tanggal_kunjungan || today, true);
+        saveDemoDb(db);
+        return { ok: true, peserta: pes, item: enrich(v) };
+      }
+      case 'saveNonNakes': {
+        const idx = db.kunjungan.findIndex((k) => k.id === p.id);
+        if (idx < 0) throw new Error('Kunjungan tidak ditemukan.');
+        const cur = db.kunjungan[idx];
+        db.kunjungan[idx] = Object.assign({}, cur, {
+          berat_badan_kg: numOrEmpty(p.berat_badan_kg),
+          tinggi_badan_cm: numOrEmpty(p.tinggi_badan_cm),
+          lingkar_kepala_cm: numOrEmpty(p.lingkar_kepala_cm),
+          lingkar_lengan_cm: numOrEmpty(p.lingkar_lengan_cm),
+          lingkar_perut_cm: numOrEmpty(p.lingkar_perut_cm),
+          catatan_non_nakes: String(p.catatan_non_nakes || '').trim(),
+          waktu_non_nakes: tNow,
+          status: cur.status === 'SELESAI' ? 'SELESAI' : 'MENUNGGU_NAKES',
+          updated_at: stamp,
+        });
+        saveDemoDb(db);
+        return { ok: true, item: enrich(db.kunjungan[idx]) };
+      }
+      case 'saveNakes': {
+        const idx = db.kunjungan.findIndex((k) => k.id === p.id);
+        if (idx < 0) throw new Error('Kunjungan tidak ditemukan.');
+        db.kunjungan[idx] = Object.assign({}, db.kunjungan[idx], {
+          sistolik_mmhg: numOrEmpty(p.sistolik_mmhg),
+          diastolik_mmhg: numOrEmpty(p.diastolik_mmhg),
+          gula_darah: numOrEmpty(p.gula_darah),
+          keluhan: String(p.keluhan || '').trim(),
+          tindakan: String(p.tindakan || '').trim(),
+          rujukan: String(p.rujukan || '').trim(),
+          catatan_nakes: String(p.catatan_nakes || '').trim(),
+          waktu_nakes: tNow,
+          status: 'SELESAI',
+          updated_at: stamp,
+        });
+        saveDemoDb(db);
+        return { ok: true, item: enrich(db.kunjungan[idx]) };
+      }
+      case 'updateStatus': {
+        const idx = db.kunjungan.findIndex((k) => k.id === p.id);
+        if (idx < 0) throw new Error('Kunjungan tidak ditemukan.');
+        db.kunjungan[idx].status = p.status;
+        db.kunjungan[idx].updated_at = stamp;
+        saveDemoDb(db);
+        return { ok: true, item: enrich(db.kunjungan[idx]) };
+      }
+      case 'queue': {
+        const tgl = p.tanggal_kunjungan || today;
+        const posId = p.posyandu_id || '';
+        const q = db.kunjungan
+          .filter((k) => k.tanggal_kunjungan === tgl && (!posId || k.posyandu_id === posId))
+          .map(enrich)
+          .sort((a, b) => a.nomor_antrean - b.nomor_antrean);
+        return { ok: true, tanggal: tgl, serverTime: stamp, items: q, summary: buildSum(q) };
+      }
+      case 'history': {
+        const items = db.kunjungan
+          .filter((k) => k.peserta_id === p.peserta_id)
+          .map(enrich)
+          .sort((a, b) => (b.tanggal_kunjungan + b.waktu_daftar).localeCompare(a.tanggal_kunjungan + a.waktu_daftar));
+        return { ok: true, items };
+      }
+      case 'report': {
+        const sDate = p.startDate || today;
+        const eDate = p.endDate || sDate;
+        const posId = p.posyandu_id || '';
+        const items = db.kunjungan
+          .filter((k) => k.tanggal_kunjungan >= sDate && k.tanggal_kunjungan <= eDate && (!posId || k.posyandu_id === posId))
+          .map(enrich)
+          .sort((a, b) => a.tanggal_kunjungan !== b.tanggal_kunjungan
+            ? b.tanggal_kunjungan.localeCompare(a.tanggal_kunjungan)
+            : a.nomor_antrean - b.nomor_antrean);
+        const byKategori = {};
+        const byPosyandu = {};
+        items.forEach((it) => {
+          byKategori[it.kategori || 'Lainnya'] = (byKategori[it.kategori || 'Lainnya'] || 0) + 1;
+          byPosyandu[it.posyandu_nama || it.posyandu_id] = (byPosyandu[it.posyandu_nama || it.posyandu_id] || 0) + 1;
+        });
+        return { ok: true, startDate: sDate, endDate: eDate, summary: buildSum(items), byKategori, byPosyandu, items };
+      }
+      default:
+        throw new Error('Action demo tidak dikenal: ' + p.action);
+    }
+  }
+
+  /* ===========================
+   * OFFLINE PENDING QUEUE (LIVE MODE)
+   * =========================== */
+
+  function getPendingQueue() {
+    try { return JSON.parse(localStorage.getItem(KEYS.PENDING) || '[]'); } catch { return []; }
+  }
+  function pushPending(action, payload, label) {
+    const q = getPendingQueue();
+    q.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 6), action, payload, label, at: new Date().toISOString() });
+    localStorage.setItem(KEYS.PENDING, JSON.stringify(q));
+    updatePendingBanner();
+  }
+  function updatePendingBanner() {
+    const q = getPendingQueue();
+    const banner = el('pendingBanner');
+    if (state.mode !== 'local-demo' && q.length > 0) {
+      el('pendingText').textContent = `${q.length} perubahan belum tersinkron ke Google Sheets (sinyal terputus saat simpan).`;
+      banner.style.display = 'flex';
+    } else {
+      banner.style.display = 'none';
+    }
+  }
+  async function flushPendingQueue() {
+    const q = getPendingQueue();
+    if (!q.length) return;
+    const btn = el('btnFlushPending');
+    btn.disabled = true;
+    btn.textContent = 'Mengirim...';
+    const remaining = [];
+    let okCount = 0;
+    for (const item of q) {
+      try {
+        await apiCall(item.action, item.payload);
+        okCount++;
+      } catch (err) {
+        remaining.push(item);
+      }
+    }
+    localStorage.setItem(KEYS.PENDING, JSON.stringify(remaining));
+    btn.disabled = false;
+    btn.textContent = 'Kirim Sekarang';
+    updatePendingBanner();
+    if (okCount > 0) toast(`${okCount} data pending berhasil dikirim ke server.`, 'ok');
+    if (remaining.length > 0) toast(`${remaining.length} data masih gagal dikirim. Periksa koneksi.`, 'warn');
+    syncBootstrap(true);
+  }
+
+  /* ===========================
+   * CACHE & SYNC
+   * =========================== */
+
+  function saveCache() {
+    try {
+      localStorage.setItem(KEYS.CACHE, JSON.stringify({
+        posyandu: state.posyandu,
+        peserta: state.peserta,
+        queue: state.queue,
+        summary: state.summary,
+        lastSync: state.lastSync,
+        tanggal: state.tanggal,
+        posyanduId: state.selectedPosyanduId,
+      }));
+    } catch (e) {}
+  }
+
+  function loadCache() {
+    try {
+      const c = JSON.parse(localStorage.getItem(KEYS.CACHE) || 'null');
+      if (!c) return;
+      state.posyandu = c.posyandu || [];
+      state.peserta = c.peserta || [];
+      if (c.tanggal === state.tanggal && (!state.selectedPosyanduId || c.posyanduId === state.selectedPosyanduId)) {
+        state.queue = c.queue || [];
+        state.summary = c.summary || state.summary;
+      }
+      state.lastSync = c.lastSync || '';
+    } catch (e) {}
+  }
+
+  async function syncBootstrap(showToast = false) {
+    if (state.isSyncing) return;
+    state.isSyncing = true;
+    el('btnSync').classList.add('spinning');
+    try {
+      const res = await apiCall('bootstrap', {
+        tanggal_kunjungan: state.tanggal,
+        posyandu_id: state.selectedPosyanduId,
+      });
+      state.posyandu = res.posyandu || [];
+      state.peserta = res.peserta || [];
+      state.queue = res.queue || [];
+      state.summary = res.summary || computeSummary(state.queue);
+      state.lastSync = getLocalTime();
+
+      // Pastikan Posyandu terpilih valid
+      const activePos = state.posyandu.filter((p) => String(p.status_aktif || 'AKTIF').toUpperCase() !== 'NONAKTIF');
+      if (activePos.length > 0 && !activePos.some((p) => p.id === state.selectedPosyanduId)) {
+        state.selectedPosyanduId = activePos[0].id;
+        localStorage.setItem(KEYS.POSYANDU, state.selectedPosyanduId);
+        // Re-fetch queue scoped to default posyandu if previously blank
+        const qRes = await apiCall('queue', {
+          tanggal_kunjungan: state.tanggal,
+          posyandu_id: state.selectedPosyanduId,
+        });
+        state.queue = qRes.items || [];
+        state.summary = qRes.summary || computeSummary(state.queue);
+      }
+
+      saveCache();
+      updateConnectionUi('ok');
+      renderAll();
+      if (state.activeTab === 'rekap') loadReport(false);
+      if (showToast) toast('Data berhasil disinkronkan.', 'ok');
+    } catch (err) {
+      updateConnectionUi('offline');
+      if (showToast) toast('Gagal sinkronisasi: ' + err.message, 'error');
+    } finally {
+      state.isSyncing = false;
+      el('btnSync').classList.remove('spinning');
+    }
+  }
+
+  async function syncQueueOnly() {
+    if (state.isSyncing) return;
+    try {
+      const res = await apiCall('queue', {
+        tanggal_kunjungan: state.tanggal,
+        posyandu_id: state.selectedPosyanduId,
+      });
+      state.queue = res.items || [];
+      state.summary = res.summary || computeSummary(state.queue);
+      state.lastSync = getLocalTime();
+      saveCache();
+      updateConnectionUi('ok');
+      renderAll();
+    } catch (err) {
+      updateConnectionUi('offline');
+    }
+  }
+
+  function updateConnectionUi(status = '') {
+    const dot = el('connDot');
+    const text = el('connText');
+    const banner = el('demoBanner');
+    const badge = el('apiModeBadge');
+    dot.className = 'status-dot';
+
+    if (state.mode === 'gas-native') {
+      dot.classList.add(status === 'offline' ? 'offline' : 'live');
+      text.textContent = status === 'offline' ? 'Koneksi Terputus' : 'Live (Apps Script)';
+      banner.style.display = 'none';
+      badge.className = 'badge badge-done';
+      badge.textContent = 'Apps Script Native';
+    } else if (state.mode === 'fetch-api') {
+      dot.classList.add(status === 'offline' ? 'offline' : 'live');
+      text.textContent = status === 'offline' ? 'Offline / Gagal Sync' : 'Live Google Sheets';
+      banner.style.display = 'none';
+      badge.className = 'badge badge-done';
+      badge.textContent = 'Live API';
+    } else {
+      dot.classList.add('demo');
+      text.textContent = 'Mode Demo Lokal';
+      banner.style.display = 'flex';
+      badge.className = 'badge badge-nakes';
+      badge.textContent = 'Demo Lokal';
+    }
+  }
+
+  /* ===========================
+   * RENDERERS
+   * =========================== */
+
+  function renderAll() {
+    renderPosyanduSelects();
+    renderKpis();
+    renderBadges();
+    renderPesertaSearch();
+    renderDaftarQueue();
+    renderNonNakesQueue();
+    renderNakesQueue();
+    renderMonitor();
+    renderAdminView();
+  }
+
+  function renderPosyanduSelects() {
+    const active = state.posyandu.filter((p) => String(p.status_aktif || 'AKTIF').toUpperCase() !== 'NONAKTIF');
+    const list = active.length ? active : state.posyandu;
+    const gSel = el('globalPosyandu');
+    const curVal = state.selectedPosyanduId;
+    gSel.innerHTML = list.length
+      ? list.map((p) => `<option value="${esc(p.id)}">${esc(p.nama)}${p.rw ? ' (RW ' + esc(p.rw) + ')' : ''}</option>`).join('')
+      : '<option value="">Belum ada Posyandu</option>';
+    if (curVal && list.some((p) => p.id === curVal)) gSel.value = curVal;
+
+    const rSel = el('repPosyandu');
+    const prevR = rSel.value;
+    rSel.innerHTML = '<option value="">Semua Posyandu</option>' +
+      state.posyandu.map((p) => `<option value="${esc(p.id)}">${esc(p.nama)}${p.rw ? ' (RW ' + esc(p.rw) + ')' : ''}</option>`).join('');
+    if (prevR) rSel.value = prevR;
+  }
+
+  function renderKpis() {
+    const s = state.summary;
+    el('kpiDaftarTotal').textContent = s.total;
+    el('kpiDaftarNon').textContent = s.menunggu_non_nakes;
+    el('kpiDaftarNakes').textContent = s.menunggu_nakes;
+    el('kpiDaftarDone').textContent = s.selesai;
+    el('daftarLastSync').textContent = state.lastSync ? 'Sync ' + state.lastSync : 'Belum sync';
+  }
+
+  function renderBadges() {
+    const bNon = el('badgeNonNakes');
+    const bNk = el('badgeNakes');
+    bNon.textContent = state.summary.menunggu_non_nakes;
+    bNon.style.display = state.summary.menunggu_non_nakes > 0 ? 'inline-grid' : 'none';
+    bNk.textContent = state.summary.menunggu_nakes;
+    bNk.style.display = state.summary.menunggu_nakes > 0 ? 'inline-grid' : 'none';
+  }
+
+  function renderPesertaSearch() {
+    const q = (el('searchPesertaInput').value || '').trim().toLowerCase();
+    el('pesertaCountChip').textContent = `${state.peserta.length} peserta`;
+    let items = state.peserta;
+    if (q) {
+      items = items.filter((p) =>
+        (p.nama || '').toLowerCase().includes(q) ||
+        (p.nomor_peserta || '').toLowerCase().includes(q) ||
+        (p.nik || '').toLowerCase().includes(q) ||
+        (p.no_hp || '').toLowerCase().includes(q) ||
+        (p.nama_ibu || '').toLowerCase().includes(q)
+      );
+    }
+    const container = el('pesertaSearchList');
+    if (!items.length) {
+      container.innerHTML = `<div class="empty-state">Tidak ditemukan peserta${q ? ' untuk "' + esc(q) + '"' : ''}. Gunakan tab <strong>Peserta Baru</strong> untuk mendaftarkan.</div>`;
+      return;
+    }
+    const shown = items.slice(0, 30);
+    container.innerHTML = shown.map((p) => {
+      const age = formatAge(p.tanggal_lahir);
+      const activeToday = state.queue.find((k) => k.peserta_id === p.id && k.status !== 'BATAL' && k.status !== 'SELESAI');
+      return `
+        <div class="peserta-row">
+          <div style="min-width:0;flex:1">
+            <div style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.nama)}</div>
+            <div class="q-meta">
+              <span>${esc(p.nomor_peserta || '-')}</span>
+              <span>•</span>
+              <span>${esc(p.kategori || '-')}</span>
+              <span>•</span>
+              <span>${esc(p.jenis_kelamin || '-')} / ${esc(age)}</span>
+              ${p.nama_ibu && p.nama_ibu !== '-' ? `<span>• Ibu: ${esc(p.nama_ibu)}</span>` : ''}
+            </div>
+          </div>
+          <div class="btn-row" style="flex-shrink:0">
+            <button type="button" class="btn btn-sm btn-ghost" data-history-id="${esc(p.id)}" data-history-name="${esc(p.nama)}" title="Riwayat">Riwayat</button>
+            ${activeToday
+              ? `<span class="badge badge-nakes">No. ${pad2(activeToday.nomor_antrean)}</span>`
+              : `<button type="button" class="btn btn-sm btn-primary" data-enqueue-id="${esc(p.id)}">+ Antrean</button>`}
+          </div>
+        </div>
+      `;
+    }).join('') + (items.length > 30 ? `<div class="hint" style="margin-top:8px;text-align:center">Menampilkan 30 dari ${items.length} hasil. Persempit pencarian.</div>` : '');
+  }
+
+  function renderDaftarQueue() {
+    const box = el('daftarQueueList');
+    if (!state.queue.length) {
+      box.innerHTML = '<div class="empty-state">Belum ada antrean pada tanggal dan Posyandu ini.</div>';
+      return;
+    }
+    box.innerHTML = state.queue.map((k) => `
+      <div class="queue-item" data-jump-visit="${esc(k.id)}" data-status="${esc(k.status)}">
+        <div class="q-num ${statusClass(k.status)}">${pad2(k.nomor_antrean)}</div>
+        <div class="q-body">
+          <div class="q-name">${esc(k.nama)}</div>
+          <div class="q-meta">
+            <span>${esc(k.kategori || '-')}</span>
+            <span>•</span>
+            <span>Daftar ${esc(k.waktu_daftar || '-')}</span>
+          </div>
+        </div>
+        ${statusBadge(k.status)}
+      </div>
+    `).join('');
+  }
+
+  function renderNonNakesQueue() {
+    const q = (el('nnSearch').value || '').trim().toLowerCase();
+    const list = state.queue.filter((k) => {
+      if (k.status !== state.nnFilter) return false;
+      if (!q) return true;
+      return (k.nama || '').toLowerCase().includes(q) || String(k.nomor_antrean).includes(q);
+    });
+    el('nnListTitle').textContent = state.nnFilter === 'MENUNGGU_NON_NAKES' ? 'Antrean Menunggu Pengukuran' : 'Sudah Diukur (Menunggu Nakes)';
+    el('nnCountChip').textContent = list.length;
+
+    const box = el('nnQueueList');
+    if (!list.length) {
+      box.innerHTML = '<div class="empty-state">Tidak ada peserta dalam daftar ini.</div>';
+      return;
+    }
+    box.innerHTML = list.map((k) => `
+      <div class="queue-item ${state.selectedNnVisitId === k.id ? 'selected' : ''}" data-select-nn="${esc(k.id)}">
+        <div class="q-num ${statusClass(k.status)}">${pad2(k.nomor_antrean)}</div>
+        <div class="q-body">
+          <div class="q-name">${esc(k.nama)}</div>
+          <div class="q-meta">
+            <span>${esc(k.kategori || '-')}</span>
+            <span>•</span>
+            <span>${esc(formatAge(k.tanggal_lahir))}</span>
+            ${k.berat_badan_kg ? `<span>• BB ${esc(k.berat_badan_kg)} kg</span>` : ''}
+          </div>
+        </div>
+        <span class="badge badge-neutral">Pilih</span>
+      </div>
+    `).join('');
+  }
+
+  function renderNakesQueue() {
+    const q = (el('nkSearch').value || '').trim().toLowerCase();
+    const list = state.queue.filter((k) => {
+      if (k.status !== state.nkFilter) return false;
+      if (!q) return true;
+      return (k.nama || '').toLowerCase().includes(q) || String(k.nomor_antrean).includes(q);
+    });
+    el('nkListTitle').textContent = state.nkFilter === 'MENUNGGU_NAKES' ? 'Antrean Menunggu Pemeriksaan' : 'Layanan Selesai Hari Ini';
+    el('nkCountChip').textContent = list.length;
+
+    const box = el('nkQueueList');
+    if (!list.length) {
+      box.innerHTML = '<div class="empty-state">Tidak ada peserta dalam daftar ini.</div>';
+      return;
+    }
+    box.innerHTML = list.map((k) => `
+      <div class="queue-item ${state.selectedNkVisitId === k.id ? 'selected' : ''}" data-select-nk="${esc(k.id)}">
+        <div class="q-num ${statusClass(k.status)}">${pad2(k.nomor_antrean)}</div>
+        <div class="q-body">
+          <div class="q-name">${esc(k.nama)}</div>
+          <div class="q-meta">
+            <span>${esc(k.kategori || '-')}</span>
+            ${k.berat_badan_kg ? `<span>• BB ${esc(k.berat_badan_kg)} kg</span>` : ''}
+            ${k.tinggi_badan_cm ? `<span>• TB ${esc(k.tinggi_badan_cm)} cm</span>` : ''}
+            ${k.rujukan ? `<span style="color:var(--danger);font-weight:700">• Rujuk: ${esc(k.rujukan)}</span>` : ''}
+          </div>
+        </div>
+        <span class="badge badge-neutral">${k.status === 'SELESAI' ? 'Edit' : 'Periksa'}</span>
+      </div>
+    `).join('');
+  }
+
+  function renderMonitor() {
+    const pos = state.posyandu.find((p) => p.id === state.selectedPosyanduId);
+    el('monTitle').textContent = pos ? `${pos.nama}${pos.rw ? ' • RW ' + pos.rw : ''}` : 'Semua Posyandu';
+    el('monSub').textContent = `${formatDateLong(state.tanggal)} • Update terakhir: ${state.lastSync || '-'}`;
+
+    const non = state.queue.filter((k) => k.status === 'MENUNGGU_NON_NAKES');
+    const nakes = state.queue.filter((k) => k.status === 'MENUNGGU_NAKES');
+    const done = state.queue.filter((k) => k.status === 'SELESAI');
+
+    el('monTotal').textContent = state.summary.total;
+    el('monNon').textContent = non.length;
+    el('monNakes').textContent = nakes.length;
+    el('monDone').textContent = done.length;
+    el('monColNonCount').textContent = non.length;
+    el('monColNakesCount').textContent = nakes.length;
+    el('monColDoneCount').textContent = done.length;
+
+    const renderCol = (arr, cls, stageLabel) => {
+      if (!arr.length) return '<div class="empty-state">Kosong</div>';
+      return arr.map((k) => {
+        const displayName = state.monitorPrivacy ? maskName(k.nama) : k.nama;
+        return `
+          <div class="monitor-card ${cls}" data-speak-no="${k.nomor_antrean}" data-speak-name="${esc(k.nama)}" data-speak-stage="${esc(stageLabel)}" style="cursor:pointer" title="Klik untuk panggil suara">
+            <div class="big-no">${pad2(k.nomor_antrean)}</div>
+            <div style="min-width:0;flex:1">
+              <div style="font-size:17px;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(displayName)}</div>
+              <div class="q-meta">${esc(k.kategori || '-')} • ${esc(k.waktu_daftar || '')}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    };
+
+    el('monColNon').innerHTML = renderCol(non, 'non', 'meja pengukuran');
+    el('monColNakes').innerHTML = renderCol(nakes, 'nakes', 'meja kesehatan');
+    el('monColDone').innerHTML = renderCol(done.slice().reverse(), 'done', 'selesai dilayani');
+  }
+
+  function renderAdminView() {
+    el('pinLockBox').style.display = state.adminUnlocked ? 'none' : 'block';
+    el('adminContent').style.display = state.adminUnlocked ? 'block' : 'none';
+    if (!state.adminUnlocked) return;
+
+    el('apiUrlInput').value = state.apiUrl || '';
+    const listBox = el('posyanduManageList');
+    if (!state.posyandu.length) {
+      listBox.innerHTML = '<div class="empty-state">Belum ada lokasi Posyandu.</div>';
+      return;
+    }
+    listBox.innerHTML = state.posyandu.map((p) => `
+      <div class="peserta-row">
+        <div style="min-width:0">
+          <div style="font-weight:700">${esc(p.nama)} <span class="badge ${p.status_aktif === 'NONAKTIF' ? 'badge-batal' : 'badge-done'}" style="margin-left:4px">${esc(p.status_aktif || 'AKTIF')}</span></div>
+          <div class="q-meta">${esc(p.id)} • RW ${esc(p.rw || '-')} • ${esc(p.alamat || '-')}</div>
+        </div>
+        <button type="button" class="btn btn-sm btn-secondary" data-edit-pos="${esc(p.id)}">Edit</button>
+      </div>
+    `).join('');
+  }
+
+  /* ===========================
+   * REPORT
+   * =========================== */
+
+  async function loadReport(showToast = true) {
+    const startDate = el('repStart').value || state.tanggal;
+    const endDate = el('repEnd').value || startDate;
+    const posyandu_id = el('repPosyandu').value || '';
+    try {
+      const res = await apiCall('report', { startDate, endDate, posyandu_id });
+      state.reportItems = res.items || [];
+      state.reportMeta = { startDate, endDate, posyandu_id, summary: res.summary, byKategori: res.byKategori, byPosyandu: res.byPosyandu };
+      renderReport();
+      if (showToast) toast('Laporan berhasil dimuat.', 'ok');
+    } catch (err) {
+      toast('Gagal memuat laporan: ' + err.message, 'error');
+    }
+  }
+
+  function renderReport() {
+    const m = state.reportMeta;
+    if (!m) {
+      el('repTableBody').innerHTML = '<tr><td colspan="11" style="text-align:center;color:var(--text-muted);padding:20px">Klik "Tampilkan Laporan" untuk memuat data.</td></tr>';
+      return;
+    }
+    const s = m.summary || { total: 0, selesai: 0, menunggu_non_nakes: 0, menunggu_nakes: 0, rujukan: 0 };
+    el('repTotal').textContent = s.total;
+    el('repDone').textContent = s.selesai;
+    el('repNon').textContent = s.menunggu_non_nakes;
+    el('repNakes').textContent = s.menunggu_nakes;
+    el('repRujukan').textContent = s.rujukan;
+
+    const posObj = state.posyandu.find((p) => p.id === m.posyandu_id);
+    el('printMeta').textContent = `Periode: ${m.startDate} s/d ${m.endDate} | Lokasi: ${posObj ? posObj.nama : 'Semua Posyandu'} | Total: ${s.total} kunjungan | Dicetak: ${getLocalToday()} ${getLocalTime()}`;
+
+    renderBars('repByKategori', m.byKategori || {}, s.total);
+    renderBars('repByPosyandu', m.byPosyandu || {}, s.total);
+    renderReportTable();
+  }
+
+  function renderBars(containerId, map, total) {
+    const box = el(containerId);
+    const entries = Object.entries(map).sort((a, b) => b[1] - a[1]);
+    if (!entries.length) {
+      box.innerHTML = '<div class="empty-state" style="padding:14px">Belum ada data.</div>';
+      return;
+    }
+    box.innerHTML = entries.map(([label, count]) => {
+      const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+      return `
+        <div class="bar-row">
+          <div class="bar-label"><span>${esc(label)}</span><strong>${count} (${pct}%)</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderReportTable() {
+    const q = (el('repTableSearch').value || '').trim().toLowerCase();
+    const rows = state.reportItems.filter((k) => {
+      if (!q) return true;
+      return (k.nama || '').toLowerCase().includes(q) ||
+        (k.status || '').toLowerCase().includes(q) ||
+        (k.kategori || '').toLowerCase().includes(q) ||
+        (k.rujukan || '').toLowerCase().includes(q);
+    });
+    const tb = el('repTableBody');
+    if (!rows.length) {
+      tb.innerHTML = '<tr><td colspan="11" style="text-align:center;color:var(--text-muted);padding:20px">Tidak ada data kunjungan pada filter ini.</td></tr>';
+      return;
+    }
+    tb.innerHTML = rows.map((k) => `
+      <tr>
+        <td>${esc(k.tanggal_kunjungan)}</td>
+        <td><strong>${pad2(k.nomor_antrean)}</strong></td>
+        <td>${esc(k.posyandu_nama || k.posyandu_id)}</td>
+        <td><strong>${esc(k.nama)}</strong><div style="font-size:11px;color:var(--text-dim)">${esc(k.nomor_peserta || '')}</div></td>
+        <td>${esc(k.kategori || '-')}</td>
+        <td>${statusBadge(k.status)}</td>
+        <td>${k.berat_badan_kg || '-'}/${k.tinggi_badan_cm || '-'}</td>
+        <td>${k.lingkar_kepala_cm || '-'}/${k.lingkar_lengan_cm || '-'}/${k.lingkar_perut_cm || '-'}</td>
+        <td>${k.sistolik_mmhg ? esc(k.sistolik_mmhg + '/' + (k.diastolik_mmhg || '-')) : '-'} / ${k.gula_darah || '-'}</td>
+        <td>${k.rujukan ? `<span class="badge badge-batal">${esc(k.rujukan)}</span>` : '-'}</td>
+        <td class="wrap-cell">${esc([k.keluhan, k.tindakan].filter(Boolean).join(' • ') || '-')}</td>
+      </tr>
+    `).join('');
+  }
+
+  function exportCsv() {
+    if (!state.reportItems.length) {
+      toast('Belum ada data laporan untuk diekspor.', 'warn');
+      return;
+    }
+    const headers = [
+      'id', 'tanggal_kunjungan', 'posyandu_id', 'posyandu_nama', 'nomor_antrean', 'status',
+      'nomor_peserta', 'nama', 'jenis_kelamin', 'tanggal_lahir', 'kategori', 'nik', 'no_hp', 'nama_ibu', 'alamat',
+      'waktu_daftar', 'berat_badan_kg', 'tinggi_badan_cm', 'lingkar_kepala_cm', 'lingkar_lengan_cm', 'lingkar_perut_cm',
+      'catatan_non_nakes', 'waktu_non_nakes', 'sistolik_mmhg', 'diastolik_mmhg', 'gula_darah',
+      'keluhan', 'tindakan', 'rujukan', 'catatan_nakes', 'waktu_nakes', 'updated_at'
+    ];
+    const lines = [headers.join(',')];
+    state.reportItems.forEach((row) => {
+      lines.push(headers.map((h) => csvCell(row[h] !== undefined && row[h] !== null ? row[h] : '')).join(','));
+    });
+    const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `Rekap_Posyandu_v2_${el('repStart').value}_sd_${el('repEnd').value}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    toast('File CSV berhasil diunduh (UTF-8 siap buka di Excel).', 'ok');
+  }
+
+  /* ===========================
+   * FORMS & MUTATIONS
+   * =========================== */
+
+  function selectNnVisit(id) {
+    const k = state.queue.find((x) => x.id === id);
+    if (!k) return;
+    state.selectedNnVisitId = id;
+    renderNonNakesQueue();
+    el('nnEmpty').style.display = 'none';
+    el('formNonNakes').style.display = 'block';
+    el('nnSelectedInfo').innerHTML = `<strong>No. ${pad2(k.nomor_antrean)} — ${esc(k.nama)}</strong> (${esc(k.kategori || '-')}, ${esc(k.jenis_kelamin || '-')}, ${esc(formatAge(k.tanggal_lahir))})`;
+    el('nnBB').value = k.berat_badan_kg !== '' ? k.berat_badan_kg : '';
+    el('nnTB').value = k.tinggi_badan_cm !== '' ? k.tinggi_badan_cm : '';
+    el('nnLK').value = k.lingkar_kepala_cm !== '' ? k.lingkar_kepala_cm : '';
+    el('nnLiLA').value = k.lingkar_lengan_cm !== '' ? k.lingkar_lengan_cm : '';
+    el('nnLP').value = k.lingkar_perut_cm !== '' ? k.lingkar_perut_cm : '';
+    el('nnCatatan').value = k.catatan_non_nakes || '';
+    updateLiveBmi();
+    if (window.innerWidth < 820) el('formNonNakes').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function updateLiveBmi() {
+    const bb = parseFloat(el('nnBB').value);
+    const tb = parseFloat(el('nnTB').value);
+    const box = el('nnBmiBox');
+    if (bb > 0 && tb > 0) {
+      const m = tb / 100;
+      const bmi = bb / (m * m);
+      box.innerHTML = `<span class="k">IMT</span><span class="v">${bmi.toFixed(1)} kg/m²</span>`;
+    } else {
+      box.innerHTML = '<span class="k">IMT</span><span class="v">—</span>';
+    }
+  }
+
+  function selectNkVisit(id) {
+    const k = state.queue.find((x) => x.id === id);
+    if (!k) return;
+    state.selectedNkVisitId = id;
+    renderNakesQueue();
+    el('nkEmpty').style.display = 'none';
+    el('formNakes').style.display = 'block';
+    el('btnNkHistory').style.display = 'inline-flex';
+    el('btnNkHistory').dataset.pid = k.peserta_id;
+    el('btnNkHistory').dataset.pname = k.nama;
+
+    el('nkSelectedInfo').innerHTML = `<strong>No. ${pad2(k.nomor_antrean)} — ${esc(k.nama)}</strong> (${esc(k.kategori || '-')}, ${esc(k.jenis_kelamin || '-')}, ${esc(formatAge(k.tanggal_lahir))})`;
+    const bmiVal = (Number(k.berat_badan_kg) > 0 && Number(k.tinggi_badan_cm) > 0)
+      ? (Number(k.berat_badan_kg) / Math.pow(Number(k.tinggi_badan_cm) / 100, 2)).toFixed(1)
+      : '—';
+    el('nkNonNakesSummary').innerHTML = `
+      <div class="metric-box"><div class="k">BB (kg)</div><div class="v">${esc(k.berat_badan_kg || '—')}</div></div>
+      <div class="metric-box"><div class="k">TB (cm)</div><div class="v">${esc(k.tinggi_badan_cm || '—')}</div></div>
+      <div class="metric-box"><div class="k">IMT</div><div class="v">${esc(bmiVal)}</div></div>
+      <div class="metric-box"><div class="k">LK (cm)</div><div class="v">${esc(k.lingkar_kepala_cm || '—')}</div></div>
+      <div class="metric-box"><div class="k">LiLA (cm)</div><div class="v">${esc(k.lingkar_lengan_cm || '—')}</div></div>
+      <div class="metric-box"><div class="k">LP (cm)</div><div class="v">${esc(k.lingkar_perut_cm || '—')}</div></div>
+    `;
+    const noteBox = el('nkNonNakesNote');
+    if (k.catatan_non_nakes) {
+      noteBox.textContent = 'Catatan Non-Nakes: ' + k.catatan_non_nakes;
+      noteBox.style.display = 'block';
+    } else {
+      noteBox.style.display = 'none';
+    }
+
+    el('nkSis').value = k.sistolik_mmhg !== '' ? k.sistolik_mmhg : '';
+    el('nkDia').value = k.diastolik_mmhg !== '' ? k.diastolik_mmhg : '';
+    el('nkGula').value = k.gula_darah !== '' ? k.gula_darah : '';
+    el('nkKeluhan').value = k.keluhan || '';
+    el('nkTindakan').value = k.tindakan || '';
+    el('nkCatatan').value = k.catatan_nakes || '';
+
+    const ruj = String(k.rujukan || '').trim();
+    if (!ruj) { el('nkRujukanPreset').value = ''; el('nkRujukanDetail').value = ''; }
+    else if (ruj.startsWith('Puskesmas')) { el('nkRujukanPreset').value = 'Puskesmas'; el('nkRujukanDetail').value = ruj.replace(/^Puskesmas\s*[-:]?\s*/i, ''); }
+    else if (ruj.startsWith('Rumah Sakit')) { el('nkRujukanPreset').value = 'Rumah Sakit'; el('nkRujukanDetail').value = ruj.replace(/^Rumah Sakit\s*[-:]?\s*/i, ''); }
+    else { el('nkRujukanPreset').value = 'Lainnya'; el('nkRujukanDetail').value = ruj; }
+
+    updateVitalAlert();
+    if (window.innerWidth < 820) el('formNakes').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function updateVitalAlert() {
+    const sis = Number(el('nkSis').value || 0);
+    const dia = Number(el('nkDia').value || 0);
+    const gds = Number(el('nkGula').value || 0);
+    const msgs = [];
+    if (sis && dia && sis <= dia) msgs.push('Periksa angka tensi: Sistolik harus lebih besar dari Diastolik.');
+    if (sis >= 140 || dia >= 90) msgs.push('Tekanan darah tinggi (≥140/90 mmHg) — evaluasi tindak lanjut/rujukan.');
+    if (sis > 0 && sis < 90) msgs.push('Tekanan darah rendah (<90 mmHg) — perhatikan gejala penyerta.');
+    if (gds >= 200) msgs.push('Gula darah tinggi (≥200 mg/dL) — pertimbangkan edukasi/rujukan medis.');
+    if (gds > 0 && gds < 70) msgs.push('Gula darah rendah (<70 mg/dL) — waspadai hipoglikemia.');
+    const box = el('nkVitalAlert');
+    if (msgs.length) {
+      box.className = 'alert-inline ' + ((sis >= 160 || gds >= 250 || (gds > 0 && gds < 70)) ? 'danger' : 'warn');
+      box.textContent = msgs.join(' ');
+      box.style.display = 'block';
+    } else {
+      box.style.display = 'none';
+    }
+  }
+
+  function collectNewPesertaPayload() {
+    const nik = (el('pNik').value || '').replace(/\D+/g, '');
+    if (nik && nik.length !== 16) {
+      throw new Error('NIK jika diisi harus tepat 16 digit angka.');
+    }
+    return {
+      nama: (el('pNama').value || '').trim(),
+      jenis_kelamin: el('pJK').value,
+      tanggal_lahir: el('pDob').value,
+      kategori: el('pKategori').value,
+      nik,
+      no_hp: (el('pHp').value || '').trim(),
+      nama_ibu: (el('pIbu').value || '').trim(),
+      alamat: (el('pAlamat').value || '').trim(),
+    };
+  }
+
+  function showTicketModal(visit) {
+    el('ticketPosyandu').textContent = `${visit.posyandu_nama || state.selectedPosyanduId} • ${visit.tanggal_kunjungan}`;
+    el('ticketNo').textContent = pad2(visit.nomor_antrean);
+    el('ticketName').textContent = visit.nama || '';
+    el('ticketMeta').textContent = `${visit.nomor_peserta || ''} • ${visit.kategori || ''} • Menuju Meja Non-Nakes`;
+    el('modalTicket').classList.add('open');
+  }
+
+  async function openHistoryModal(pesertaId, nama) {
+    el('histModalTitle').textContent = `Riwayat Kunjungan — ${nama}`;
+    el('histModalBody').innerHTML = '<div class="empty-state">Memuat riwayat...</div>';
+    el('modalHistory').classList.add('open');
+    try {
+      const res = await apiCall('history', { peserta_id: pesertaId });
+      const items = res.items || [];
+      if (!items.length) {
+        el('histModalBody').innerHTML = '<div class="empty-state">Belum ada riwayat kunjungan untuk peserta ini.</div>';
+        return;
+      }
+      el('histModalBody').innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tanggal</th><th>Posyandu</th><th>BB/TB</th><th>TD / GDS</th><th>Keluhan / Tindakan</th><th>Rujukan</th></tr></thead>
+            <tbody>
+              ${items.map((k) => `
+                <tr>
+                  <td>${esc(k.tanggal_kunjungan)}<div class="hint">#${pad2(k.nomor_antrean)}</div></td>
+                  <td>${esc(k.posyandu_nama || k.posyandu_id)}</td>
+                  <td>${k.berat_badan_kg || '-'}/${k.tinggi_badan_cm || '-'}</td>
+                  <td>${k.sistolik_mmhg ? esc(k.sistolik_mmhg + '/' + (k.diastolik_mmhg || '-')) : '-'} / ${k.gula_darah || '-'}</td>
+                  <td class="wrap-cell">${esc([k.keluhan, k.tindakan, k.catatan_nakes].filter(Boolean).join(' • ') || '-')}</td>
+                  <td>${k.rujukan ? `<span class="badge badge-batal">${esc(k.rujukan)}</span>` : '-'}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    } catch (err) {
+      el('histModalBody').innerHTML = `<div class="alert-inline danger">${esc(err.message)}</div>`;
+    }
+  }
+
+  /* ===========================
+   * EVENTS
+   * =========================== */
+
+  function bindEvents() {
+    // Tab navigation
+    document.querySelectorAll('.nav-btn[data-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.querySelectorAll('[data-jump-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.jumpTab));
+    });
+
+    // Global controls
+    el('globalPosyandu').addEventListener('change', (e) => {
+      state.selectedPosyanduId = e.target.value;
+      localStorage.setItem(KEYS.POSYANDU, state.selectedPosyanduId);
+      state.selectedNnVisitId = '';
+      state.selectedNkVisitId = '';
+      el('formNonNakes').style.display = 'none';
+      el('nnEmpty').style.display = 'block';
+      el('formNakes').style.display = 'none';
+      el('nkEmpty').style.display = 'block';
+      syncQueueOnly();
+    });
+    el('globalDate').addEventListener('change', (e) => {
+      state.tanggal = e.target.value || getLocalToday();
+      state.selectedNnVisitId = '';
+      state.selectedNkVisitId = '';
+      syncQueueOnly();
+    });
+    el('btnSync').addEventListener('click', () => syncBootstrap(true));
+    el('btnTheme').addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+    });
+    el('btnFlushPending').addEventListener('click', flushPendingQueue);
+
+    // Daftar mode toggle
+    document.querySelectorAll('[data-daftar-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.daftarMode = btn.dataset.daftarMode;
+        document.querySelectorAll('[data-daftar-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+        el('panelPesertaLama').style.display = state.daftarMode === 'lama' ? 'block' : 'none';
+        el('panelPesertaBaru').style.display = state.daftarMode === 'baru' ? 'block' : 'none';
+      });
+    });
+
+    el('searchPesertaInput').addEventListener('input', renderPesertaSearch);
+
+    // Auto age & category
+    el('pDob').addEventListener('change', () => {
+      const dob = el('pDob').value;
+      el('pAgePreview').textContent = dob ? `Usia: ${formatAge(dob)}` : 'Usia akan dihitung otomatis';
+      if (dob) el('pKategori').value = suggestKategori(dob);
+    });
+
+    // Submit peserta baru + antrean
+    el('formPesertaBaru').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (state.isSaving) return;
+      if (!state.selectedPosyanduId) return toast('Pilih Posyandu aktif terlebih dahulu.', 'warn');
+      let peserta;
+      try { peserta = collectNewPesertaPayload(); } catch (err) { return toast(err.message, 'warn'); }
+      state.isSaving = true;
+      const btn = el('btnSubmitBaruVisit');
+      btn.disabled = true; btn.textContent = 'Menyimpan...';
+      const payload = { peserta, posyandu_id: state.selectedPosyanduId, tanggal_kunjungan: state.tanggal };
+      try {
+        const res = await apiCall('registerNewAndVisit', payload);
+        if (res.peserta) state.peserta.push(res.peserta);
+        if (res.item) state.queue.push(res.item);
+        state.summary = computeSummary(state.queue);
+        saveCache();
+        renderAll();
+        el('formPesertaBaru').reset();
+        el('pAgePreview').textContent = 'Usia akan dihitung otomatis';
+        showTicketModal(res.item);
+      } catch (err) {
+        if (state.mode === 'fetch-api' && /fetch|network|failed/i.test(err.message)) {
+          pushPending('registerNewAndVisit', payload, 'Daftar baru: ' + peserta.nama);
+          toast('Sinyal terputus. Data disimpan ke antrean pending lokal.', 'warn');
+        } else {
+          toast('Gagal menyimpan: ' + err.message, 'error');
+        }
+      } finally {
+        state.isSaving = false;
+        btn.disabled = false; btn.textContent = 'Simpan & Ambil Nomor Antrean';
+      }
+    });
+
+    // Submit biodata saja
+    el('btnSubmitBaruOnly').addEventListener('click', async () => {
+      if (state.isSaving) return;
+      let peserta;
+      try { peserta = collectNewPesertaPayload(); } catch (err) { return toast(err.message, 'warn'); }
+      if (!peserta.nama) return toast('Nama peserta wajib diisi.', 'warn');
+      state.isSaving = true;
+      try {
+        const res = await apiCall('savePeserta', { item: peserta });
+        if (res.item) state.peserta.push(res.item);
+        saveCache();
+        renderAll();
+        el('formPesertaBaru').reset();
+        toast(`Biodata ${res.item.nama} (${res.item.nomor_peserta}) tersimpan.`, 'ok');
+      } catch (err) {
+        toast('Gagal menyimpan: ' + err.message, 'error');
+      } finally {
+        state.isSaving = false;
+      }
+    });
+
+    // Delegation for peserta search list
+    el('pesertaSearchList').addEventListener('click', async (e) => {
+      const histBtn = e.target.closest('[data-history-id]');
+      if (histBtn) {
+        openHistoryModal(histBtn.dataset.historyId, histBtn.dataset.historyName);
+        return;
+      }
+      const enqBtn = e.target.closest('[data-enqueue-id]');
+      if (!enqBtn || state.isSaving) return;
+      if (!state.selectedPosyanduId) return toast('Pilih Posyandu terlebih dahulu.', 'warn');
+      const pid = enqBtn.dataset.enqueueId;
+      state.isSaving = true;
+      enqBtn.disabled = true; enqBtn.textContent = '...';
+      const payload = { posyandu_id: state.selectedPosyanduId, peserta_id: pid, tanggal_kunjungan: state.tanggal };
+      try {
+        const res = await apiCall('registerVisit', payload);
+        state.queue.push(res.item);
+        state.summary = computeSummary(state.queue);
+        saveCache();
+        renderAll();
+        showTicketModal(res.item);
+      } catch (err) {
+        if (state.mode === 'fetch-api' && /fetch|network|failed/i.test(err.message)) {
+          pushPending('registerVisit', payload, 'Masuk antrean');
+          toast('Offline: disimpan ke antrean pending lokal.', 'warn');
+        } else {
+          toast(err.message, 'error');
+        }
+      } finally {
+        state.isSaving = false;
+        renderPesertaSearch();
+      }
+    });
+
+    // Jump from Daftar queue preview to Non-Nakes/Nakes
+    el('daftarQueueList').addEventListener('click', (e) => {
+      const row = e.target.closest('[data-jump-visit]');
+      if (!row) return;
+      const vid = row.dataset.jumpVisit;
+      const st = row.dataset.status;
+      if (st === 'MENUNGGU_NON_NAKES') {
+        switchTab('nonnakes');
+        selectNnVisit(vid);
+      } else if (st === 'MENUNGGU_NAKES') {
+        switchTab('nakes');
+        selectNkVisit(vid);
+      }
+    });
+
+    // Non-Nakes
+    document.querySelectorAll('[data-nn-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.nnFilter = btn.dataset.nnFilter;
+        document.querySelectorAll('[data-nn-filter]').forEach((b) => b.classList.toggle('active', b === btn));
+        renderNonNakesQueue();
+      });
+    });
+    el('nnSearch').addEventListener('input', renderNonNakesQueue);
+    el('nnQueueList').addEventListener('click', (e) => {
+      const row = e.target.closest('[data-select-nn]');
+      if (row) selectNnVisit(row.dataset.selectNn);
+    });
+    el('nnBB').addEventListener('input', updateLiveBmi);
+    el('nnTB').addEventListener('input', updateLiveBmi);
+    el('btnNnReset').addEventListener('click', () => {
+      state.selectedNnVisitId = '';
+      el('formNonNakes').style.display = 'none';
+      el('nnEmpty').style.display = 'block';
+      renderNonNakesQueue();
+    });
+    el('formNonNakes').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!state.selectedNnVisitId || state.isSaving) return;
+      const payload = {
+        id: state.selectedNnVisitId,
+        berat_badan_kg: el('nnBB').value,
+        tinggi_badan_cm: el('nnTB').value,
+        lingkar_kepala_cm: el('nnLK').value,
+        lingkar_lengan_cm: el('nnLiLA').value,
+        lingkar_perut_cm: el('nnLP').value,
+        catatan_non_nakes: el('nnCatatan').value,
+      };
+      state.isSaving = true;
+      const btn = el('btnSaveNonNakes');
+      btn.disabled = true; btn.textContent = 'Menyimpan...';
+      try {
+        const res = await apiCall('saveNonNakes', payload);
+        replaceQueueItem(res.item);
+        toast(`No. ${pad2(res.item.nomor_antrean)} diteruskan ke Meja Nakes.`, 'ok');
+        state.selectedNnVisitId = '';
+        el('formNonNakes').style.display = 'none';
+        el('nnEmpty').style.display = 'block';
+      } catch (err) {
+        if (state.mode === 'fetch-api' && /fetch|network|failed/i.test(err.message)) {
+          pushPending('saveNonNakes', payload, 'Non-Nakes ' + payload.id);
+          toast('Offline: hasil Non-Nakes disimpan ke antrean pending.', 'warn');
+        } else {
+          toast('Gagal menyimpan: ' + err.message, 'error');
+        }
+      } finally {
+        state.isSaving = false;
+        btn.disabled = false; btn.textContent = 'Simpan & Teruskan ke Nakes';
+      }
+    });
+    el('btnNnCancelVisit').addEventListener('click', async () => {
+      if (!state.selectedNnVisitId) return;
+      if (!confirm('Batalkan antrean kunjungan ini?')) return;
+      try {
+        const res = await apiCall('updateStatus', { id: state.selectedNnVisitId, status: 'BATAL' });
+        replaceQueueItem(res.item);
+        state.selectedNnVisitId = '';
+        el('formNonNakes').style.display = 'none';
+        el('nnEmpty').style.display = 'block';
+        toast('Antrean dibatalkan.', 'warn');
+      } catch (err) { toast(err.message, 'error'); }
+    });
+
+    // Nakes
+    document.querySelectorAll('[data-nk-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.nkFilter = btn.dataset.nkFilter;
+        document.querySelectorAll('[data-nk-filter]').forEach((b) => b.classList.toggle('active', b === btn));
+        renderNakesQueue();
+      });
+    });
+    el('nkSearch').addEventListener('input', renderNakesQueue);
+    el('nkQueueList').addEventListener('click', (e) => {
+      const row = e.target.closest('[data-select-nk]');
+      if (row) selectNkVisit(row.dataset.selectNk);
+    });
+    el('nkSis').addEventListener('input', updateVitalAlert);
+    el('nkDia').addEventListener('input', updateVitalAlert);
+    el('nkGula').addEventListener('input', updateVitalAlert);
+    el('btnNkHistory').addEventListener('click', (e) => {
+      const b = e.currentTarget;
+      if (b.dataset.pid) openHistoryModal(b.dataset.pid, b.dataset.pname || '');
+    });
+    el('formNakes').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!state.selectedNkVisitId || state.isSaving) return;
+      const preset = el('nkRujukanPreset').value;
+      const det = (el('nkRujukanDetail').value || '').trim();
+      let rujukan = '';
+      if (preset === 'Lainnya') rujukan = det || 'Lainnya';
+      else if (preset) rujukan = det ? `${preset} - ${det}` : preset;
+
+      const payload = {
+        id: state.selectedNkVisitId,
+        sistolik_mmhg: el('nkSis').value,
+        diastolik_mmhg: el('nkDia').value,
+        gula_darah: el('nkGula').value,
+        keluhan: el('nkKeluhan').value,
+        tindakan: el('nkTindakan').value,
+        rujukan,
+        catatan_nakes: el('nkCatatan').value,
+      };
+      state.isSaving = true;
+      const btn = el('btnSaveNakes');
+      btn.disabled = true; btn.textContent = 'Menyimpan...';
+      try {
+        const res = await apiCall('saveNakes', payload);
+        replaceQueueItem(res.item);
+        toast(`Layanan No. ${pad2(res.item.nomor_antrean)} selesai disimpan.`, 'ok');
+        state.selectedNkVisitId = '';
+        el('formNakes').style.display = 'none';
+        el('nkEmpty').style.display = 'block';
+        el('btnNkHistory').style.display = 'none';
+      } catch (err) {
+        if (state.mode === 'fetch-api' && /fetch|network|failed/i.test(err.message)) {
+          pushPending('saveNakes', payload, 'Nakes ' + payload.id);
+          toast('Offline: hasil Nakes disimpan ke antrean pending.', 'warn');
+        } else {
+          toast('Gagal menyimpan: ' + err.message, 'error');
+        }
+      } finally {
+        state.isSaving = false;
+        btn.disabled = false; btn.textContent = 'Simpan & Selesaikan Layanan';
+      }
+    });
+    el('btnNkBackToNon').addEventListener('click', async () => {
+      if (!state.selectedNkVisitId) return;
+      try {
+        const res = await apiCall('updateStatus', { id: state.selectedNkVisitId, status: 'MENUNGGU_NON_NAKES' });
+        replaceQueueItem(res.item);
+        state.selectedNkVisitId = '';
+        el('formNakes').style.display = 'none';
+        el('nkEmpty').style.display = 'block';
+        el('btnNkHistory').style.display = 'none';
+        toast('Peserta dikembalikan ke antrean Non-Nakes.', 'ok');
+      } catch (err) { toast(err.message, 'error'); }
+    });
+
+    // Monitor
+    el('monInterval').addEventListener('change', (e) => {
+      state.monitorIntervalSec = Number(e.target.value);
+      localStorage.setItem(KEYS.MON_INTERVAL, String(state.monitorIntervalSec));
+      restartMonitorTimer();
+    });
+    el('btnMonPrivacy').addEventListener('click', () => {
+      state.monitorPrivacy = !state.monitorPrivacy;
+      localStorage.setItem(KEYS.MON_PRIVACY, state.monitorPrivacy ? '1' : '0');
+      updateMonitorButtons();
+      renderMonitor();
+    });
+    el('btnMonSound').addEventListener('click', () => {
+      state.monitorSound = !state.monitorSound;
+      localStorage.setItem(KEYS.MON_SOUND, state.monitorSound ? '1' : '0');
+      updateMonitorButtons();
+    });
+    el('btnMonFull').addEventListener('click', () => {
+      const stage = el('monitorStage');
+      if (!document.fullscreenElement) {
+        if (stage.requestFullscreen) stage.requestFullscreen().catch(() => {});
+        stage.classList.add('is-fullscreen');
+      } else {
+        if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        stage.classList.remove('is-fullscreen');
+      }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) el('monitorStage').classList.remove('is-fullscreen');
+    });
+    el('tab-monitor').addEventListener('click', (e) => {
+      const card = e.target.closest('[data-speak-no]');
+      if (!card || !state.monitorSound) return;
+      speakQueue(card.dataset.speakNo, card.dataset.speakName, card.dataset.speakStage);
+    });
+
+    // Report
+    document.querySelectorAll('[data-rep-range]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const today = getLocalToday();
+        if (btn.dataset.repRange === 'today') {
+          el('repStart').value = today; el('repEnd').value = today;
+        } else if (btn.dataset.repRange === '7d') {
+          const d = new Date(); d.setDate(d.getDate() - 6);
+          el('repStart').value = toDateInput(d); el('repEnd').value = today;
+        } else if (btn.dataset.repRange === 'month') {
+          el('repStart').value = today.slice(0, 8) + '01'; el('repEnd').value = today;
+        }
+        loadReport(true);
+      });
+    });
+    el('btnLoadReport').addEventListener('click', () => loadReport(true));
+    el('repTableSearch').addEventListener('input', renderReportTable);
+    el('btnExportCsv').addEventListener('click', exportCsv);
+    el('btnPrintReport').addEventListener('click', () => window.print());
+
+    // Admin PIN lock
+    el('formPinUnlock').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pin = (el('pinInput').value || '').trim();
+      const errBox = el('pinError');
+      errBox.style.display = 'none';
+      try {
+        const res = await apiCall('verifyPin', { pin });
+        if (res.valid) {
+          state.adminUnlocked = true;
+          state.adminPin = pin;
+          sessionStorage.setItem(KEYS.ADMIN_SESSION, '1');
+          sessionStorage.setItem(KEYS.ADMIN_SESSION + '_p', pin);
+          el('pinInput').value = '';
+          renderAdminView();
+          toast('Akses admin terbuka.', 'ok');
+        } else {
+          errBox.textContent = 'PIN salah. Default awal: 224466.';
+          errBox.style.display = 'block';
+        }
+      } catch (err) {
+        // Izinkan unlock lokal bila server sedang offline namun cocok dengan PIN lokal
+        if (pin === getLocalPin()) {
+          state.adminUnlocked = true;
+          state.adminPin = pin;
+          renderAdminView();
+          toast('Dibuka secara lokal (server tidak terjangkau).', 'warn');
+        } else {
+          errBox.textContent = err.message;
+          errBox.style.display = 'block';
+        }
+      }
+    });
+    el('btnLockAdmin').addEventListener('click', () => {
+      state.adminUnlocked = false;
+      state.adminPin = '';
+      sessionStorage.removeItem(KEYS.ADMIN_SESSION);
+      sessionStorage.removeItem(KEYS.ADMIN_SESSION + '_p');
+      renderAdminView();
+    });
+
+    // API config buttons
+    el('btnTestApi').addEventListener('click', async () => {
+      const url = (el('apiUrlInput').value || '').trim();
+      const box = el('apiTestResult');
+      if (!url) {
+        box.className = 'alert-inline warn';
+        box.textContent = 'URL kosong. Gunakan Mode Demo Lokal atau tempel URL Web App /exec.';
+        box.style.display = 'block';
+        return;
+      }
+      box.className = 'alert-inline';
+      box.textContent = 'Menguji koneksi...';
+      box.style.display = 'block';
+      try {
+        const res = await fetch(url + (url.includes('?') ? '&' : '?') + 'action=ping', { method: 'GET', redirect: 'follow' });
+        const data = JSON.parse(await res.text());
+        if (data && data.ok) {
+          box.className = 'alert-inline ok';
+          box.innerHTML = `<strong>Terhubung!</strong> ${esc(data.spreadsheetTitle || '')} • v${esc(data.version || '')} • Posyandu: ${data.counts ? data.counts.posyandu : 0}, Peserta: ${data.counts ? data.counts.peserta : 0}, Kunjungan: ${data.counts ? data.counts.kunjungan : 0}`;
+        } else {
+          throw new Error((data && data.error) || 'Respon tidak valid.');
+        }
+      } catch (err) {
+        box.className = 'alert-inline danger';
+        box.textContent = 'Gagal terhubung: ' + err.message;
+      }
+    });
+
+    el('btnSaveApi').addEventListener('click', () => {
+      const url = (el('apiUrlInput').value || '').trim();
+      if (url && !isValidGasUrl(url)) {
+        return toast('Format URL harus URL Web App Google Apps Script berakhiran /exec.', 'warn');
+      }
+      if (url) {
+        localStorage.setItem(KEYS.API_URL, url);
+      } else {
+        localStorage.removeItem(KEYS.API_URL);
+      }
+      detectMode();
+      if (state.mode === 'local-demo') ensureDemoDb();
+      updateConnectionUi();
+      updatePendingBanner();
+      syncBootstrap(true);
+    });
+
+    el('btnClearApi').addEventListener('click', () => {
+      localStorage.removeItem(KEYS.API_URL);
+      el('apiUrlInput').value = '';
+      detectMode();
+      ensureDemoDb();
+      updateConnectionUi();
+      updatePendingBanner();
+      syncBootstrap(true);
+    });
+
+    el('btnInitDb').addEventListener('click', async () => {
+      try {
+        const res = await apiCall('initDatabase', { pin: state.adminPin });
+        toast(res.message || 'Header database siap.', 'ok');
+        syncBootstrap(false);
+      } catch (err) { toast('Gagal init database: ' + err.message, 'error'); }
+    });
+
+    el('btnCopyShareLink').addEventListener('click', () => {
+      if (!state.apiUrl) return toast('Simpan URL Web App v2 terlebih dahulu.', 'warn');
+      const base = location.origin + location.pathname;
+      const link = `${base}?api=${encodeURIComponent(state.apiUrl)}`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(link).then(() => toast('Tautan auto-koneksi disalin!', 'ok')).catch(() => prompt('Salin tautan berikut:', link));
+      } else {
+        prompt('Salin tautan berikut:', link);
+      }
+    });
+
+    el('btnResetDemo').addEventListener('click', () => {
+      if (!confirm('Reset seluruh data simulasi Mode Demo Lokal?')) return;
+      localStorage.removeItem(KEYS.DEMO_DB);
+      if (state.mode === 'local-demo') {
+        ensureDemoDb();
+        syncBootstrap(true);
+      } else {
+        toast('Cache demo direset.', 'ok');
+      }
+    });
+
+    // Posyandu CRUD
+    el('formPosyandu').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const item = {
+        id: el('posEditId').value || '',
+        nama: el('posNama').value.trim(),
+        rw: el('posRw').value.trim(),
+        alamat: el('posAlamat').value.trim(),
+        status_aktif: el('posStatus').value,
+      };
+      try {
+        const res = await apiCall('savePosyandu', { pin: state.adminPin, item });
+        state.posyandu = res.items || state.posyandu;
+        el('formPosyandu').reset();
+        el('posEditId').value = '';
+        el('btnCancelPosEdit').style.display = 'none';
+        renderAll();
+        toast('Data Posyandu berhasil disimpan.', 'ok');
+      } catch (err) { toast(err.message, 'error'); }
+    });
+    el('btnCancelPosEdit').addEventListener('click', () => {
+      el('formPosyandu').reset();
+      el('posEditId').value = '';
+      el('btnCancelPosEdit').style.display = 'none';
+    });
+    el('posyanduManageList').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-edit-pos]');
+      if (!btn) return;
+      const p = state.posyandu.find((x) => x.id === btn.dataset.editPos);
+      if (!p) return;
+      el('posEditId').value = p.id;
+      el('posNama').value = p.nama;
+      el('posRw').value = p.rw || '';
+      el('posAlamat').value = p.alamat || '';
+      el('posStatus').value = p.status_aktif || 'AKTIF';
+      el('btnCancelPosEdit').style.display = 'inline-flex';
+    });
+
+    // Change PIN
+    el('formChangePin').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const p1 = el('newPin1').value.trim();
+      const p2 = el('newPin2').value.trim();
+      if (!/^\d{4,12}$/.test(p1)) return toast('PIN baru harus 4–12 digit angka.', 'warn');
+      if (p1 !== p2) return toast('Konfirmasi PIN tidak sama.', 'warn');
+      try {
+        await apiCall('updatePin', { pin: state.adminPin, newPin: p1 });
+        localStorage.setItem(KEYS.LOCAL_PIN, p1);
+        state.adminPin = p1;
+        sessionStorage.setItem(KEYS.ADMIN_SESSION + '_p', p1);
+        el('formChangePin').reset();
+        toast('PIN admin berhasil diperbarui.', 'ok');
+      } catch (err) { toast(err.message, 'error'); }
+    });
+
+    // Accordion guide
+    document.querySelectorAll('.accordion-head').forEach((head) => {
+      head.addEventListener('click', () => {
+        head.parentElement.classList.toggle('open');
+      });
+    });
+
+    // Modals
+    el('btnTicketClose').addEventListener('click', () => el('modalTicket').classList.remove('open'));
+    el('btnTicketGoNn').addEventListener('click', () => {
+      el('modalTicket').classList.remove('open');
+      switchTab('nonnakes');
+    });
+    el('btnHistClose').addEventListener('click', () => el('modalHistory').classList.remove('open'));
+    [el('modalTicket'), el('modalHistory')].forEach((m) => {
+      m.addEventListener('click', (e) => { if (e.target === m) m.classList.remove('open'); });
+    });
+
+    // Re-sync when device comes back online
+    window.addEventListener('online', () => {
+      updatePendingBanner();
+      syncBootstrap(false);
+    });
+  }
+
+  /* ===========================
+   * TIMERS & SPEECH
+   * =========================== */
+
+  function startClock() {
+    if (state.clockTimer) clearInterval(state.clockTimer);
+    const tick = () => { el('monClock').textContent = getLocalTime(); };
+    tick();
+    state.clockTimer = setInterval(tick, 1000);
+  }
+
+  function restartMonitorTimer() {
+    if (state.monitorTimer) clearInterval(state.monitorTimer);
+    if (state.monitorIntervalSec > 0) {
+      state.monitorTimer = setInterval(() => {
+        if (state.activeTab === 'monitor' || state.activeTab === 'nonnakes' || state.activeTab === 'nakes') {
+          syncQueueOnly();
+        }
+      }, state.monitorIntervalSec * 1000);
+    }
+  }
+
+  function updateMonitorButtons() {
+    el('btnMonPrivacy').textContent = state.monitorPrivacy ? 'Nama Disamarkan' : 'Samarkan Nama';
+    el('btnMonSound').textContent = state.monitorSound ? 'Suara: ON' : 'Suara: OFF';
+  }
+
+  function speakQueue(no, name, stage) {
+    if (!('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const spokenName = state.monitorPrivacy ? '' : `, atas nama ${name}`;
+      const msg = new SpeechSynthesisUtterance(`Nomor antrean ${no}${spokenName}, silakan menuju ${stage}.`);
+      msg.lang = 'id-ID';
+      msg.rate = 0.95;
+      window.speechSynthesis.speak(msg);
+    } catch (e) {}
+  }
+
+  /* ===========================
+   * HELPERS
+   * =========================== */
+
+  function switchTab(tab) {
+    state.activeTab = tab;
+    document.querySelectorAll('.nav-btn[data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+    document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === 'tab-' + tab));
+    if (tab === 'rekap' && !state.reportMeta) loadReport(false);
+    if (tab === 'monitor') renderMonitor();
+    if (tab === 'pengaturan') renderAdminView();
+  }
+
+  function replaceQueueItem(item) {
+    if (!item) return;
+    const idx = state.queue.findIndex((x) => x.id === item.id);
+    if (idx >= 0) state.queue[idx] = item;
+    else state.queue.push(item);
+    state.summary = computeSummary(state.queue);
+    saveCache();
+    renderAll();
+  }
+
+  function computeSummary(arr) {
+    const s = { total: 0, menunggu_non_nakes: 0, menunggu_nakes: 0, selesai: 0, batal: 0, rujukan: 0 };
+    (arr || []).forEach((it) => {
+      s.total++;
+      if (it.status === 'MENUNGGU_NON_NAKES') s.menunggu_non_nakes++;
+      else if (it.status === 'MENUNGGU_NAKES') s.menunggu_nakes++;
+      else if (it.status === 'SELESAI') s.selesai++;
+      else if (it.status === 'BATAL') s.batal++;
+      const r = String(it.rujukan || '').trim().toLowerCase();
+      if (r && r !== 'tidak' && r !== '-') s.rujukan++;
+    });
+    return s;
+  }
+
+  function applyTheme(theme) {
+    const t = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+    localStorage.setItem(KEYS.THEME, t);
+  }
+
+  function el(id) { return document.getElementById(id); }
+
+  function esc(str) {
+    return String(str === undefined || str === null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function csvCell(val) {
+    let s = String(val === undefined || val === null ? '' : val);
+    // Proteksi formula injection saat dibuka di Excel
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function pad2(n) { return String(n || 0).padStart(2, '0'); }
+
+  function statusClass(s) {
+    if (s === 'MENUNGGU_NON_NAKES') return 'non';
+    if (s === 'MENUNGGU_NAKES') return 'nakes';
+    if (s === 'SELESAI') return 'done';
+    return '';
+  }
+
+  function statusBadge(s) {
+    if (s === 'MENUNGGU_NON_NAKES') return '<span class="badge badge-non">Non-Nakes</span>';
+    if (s === 'MENUNGGU_NAKES') return '<span class="badge badge-nakes">Nakes</span>';
+    if (s === 'SELESAI') return '<span class="badge badge-done">Selesai</span>';
+    if (s === 'BATAL') return '<span class="badge badge-batal">Batal</span>';
+    return `<span class="badge badge-neutral">${esc(s)}</span>`;
+  }
+
+  function maskName(name) {
+    return String(name || '').split(/\s+/).map((w) => {
+      if (w.length <= 2) return w[0] + '*';
+      return w.slice(0, 2) + '*'.repeat(Math.min(4, w.length - 2));
+    }).join(' ');
+  }
+
+  function getLocalToday() {
+    return toDateInput(new Date());
+  }
+
+  function toDateInput(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function getLocalTime() {
+    const d = new Date();
+    return [d.getHours(), d.getMinutes(), d.getSeconds()].map((n) => String(n).padStart(2, '0')).join(':');
+  }
+
+  function formatDateLong(ymd) {
+    if (!ymd || !/^\d{4}-\d{2}-\d{2}$/.test(ymd)) return ymd || '-';
+    const [y, m, d] = ymd.split('-').map(Number);
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    return `${d} ${months[(m - 1) % 12]} ${y}`;
+  }
+
+  function formatAge(dobStr) {
+    if (!dobStr || !/^\d{4}-\d{2}-\d{2}$/.test(dobStr)) return '-';
+    const [y, m, d] = dobStr.split('-').map(Number);
+    const now = new Date();
+    let years = now.getFullYear() - y;
+    let months = now.getMonth() - (m - 1);
+    if (now.getDate() < d) months--;
+    if (months < 0) { years--; months += 12; }
+    if (years < 0) return '-';
+    if (years < 5) return `${years} th ${months} bln`;
+    return `${years} th`;
+  }
+
+  function suggestKategori(dobStr) {
+    if (!dobStr || !/^\d{4}-\d{2}-\d{2}$/.test(dobStr)) return 'Dewasa';
+    const [y, m, d] = dobStr.split('-').map(Number);
+    const now = new Date();
+    let age = now.getFullYear() - y;
+    if (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d)) age--;
+    if (age < 5) return 'Balita';
+    if (age < 12) return 'Anak';
+    if (age < 18) return 'Remaja';
+    if (age >= 60) return 'Lansia';
+    return 'Dewasa';
+  }
+
+  function numOrEmpty(val) {
+    if (val === undefined || val === null || String(val).trim() === '') return '';
+    const n = Number(String(val).trim().replace(',', '.'));
+    return isNaN(n) ? '' : n;
+  }
+
+  function toast(msg, type = 'ok') {
+    const wrap = el('toastWrap');
+    const div = document.createElement('div');
+    div.className = 'toast' + (type === 'error' ? ' error' : type === 'warn' ? ' warn' : '');
+    div.textContent = msg;
+    wrap.appendChild(div);
+    setTimeout(() => { div.style.opacity = '0'; div.style.transition = 'opacity 0.25s'; setTimeout(() => div.remove(), 260); }, 3400);
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+
+</script>
+</body>
+</html>
