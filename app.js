@@ -13,7 +13,7 @@
     APP_NAME: 'Sistem Posyandu v2',
     APP_VERSION: '2.0.0',
     DEFAULT_API_URL: '',
-    STORAGE_KEY_API_URL: 'posyandu_v2_api_url',
+    STORAGE_KEY_API_URL: 'https://script.google.com/macros/s/AKfycbzA_x6loHHJi1xMqysB20fqRshx_SZgopkTAYXqXgC70evSLZ3hpZm_8WCkU3fjAtkEZg/exec',
     DEFAULT_ADMIN_PIN: '224466',
     DEFAULT_REFRESH_SEC: 15,
   };
